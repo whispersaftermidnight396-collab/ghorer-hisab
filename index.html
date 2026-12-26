@@ -120,7 +120,7 @@
     <header>
       <div>
         <h1 id="t-title">পূর্ণাঙ্গ ঘর ও বিল্ডিং হিসাব (BDT)</h1>
-        <p id="t-sub">সব ঘর খালি রাখা হয়েছে — নিজের মতো সংখ্যা বসিয়ে প্রতিটি সেকশনে সাবমিট করুন</p>
+        <p id="t-sub">আসসালামু আলাইকুম, আপনাদের সবাইকে আমার এই ওয়েবসাইটে স্বাগতম</p>
       </div>
       <div class="controls no-print">
         <button id="lang-bn" class="active" onclick="setLang('bn')">বাংলা</button>
@@ -168,7 +168,7 @@
               </select>
             </label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('base')">সাবমিট (বেইজ সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('base')">সাবমিট</button>
           <div class="status" id="st-base"></div>
         </section>
 
@@ -204,7 +204,7 @@
               </select>
             </label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('col')">সাবমিট (কলাম সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('col')">সাবমিট</button>
           <div class="status" id="st-col"></div>
         </section>
 
@@ -239,7 +239,7 @@
               </select>
             </label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('beam')">সাবমিট (বিম সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('beam')">সাবমিট</button>
           <div class="status" id="st-beam"></div>
         </section>
 
@@ -266,7 +266,7 @@
               </select>
             </label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('slab')">সাবমিট (ছাদ সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('slab')">সাবমিট</button>
           <div class="status" id="st-slab"></div>
         </section>
 
@@ -289,7 +289,7 @@
             <label>উচ্চতা (inch)<input type="number" id="uH" placeholder="" step="0.25" /></label>
             <label>দরজা-জানালা ছাড় (%)<input type="number" id="openPct" placeholder="" min="0" max="45" /></label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট (ইট ও ব্লক সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট</button>
           <div class="status" id="st-brick"></div>
         </section>
 
@@ -304,7 +304,7 @@
             <label>পোস্ট/অ্যাঙ্গেল সংখ্যা<input type="number" id="tinPosts" placeholder="" min="0" /></label>
             <label>পার্লিন/আড়া লাইন<input type="number" id="tinPurlins" placeholder="" min="0" /></label>
           </div>
-          <button class="submit-btn no-print" onclick="submitSection('tin')">সাবমিট (টিনসেট সংরক্ষণ করুন)</button>
+          <button class="submit-btn no-print" onclick="submitSection('tin')">সাবমিট</button>
           <div class="status" id="st-tin"></div>
         </section>
 
@@ -318,7 +318,7 @@
 
         <!-- রেট প্যানেল -->
         <section class="card no-print">
-          <h2>বাজার দর (BDT — নিজে বসান)</h2>
+          <h2>বাজার দর (BDT)</h2>
           <div class="fields">
             <label>রড / kg (৳)<input type="number" id="rSteel" placeholder="" /></label>
             <label>সিমেন্ট / bag (৳)<input type="number" id="rCement" placeholder="" /></label>
@@ -328,7 +328,7 @@
             <label>টিন শিট / pcs (৳)<input type="number" id="rTin" placeholder="" /></label>
             <label>কাজের খরচ (%)<input type="number" id="rLabor" placeholder="" /></label>
           </div>
-          <button class="submit-btn" onclick="submitSection('rates')">সাবমিট (বাজার দর সংরক্ষণ করুন)</button>
+          <button class="submit-btn" onclick="submitSection('rates')">সাবমিট</button>
           <div class="status" id="st-rates"></div>
         </section>
       </div>
@@ -336,7 +336,7 @@
       <!-- ডানপাশের সংরক্ষিত হিসাব -->
       <div>
         <section class="card">
-          <h2 id="sec-out-title">সংরক্ষিত সেকশনের হিসাব</h2>
+          <h2 id="sec-out-title">সংরক্ষিত হিসাব</h2>
           <div class="kpi-grid" id="kpis"></div>
           <table>
             <thead>
@@ -349,7 +349,7 @@
             <tbody id="rows"></tbody>
           </table>
           <div class="total-box">
-            <span id="sec-total-lbl">এই সেকশনের মোট খরচ</span>
+            <span id="sec-total-lbl">মোট খরচ</span>
             <strong id="sec-total">৳0</strong>
           </div>
           <p class="note" id="per-unit-note"></p>
@@ -358,7 +358,7 @@
     </div>
 
     <section class="grand-banner" id="grand-summary">
-      <h2 id="grand-title">সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ বিল্ডিং হিসাব (Grand Total)</h2>
+      <h2 id="grand-title">সব মিলিয়ে পূর্ণাঙ্গ বিল্ডিং হিসাব (Grand Total)</h2>
       <div class="grand-grid" id="grand-kpis"></div>
       <p class="note" style="color:#cbd5e1" id="grand-note"></p>
     </section>
