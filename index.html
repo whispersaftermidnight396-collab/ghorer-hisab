@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পূর্ণাঙ্গ ঘর ও বিল্ডিং হিসাব | Complete House Estimator (BDT)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 14px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--card); padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    header h1 { margin: 0; font-size: 1.32rem; }
+    header p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.submit-btn {
+      margin-top: 14px; width: 100%; padding: 11px 16px; border-radius: 10px;
+      background: #0f172a; color: #fff; border: none; font-weight: 700; font-size: 0.95rem;
+    }
+    button.submit-btn:hover { background: var(--primary); }
+
+    .sec-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 12px 10px; border-radius: 12px; border: 2px solid var(--line);
+      background: var(--card); font-weight: 700; text-align: center;
+    }
+    .sec-btn.active { border-color: var(--primary); background: var(--primary-soft); color: #042f2e; }
+    .sec-btn.saved::after { content: " ✓"; color: var(--ok); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+
+    .layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 14px; align-items: start; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.06rem; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 11px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+    input, select {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid #94a3b8;
+      font-size: 0.93rem; color: var(--ink); background: #fff;
+    }
+    .status {
+      margin-top: 8px; font-size: 0.83rem; color: var(--ok); background: var(--ok-soft);
+      padding: 6px 10px; border-radius: 8px; display: none;
+    }
+    .status.show { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    }
+    .kpi small { color: var(--muted); font-size: 0.77rem; display: block; }
+    .kpi strong { font-size: 1.05rem; color: var(--ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { color: var(--muted); font-size: 0.78rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .total-box {
+      margin-top: 10px; background: #0f172a; color: #fff; border-radius: 12px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .total-box strong { font-size: 1.3rem; color: #5eead4; }
+    .grand-banner {
+      margin-top: 18px; background: #042f2e; color: #fff; border-radius: var(--radius);
+      padding: 18px 20px; border: 2px solid var(--primary);
+    }
+    .grand-banner h2 { margin: 0 0 10px; color: #99f6e4; }
+    .grand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .g-box { background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 10px; }
+    .g-box small { color: #cbd5e1; font-size: 0.78rem; display: block; }
+    .g-box strong { font-size: 1.15rem; color: #5eead4; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+    footer {
+      margin-top: 22px; text-align: center; color: var(--muted); font-size: 0.9rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+    }
+    .hidden { display: none; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="t-title">পূর্ণাঙ্গ ঘর ও বিল্ডিং হিসাব (BDT)</h1>
+        <p id="t-sub">সব ঘর খালি রাখা হয়েছে — নিজের মতো সংখ্যা বসিয়ে প্রতিটি সেকশনে সাবমিট করুন</p>
+      </div>
+      <div class="controls no-print">
+        <button id="lang-bn" class="active" onclick="setLang('bn')">বাংলা</button>
+        <button id="lang-en" onclick="setLang('en')">English</button>
+        <button onclick="clearAllSaved()" id="btn-clear">সব মুছুন</button>
+        <button onclick="copyAll()" id="btn-copy">কপি</button>
+        <button class="primary" onclick="window.print()" id="btn-print">প্রিন্ট / PDF</button>
+      </div>
+    </header>
+
+    <nav class="sec-nav no-print" aria-label="Sections">
+      <button class="sec-btn active" data-sec="base" onclick="setSec('base')"><span class="dot"></span><span id="n-base">বেইজ (Base)</span></button>
+      <button class="sec-btn" data-sec="col" onclick="setSec('col')"><span class="dot"></span><span id="n-col">কলাম (Column)</span></button>
+      <button class="sec-btn" data-sec="beam" onclick="setSec('beam')"><span class="dot"></span><span id="n-beam">বিম (Beam)</span></button>
+      <button class="sec-btn" data-sec="slab" onclick="setSec('slab')"><span class="dot"></span><span id="n-slab">ছাদ (Slab)</span></button>
+      <button class="sec-btn" data-sec="brick" onclick="setSec('brick')"><span class="dot"></span><span id="n-brick">ইট ও ব্লক</span></button>
+      <button class="sec-btn" data-sec="tin" onclick="setSec('tin')"><span class="dot"></span><span id="n-tin">টিনসেট ঘর</span></button>
+      <button class="sec-btn" data-sec="all" onclick="setSec('all')"><span class="dot"></span><span id="n-all">পূর্ণাঙ্গ সামারি</span></button>
+    </nav>
+
+    <div class="layout">
+      <div>
+        <!-- 1. BASE -->
+        <section class="card sec-panel" id="panel-base">
+          <h2>১. বেইজ / ফুটিং হিসাব</h2>
+          <div class="fields">
+            <label>বেইজের সংখ্যা (nos)<input type="number" id="baseCount" placeholder="" min="0" /></label>
+            <label>বেইজ দৈর্ঘ্য (ft)<input type="number" id="baseL" placeholder="" min="0" step="0.5" /></label>
+            <label>বেইজ প্রস্থ (ft)<input type="number" id="baseW" placeholder="" min="0" step="0.5" /></label>
+            <label>প্রতি দিকে রড<input type="number" id="baseBarsPerSide" placeholder="" min="0" /></label>
+            <label>রড সাইজ (mm)
+              <select id="baseMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="10">10 mm</option>
+                <option value="12">12 mm</option>
+                <option value="16">16 mm</option>
+              </select>
+            </label>
+            <label>পুরুত্ব (inch)<input type="number" id="baseThick" placeholder="" min="0" /></label>
+            <label>অনুপাত (Ratio)
+              <select id="baseRatio">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="1:2:4">1:2:4</option>
+                <option value="1:1.5:3">1:1.5:3</option>
+              </select>
+            </label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('base')">সাবমিট (বেইজ সংরক্ষণ করুন)</button>
+          <div class="status" id="st-base"></div>
+        </section>
+
+        <!-- 2. COLUMN -->
+        <section class="card sec-panel hidden" id="panel-col">
+          <h2>২. কলাম / পিলার হিসাব</h2>
+          <div class="fields">
+            <label>কলাম সংখ্যা (nos)<input type="number" id="colCount" placeholder="" min="0" /></label>
+            <label>কলাম উচ্চতা (ft)<input type="number" id="colH" placeholder="" min="0" step="0.5" /></label>
+            <label>কলাম সাইজ (inch, যেমন 10x12)<input type="text" id="colSize" placeholder="" /></label>
+            <label>প্রতি কলামে রড<input type="number" id="colBars" placeholder="" min="0" /></label>
+            <label>মূল রড সাইজ (mm)
+              <select id="colMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="12">12 mm</option>
+                <option value="16">16 mm</option>
+                <option value="20">20 mm</option>
+              </select>
+            </label>
+            <label>রিং স্পেসিং (inch)<input type="number" id="colRingSpace" placeholder="" min="0" /></label>
+            <label>রিং সাইজ (mm)
+              <select id="colRingMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="8">8 mm</option>
+                <option value="10">10 mm</option>
+              </select>
+            </label>
+            <label>অনুপাত (Ratio)
+              <select id="colRatio">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="1:1.5:3">1:1.5:3</option>
+                <option value="1:2:4">1:2:4</option>
+              </select>
+            </label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('col')">সাবমিট (কলাম সংরক্ষণ করুন)</button>
+          <div class="status" id="st-col"></div>
+        </section>
+
+        <!-- 3. BEAM -->
+        <section class="card sec-panel hidden" id="panel-beam">
+          <h2>৩. বিম হিসাব</h2>
+          <div class="fields">
+            <label>মোট বিমের দৈর্ঘ্য (ft)<input type="number" id="beamLen" placeholder="" min="0" /></label>
+            <label>বিম সাইজ (inch, যেমন 10x15)<input type="text" id="beamSize" placeholder="" /></label>
+            <label>প্রতি বিমে মূল রড<input type="number" id="beamBars" placeholder="" min="0" /></label>
+            <label>মূল রড সাইজ (mm)
+              <select id="beamMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="12">12 mm</option>
+                <option value="16">16 mm</option>
+                <option value="20">20 mm</option>
+              </select>
+            </label>
+            <label>রিং স্পেসিং (inch)<input type="number" id="beamRingSpace" placeholder="" min="0" /></label>
+            <label>রিং সাইজ (mm)
+              <select id="beamRingMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="8">8 mm</option>
+                <option value="10">10 mm</option>
+              </select>
+            </label>
+            <label>অনুপাত (Ratio)
+              <select id="beamRatio">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="1:2:4">1:2:4</option>
+                <option value="1:1.5:3">1:1.5:3</option>
+              </select>
+            </label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('beam')">সাবমিট (বিম সংরক্ষণ করুন)</button>
+          <div class="status" id="st-beam"></div>
+        </section>
+
+        <!-- 4. SLAB -->
+        <section class="card sec-panel hidden" id="panel-slab">
+          <h2>৪. ছাদ / স্ল্যাব হিসাব</h2>
+          <div class="fields">
+            <label>ছাদের দৈর্ঘ্য (ft)<input type="number" id="slabL" placeholder="" min="0" /></label>
+            <label>ছাদের প্রস্থ (ft)<input type="number" id="slabW" placeholder="" min="0" /></label>
+            <label>পুরুত্ব (inch)<input type="number" id="slabThick" placeholder="" min="0" step="0.5" /></label>
+            <label>জালির রড সাইজ (mm)
+              <select id="slabMm">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="10">10 mm</option>
+                <option value="12">12 mm</option>
+              </select>
+            </label>
+            <label>স্পেসিং (inch)<input type="number" id="slabSpace" placeholder="" min="0" /></label>
+            <label>অনুপাত (Ratio)
+              <select id="slabRatio">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="1:2:4">1:2:4</option>
+                <option value="1:1.5:3">1:1.5:3</option>
+              </select>
+            </label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('slab')">সাবমিট (ছাদ সংরক্ষণ করুন)</button>
+          <div class="status" id="st-slab"></div>
+        </section>
+
+        <!-- 5. BRICK / BLOCK -->
+        <section class="card sec-panel hidden" id="panel-brick">
+          <h2>৫. ইট ও ব্লক হিসাব</h2>
+          <div class="fields">
+            <label>মোট দেয়াল দৈর্ঘ্য (ft)<input type="number" id="wallLen" placeholder="" min="0" /></label>
+            <label>ঘরের উচ্চতা (ft)<input type="number" id="wallH" placeholder="" min="0" step="0.5" /></label>
+            <label>ধরন
+              <select id="unitKind" onchange="onUnitKind()">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="brick">ইট (9.5" × 4.5" × 2.75")</option>
+                <option value="block6">ব্লক 6" (16" × 8" × 6")</option>
+                <option value="block4">ব্লক 4" (16" × 8" × 4")</option>
+                <option value="custom">কাস্টম সাইজ</option>
+              </select>
+            </label>
+            <label>দৈর্ঘ্য (inch)<input type="number" id="uLen" placeholder="" step="0.25" /></label>
+            <label>উচ্চতা (inch)<input type="number" id="uH" placeholder="" step="0.25" /></label>
+            <label>দরজা-জানালা ছাড় (%)<input type="number" id="openPct" placeholder="" min="0" max="45" /></label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট (ইট ও ব্লক সংরক্ষণ করুন)</button>
+          <div class="status" id="st-brick"></div>
+        </section>
+
+        <!-- 6. TINSHED -->
+        <section class="card sec-panel hidden" id="panel-tin">
+          <h2>৬. টিনসেট ঘর হিসাব</h2>
+          <div class="fields">
+            <label>দৈর্ঘ্য (ft)<input type="number" id="tinL" placeholder="" min="0" /></label>
+            <label>প্রস্থ (ft)<input type="number" id="tinW" placeholder="" min="0" /></label>
+            <label>উচ্চতা (ft)<input type="number" id="tinH" placeholder="" min="0" /></label>
+            <label>ঢাল গুণক (Slope)<input type="number" id="tinSlope" placeholder="" step="0.05" /></label>
+            <label>পোস্ট/অ্যাঙ্গেল সংখ্যা<input type="number" id="tinPosts" placeholder="" min="0" /></label>
+            <label>পার্লিন/আড়া লাইন<input type="number" id="tinPurlins" placeholder="" min="0" /></label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('tin')">সাবমিট (টিনসেট সংরক্ষণ করুন)</button>
+          <div class="status" id="st-tin"></div>
+        </section>
+
+        <!-- 7. ALL SUMMARY -->
+        <section class="card sec-panel hidden" id="panel-all">
+          <h2>৭. পূর্ণাঙ্গ প্রজেক্ট সামারি</h2>
+          <p class="note">যেসব সেকশনে আপনি সাবমিট করেছেন, সেগুলোর সংরক্ষিত হিসাব নিচে ও ডানপাশে একসাথে যুক্ত হয়েছে।</p>
+          <button class="submit-btn no-print" onclick="submitSection('all')">সাবমিট (সামারি আপডেট করুন)</button>
+          <div class="status" id="st-all"></div>
+        </section>
+
+        <!-- রেট প্যানেল -->
+        <section class="card no-print">
+          <h2>বাজার দর (BDT — নিজে বসান)</h2>
+          <div class="fields">
+            <label>রড / kg (৳)<input type="number" id="rSteel" placeholder="" /></label>
+            <label>সিমেন্ট / bag (৳)<input type="number" id="rCement" placeholder="" /></label>
+            <label>বালু / cft (৳)<input type="number" id="rSand" placeholder="" /></label>
+            <label>পাথর বা খোয়া / cft (৳)<input type="number" id="rStone" placeholder="" /></label>
+            <label>ইট বা ব্লক / pcs (৳)<input type="number" id="rBrick" placeholder="" /></label>
+            <label>টিন শিট / pcs (৳)<input type="number" id="rTin" placeholder="" /></label>
+            <label>কাজের খরচ (%)<input type="number" id="rLabor" placeholder="" /></label>
+          </div>
+          <button class="submit-btn" onclick="submitSection('rates')">সাবমিট (বাজার দর সংরক্ষণ করুন)</button>
+          <div class="status" id="st-rates"></div>
+        </section>
+      </div>
+
+      <!-- ডানপাশের সংরক্ষিত হিসাব -->
+      <div>
+        <section class="card">
+          <h2 id="sec-out-title">সংরক্ষিত সেকশনের হিসাব</h2>
+          <div class="kpi-grid" id="kpis"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>উপাদান / আইটেম</th>
+                <th class="num">পরিমাণ</th>
+                <th class="num">খরচ (৳)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="total-box">
+            <span id="sec-total-lbl">এই সেকশনের মোট খরচ</span>
+            <strong id="sec-total">৳0</strong>
+          </div>
+          <p class="note" id="per-unit-note"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="grand-banner" id="grand-summary">
+      <h2 id="grand-title">সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ বিল্ডিং হিসাব (Grand Total)</h2>
+      <div class="grand-grid" id="grand-kpis"></div>
+      <p class="note" style="color:#cbd5e1" id="grand-note"></p>
+    </section>
+
+    <footer>
+      <strong>ওয়েবসাইট ডেভেলপার: মজনু মিয়া</strong>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mojnu_house_estimator_v1';
+    const state = { lang: 'bn', sec: 'base', saved: {} };
+
+    const sectionFields = {
+      base: ['baseCount', 'baseL', 'baseW', 'baseBarsPerSide', 'baseMm', 'baseThick', 'baseRatio'],
+      col: ['colCount', 'colH', 'colSize', 'colBars', 'colMm', 'colRingSpace', 'colRingMm', 'colRatio'],
+      beam: ['beamLen', 'beamSize', 'beamBars', 'beamMm', 'beamRingSpace', 'beamRingMm', 'beamRatio'],
+      slab: ['slabL', 'slabW', 'slabThick', 'slabMm', 'slabSpace', 'slabRatio'],
+      brick: ['wallLen', 'wallH', 'unitKind', 'uLen', 'uH', 'openPct'],
+      tin: ['tinL', 'tinW', 'tinH', 'tinSlope', 'tinPosts', 'tinPurlins'],
+      rates: ['rSteel', 'rCement', 'rSand', 'rStone', 'rBrick', 'rTin', 'rLabor']
+    };
+
+    function barKgPerFt(mm) { return ((mm * mm) / 162) / 3.28084; }
+    function fmt(n) { return '৳' + Math.round(n || 0).toLocaleString('en-US'); }
+    function numFrom(obj, k) { return +(obj?.[k] ?? 0) || 0; }
+    function parseDim(str) {
+      const m = (str || '').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);
+      return m ? [+m[1], +m[2]] : [0, 0];
+    }
+    function concreteMat(volCft, ratioStr) {
+      if (!volCft || !ratioStr) return { cementBags: 0, sandCft: 0, stoneCft: 0 };
+      const dry = volCft * 1.54;
+      const [c, s, a] = ratioStr === '1:1.5:3' ? [1, 1.5, 3] : [1, 2, 4];
+      const sum = c + s + a;
+      return {
+        cementBags: Math.ceil((dry * (c / sum)) / 1.25),
+        sandCft: Math.round(dry * (s / sum)),
+        stoneCft: Math.round(dry * (a / sum))
+      };
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state.saved = parsed.saved || {};
+        Object.entries(state.saved).forEach(([sec, data]) => {
+          if (sectionFields[sec]) {
+            sectionFields[sec].forEach(id => {
+              const el = document.getElementById(id);
+              if (el && data[id] !== undefined) el.value = data[id];
+            });
+            const btn = document.querySelector(`.sec-btn[data-sec="${sec}"]`);
+            if (btn) btn.classList.add('saved');
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ saved: state.saved }));
+      } catch (e) {}
+    }
+
+    function submitSection(sec) {
+      if (sec === 'all') {
+        const st = document.getElementById('st-all');
+        st.textContent = state.lang === 'bn' ? 'সামারি আপডেট হয়েছে।' : 'Summary updated.';
+        st.classList.add('show');
+        render();
+        return;
+      }
+      const data = {};
+      (sectionFields[sec] || []).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      state.saved[sec] = data;
+      saveStorage();
+      const btn = document.querySelector(`.sec-btn[data-sec="${sec}"]`);
+      if (btn) btn.classList.add('saved');
+      const st = document.getElementById('st-' + sec);
+      if (st) {
+        st.textContent = state.lang === 'bn' ? 'সাবমিট সম্পন্ন — এই সেকশনের তথ্য সংরক্ষিত আছে।' : 'Submitted — section data saved.';
+        st.classList.add('show');
+      }
+      render();
+    }
+
+    function clearAllSaved() {
+      state.saved = {};
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('input').forEach(i => i.value = '');
+      document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+      document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('saved'));
+      document.querySelectorAll('.status').forEach(s => { s.textContent = ''; s.classList.remove('show'); });
+      render();
+    }
+
+    function setLang(l) {
+      state.lang = l;
+      document.getElementById('lang-bn').classList.toggle('active', l === 'bn');
+      document.getElementById('lang-en').classList.toggle('active', l === 'en');
+      const bn = l === 'bn';
+      document.getElementById('t-title').textContent = bn ? 'পূর্ণাঙ্গ ঘর ও বিল্ডিং হিসাব (BDT)' : 'Complete House & Building Estimator (BDT)';
+      document.getElementById('btn-copy').textContent = bn ? 'কপি' : 'Copy';
+      document.getElementById('btn-print').textContent = bn ? 'প্রিন্ট / PDF' : 'Print / PDF';
+      document.getElementById('btn-clear').textContent = bn ? 'সব মুছুন' : 'Clear All';
+      document.getElementById('sec-total-lbl').textContent = bn ? 'এই সেকশনের মোট খরচ' : 'Section Total Cost';
+      document.getElementById('grand-title').textContent = bn ? 'সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ বিল্ডিং হিসাব (Grand Total)' : 'Combined Submitted Summary (Grand Total)';
+      render();
+    }
+
+    function setSec(sec) {
+      state.sec = sec;
+      document.querySelectorAll('.sec-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+      document.querySelectorAll('.sec-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + sec));
+      render();
+    }
+
+    function onUnitKind() {
+      const k = document.getElementById('unitKind').value;
+      if (k === 'brick') { document.getElementById('uLen').value = 9.5; document.getElementById('uH').value = 2.75; }
+      if (k === 'block6' || k === 'block4') { document.getElementById('uLen').value = 16; document.getElementById('uH').value = 8; }
+    }
+
+    function render() {
+      const r = state.saved.rates || {};
+      const rSteel = numFrom(r, 'rSteel'), rCement = numFrom(r, 'rCement'), rSand = numFrom(r, 'rSand'), rStone = numFrom(r, 'rStone'), rBrick = numFrom(r, 'rBrick'), rTin = numFrom(r, 'rTin'), rLabor = numFrom(r, 'rLabor') / 100;
+
+      // BASE
+      const b = state.saved.base || {};
+      const baseCount = numFrom(b, 'baseCount'), baseL = numFrom(b, 'baseL'), baseW = numFrom(b, 'baseW'), baseBars = numFrom(b, 'baseBarsPerSide');
+      const baseMm = numFrom(b, 'baseMm'), baseThick = numFrom(b, 'baseThick'), baseRatio = b.baseRatio || '';
+      const baseFt = baseCount * (baseBars * baseL + baseBars * baseW) * 1.08;
+      const baseKg = baseFt * barKgPerFt(baseMm);
+      const baseVol = baseCount * baseL * baseW * (baseThick / 12);
+      const baseMat = concreteMat(baseVol, baseRatio);
+      const baseSub = baseKg * rSteel + baseMat.cementBags * rCement + baseMat.sandCft * rSand + baseMat.stoneCft * rStone;
+      const baseTotal = baseSub * (1 + rLabor);
+
+      // COLUMN
+      const c = state.saved.col || {};
+      const colCount = numFrom(c, 'colCount'), colH = numFrom(c, 'colH'), colBars = numFrom(c, 'colBars'), colMm = numFrom(c, 'colMm');
+      const [colA, colB] = parseDim(c.colSize);
+      const colRingSpace = numFrom(c, 'colRingSpace'), colRingMm = numFrom(c, 'colRingMm'), colRatio = c.colRatio || '';
+      const colFt = colCount * colBars * (colH + 3.5);
+      const colKg = colFt * barKgPerFt(colMm);
+      const colRings = colRingSpace > 0 ? Math.ceil((colH * 12) / colRingSpace) * colCount : 0;
+      const colRingKg = colRings * (((colA + colB) * 2 + 8) / 12) * barKgPerFt(colRingMm);
+      const colVol = colCount * (colA / 12) * (colB / 12) * colH;
+      const colMat = concreteMat(colVol, colRatio);
+      const colSub = (colKg + colRingKg) * rSteel + colMat.cementBags * rCement + colMat.sandCft * rSand + colMat.stoneCft * rStone;
+      const colTotal = colSub * (1 + rLabor);
+
+      // BEAM
+      const bm = state.saved.beam || {};
+      const beamLen = numFrom(bm, 'beamLen'), beamBars = numFrom(bm, 'beamBars'), beamMm = numFrom(bm, 'beamMm');
+      const [beamA, beamB] = parseDim(bm.beamSize);
+      const beamRingSpace = numFrom(bm, 'beamRingSpace'), beamRingMm = numFrom(bm, 'beamRingMm'), beamRatio = bm.beamRatio || '';
+      const beamFt = beamLen * beamBars * 1.1;
+      const beamKg = beamFt * barKgPerFt(beamMm);
+      const beamRings = beamRingSpace > 0 ? Math.ceil((beamLen * 12) / beamRingSpace) : 0;
+      const beamRingKg = beamRings * (((beamA + beamB) * 2 + 8) / 12) * barKgPerFt(beamRingMm);
+      const beamVol = beamLen * (beamA / 12) * (beamB / 12);
+      const beamMat = concreteMat(beamVol, beamRatio);
+      const beamSub = (beamKg + beamRingKg) * rSteel + beamMat.cementBags * rCement + beamMat.sandCft * rSand + beamMat.stoneCft * rStone;
+      const beamTotal = beamSub * (1 + rLabor);
+
+      // SLAB
+      const sl = state.saved.slab || {};
+      const slabL = numFrom(sl, 'slabL'), slabW = numFrom(sl, 'slabW'), slabThick = numFrom(sl, 'slabThick'), slabMm = numFrom(sl, 'slabMm'), slabRatio = sl.slabRatio || '';
+      const slabArea = slabL * slabW;
+      const slabFt = slabArea * 1.95;
+      const slabKg = slabFt * barKgPerFt(slabMm);
+      const slabVol = slabArea * (slabThick / 12);
+      const slabMat = concreteMat(slabVol, slabRatio);
+      const slabSub = slabKg * rSteel + slabMat.cementBags * rCement + slabMat.sandCft * rSand + slabMat.stoneCft * rStone;
+      const slabTotal = slabSub * (1 + rLabor);
+
+      // BRICK
+      const br = state.saved.brick || {};
+      const wallLen = numFrom(br, 'wallLen'), wallH = numFrom(br, 'wallH'), openPct = numFrom(br, 'openPct') / 100;
+      const uLen = numFrom(br, 'uLen'), uH = numFrom(br, 'uH');
+      const wallArea = wallLen * wallH * (1 - openPct);
+      const unitFt2 = ((uLen + 0.375) * (uH + 0.375)) / 144;
+      const brickQty = (wallArea > 0 && unitFt2 > 0) ? Math.ceil((wallArea / unitFt2) * 1.05) : 0;
+      const brickSand = Math.round(brickQty * 0.03);
+      const brickCement = Math.ceil(brickQty / 180);
+      const brickSub = brickQty * rBrick + brickSand * rSand + brickCement * rCement;
+      const brickTotal = brickSub * (1 + rLabor);
+
+      // TINSHED
+      const tn = state.saved.tin || {};
+      const tinL = numFrom(tn, 'tinL'), tinW = numFrom(tn, 'tinW'), tinH = numFrom(tn, 'tinH'), tinSlope = numFrom(tn, 'tinSlope');
+      const tinPosts = numFrom(tn, 'tinPosts'), tinPurlins = numFrom(tn, 'tinPurlins');
+      const tinSheets = (tinL > 0 && tinW > 0 && tinSlope > 0) ? Math.ceil((tinL * tinW * tinSlope) / 24) + Math.ceil((2 * (tinL + tinW) * tinH) / 24) : 0;
+      const tinSteelKg = tinPosts * (tinH + 2) * 2.4 + tinPurlins * tinL * 1.1;
+      const tinCement = (tinL > 0 && tinW > 0) ? Math.max(8, Math.ceil((tinL * tinW) / 45)) : 0;
+      const tinSub = tinSheets * rTin + tinSteelKg * rSteel + tinCement * rCement;
+      const tinTotal = tinSub * (1 + rLabor);
+
+      const sec = state.sec;
+      let kpis = [], rows = [], secTotal = 0, note = '';
+
+      if (sec === 'base') {
+        kpis = [['রড', Math.round(baseKg) + ' kg'], ['সিমেন্ট', baseMat.cementBags + ' bag'], ['বালু', baseMat.sandCft + ' cft'], ['পাথর', baseMat.stoneCft + ' cft']];
+        rows = [['Rebar', Math.round(baseFt) + ' ft', baseKg * rSteel], ['Cement', baseMat.cementBags + ' bag', baseMat.cementBags * rCement], ['Sand', baseMat.sandCft + ' cft', baseMat.sandCft * rSand], ['Stone', baseMat.stoneCft + ' cft', baseMat.stoneCft * rStone], ['Labor', Math.round(rLabor * 100) + '%', baseSub * rLabor]];
+        secTotal = baseTotal;
+        note = baseCount > 0 ? `১টি বেইজে আনুমানিক খরচ: ${fmt(baseTotal / baseCount)}` : 'বেইজের তথ্য বসিয়ে সাবমিট করুন।';
+      } else if (sec === 'col') {
+        kpis = [['রড', Math.round(colKg + colRingKg) + ' kg'], ['রিং', colRings + ' pcs'], ['সিমেন্ট', colMat.cementBags + ' bag'], ['পাথর', colMat.stoneCft + ' cft']];
+        rows = [['Main Rebar', Math.round(colKg) + ' kg', colKg * rSteel], ['Rings', colRings + ' pcs', colRingKg * rSteel], ['Cement', colMat.cementBags + ' bag', colMat.cementBags * rCement], ['Sand', colMat.sandCft + ' cft', colMat.sandCft * rSand], ['Stone', colMat.stoneCft + ' cft', colMat.stoneCft * rStone], ['Labor', Math.round(rLabor * 100) + '%', colSub * rLabor]];
+        secTotal = colTotal;
+        note = colCount > 0 ? `১টি কলামে আনুমানিক খরচ: ${fmt(colTotal / colCount)}` : 'কলামের তথ্য বসিয়ে সাবমিট করুন।';
+      } else if (sec === 'beam') {
+        kpis = [['রড', Math.round(beamKg + beamRingKg) + ' kg'], ['রিং', beamRings + ' pcs'], ['সিমেন্ট', beamMat.cementBags + ' bag'], ['পাথর', beamMat.stoneCft + ' cft']];
+        rows = [['Main Rebar', Math.round(beamKg) + ' kg', beamKg * rSteel], ['Stirrups', beamRings + ' pcs', beamRingKg * rSteel], ['Cement', beamMat.cementBags + ' bag', beamMat.cementBags * rCement], ['Sand', beamMat.sandCft + ' cft', beamMat.sandCft * rSand], ['Stone', beamMat.stoneCft + ' cft', beamMat.stoneCft * rStone], ['Labor', Math.round(rLabor * 100) + '%', beamSub * rLabor]];
+        secTotal = beamTotal;
+      } else if (sec === 'slab') {
+        kpis = [['রড', Math.round(slabKg) + ' kg'], ['সিমেন্ট', slabMat.cementBags + ' bag'], ['বালু', slabMat.sandCft + ' cft'], ['পাথর', slabMat.stoneCft + ' cft']];
+        rows = [['Slab Rebar', Math.round(slabKg) + ' kg', slabKg * rSteel], ['Cement', slabMat.cementBags + ' bag', slabMat.cementBags * rCement], ['Sand', slabMat.sandCft + ' cft', slabMat.sandCft * rSand], ['Stone', slabMat.stoneCft + ' cft', slabMat.stoneCft * rStone], ['Labor', Math.round(rLabor * 100) + '%', slabSub * rLabor]];
+        secTotal = slabTotal;
+      } else if (sec === 'brick') {
+        kpis = [['ইট/ব্লক', brickQty + ' pcs'], ['সিমেন্ট', brickCement + ' bag'], ['বালু', brickSand + ' cft'], ['ক্ষেত্রফল', Math.round(wallArea) + ' sft']];
+        rows = [['Brick/Block', brickQty + ' pcs', brickQty * rBrick], ['Cement', brickCement + ' bag', brickCement * rCement], ['Sand', brickSand + ' cft', brickSand * rSand], ['Labor', Math.round(rLabor * 100) + '%', brickSub * rLabor]];
+        secTotal = brickTotal;
+      } else if (sec === 'tin') {
+        kpis = [['টিন শিট', tinSheets + ' pcs'], ['ফ্রেম', Math.round(tinSteelKg) + ' kg'], ['সিমেন্ট', tinCement + ' bag'], ['ঢাল', tinSlope + 'x']];
+        rows = [['Tin Sheets', tinSheets + ' pcs', tinSheets * rTin], ['Steel Frame', Math.round(tinSteelKg) + ' kg', tinSteelKg * rSteel], ['Cement', tinCement + ' bag', tinCement * rCement], ['Labor', Math.round(rLabor * 100) + '%', tinSub * rLabor]];
+        secTotal = tinTotal;
+      } else {
+        kpis = [['বেইজ', fmt(baseTotal)], ['কলাম', fmt(colTotal)], ['বিম', fmt(beamTotal)], ['ছাদ', fmt(slabTotal)]];
+        rows = [['Base', baseCount + ' nos', baseTotal], ['Column', colCount + ' nos', colTotal], ['Beam', beamLen + ' ft', beamTotal], ['Slab', Math.round(slabArea) + ' sft', slabTotal], ['Brick/Block', brickQty + ' pcs', brickTotal], ['Tin-shed', tinSheets + ' pcs', tinTotal]];
+        secTotal = baseTotal + colTotal + beamTotal + slabTotal + brickTotal;
+      }
+
+      document.getElementById('kpis').innerHTML = kpis.map(([k, v]) => `<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
+      document.getElementById('rows').innerHTML = rows.map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${fmt(c)}</td></tr>`).join('');
+      document.getElementById('sec-total').textContent = fmt(secTotal);
+      document.getElementById('per-unit-note').textContent = note;
+
+      const totKg = baseKg + colKg + colRingKg + beamKg + beamRingKg + slabKg;
+      const totCement = baseMat.cementBags + colMat.cementBags + beamMat.cementBags + slabMat.cementBags + brickCement;
+      const totSand = baseMat.sandCft + colMat.sandCft + beamMat.sandCft + slabMat.sandCft + brickSand;
+      const totStone = baseMat.stoneCft + colMat.stoneCft + beamMat.stoneCft + slabMat.stoneCft;
+      const grandCost = baseTotal + colTotal + beamTotal + slabTotal + brickTotal;
+
+      document.getElementById('grand-kpis').innerHTML = [
+        ['মোট রড', Math.round(totKg) + ' kg'],
+        ['মোট সিমেন্ট', totCement + ' bags'],
+        ['মোট বালু', totSand + ' cft'],
+        ['মোট পাথর', totStone + ' cft'],
+        ['মোট ইট/ব্লক', brickQty + ' pcs'],
+        ['সর্বমোট বাজেট (RCC)', fmt(grandCost)]
+      ].map(([k, v]) => `<div class="g-box"><small>${k}</small><strong>${v}</strong></div>`).join('');
+      document.getElementById('grand-note').textContent = `টিনসেট আলাদা হিসাব: ${fmt(tinTotal)}`;
+    }
+
+    function copyAll() {
+      const lines = [document.getElementById('t-title').textContent + ' — ' + state.sec.toUpperCase()];
+      document.querySelectorAll('#rows tr').forEach(tr => {
+        const t = [...tr.children].map(x => x.textContent.trim());
+        lines.push(`${t[0]}: ${t[1]} -> ${t[2]}`);
+      });
+      lines.push(`Section Total: ${document.getElementById('sec-total').textContent}`);
+      lines.push('Developer: মজনু মিয়া');
+      navigator.clipboard?.writeText(lines.join('\n'));
+      alert(state.lang === 'bn' ? 'হিসাব কপি হয়েছে!' : 'Copied!');
+    }
+
+    loadStorage();
+    render();
+  </script>
+</body>
+</html>
