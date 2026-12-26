@@ -16,20 +16,21 @@
     header, .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; position: relative; }
     header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .avatar-slot {
-      width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--primary);
+    .passport-slot {
+      width: 44px; height: 56px; border-radius: 6px; border: 2px solid var(--primary);
       background: var(--primary-soft); color: #042f2e; font-weight: 800; font-size: 0.85rem;
       display: flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 auto;
     }
-    .avatar-slot img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .passport-slot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: none; }
     header h1 { margin: 0; font-size: 1.3rem; }
-    header p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+    header .sub-help { font-size: 0.84rem; color: var(--primary); font-weight: 600; }
     button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
     button.active, button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     button.submit-btn { margin-top: 14px; width: 100%; padding: 11px; background: #0f172a; color: #fff; border: none; font-weight: 700; font-size: 0.95rem; }
     button.submit-btn:hover { background: var(--primary); }
     .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .sec-head h2 { margin: 0; }
+    .sec-head h2 { margin: 0; font-size: 1.08rem; }
     .mini-calc-btn {
       padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       border: 1px solid var(--primary); background: var(--primary-soft); color: #042f2e;
@@ -37,7 +38,7 @@
     }
     .mini-calc-btn:hover { background: var(--primary); color: #fff; }
     .mini-calc-pop {
-      position: absolute; top: 56px; right: 16px; width: 290px; max-width: calc(100% - 32px);
+      position: absolute; top: 56px; right: 16px; width: 295px; max-width: calc(100% - 32px);
       background: #0f172a; color: #fff; border-radius: 12px; padding: 12px;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25); z-index: 40;
     }
@@ -55,8 +56,8 @@
     .mc-apply { flex: 1; background: #14b8a6; color: #042f2e; border: none; font-weight: 800; }
     .mc-clear { background: #334155; color: #fff; border: none; }
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .sec-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .sec-btn { padding: 11px 9px; border: 2px solid var(--line); border-radius: 12px; font-weight: 700; text-align: center; }
+    .sec-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .sec-btn { padding: 11px 8px; border: 2px solid var(--line); border-radius: 12px; font-weight: 700; text-align: center; }
     .sec-btn.active { border-color: var(--primary); background: var(--primary-soft); color: #042f2e; }
     .sec-btn.saved::after { content: " ✓"; color: var(--ok); }
     .layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 14px; align-items: start; }
@@ -87,11 +88,11 @@
     }
     .dev-label { font-size: 0.85rem; font-weight: 700; color: var(--primary); letter-spacing: 0.3px; }
     .dev-photo-wrap {
-      width: 88px; height: 88px; margin: 10px auto 8px; border-radius: 50%;
+      width: 72px; height: 90px; margin: 10px auto 8px; border-radius: 8px;
       border: 3px solid var(--primary); overflow: hidden; background: var(--primary-soft);
       display: flex; align-items: center; justify-content: center;
     }
-    .dev-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dev-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
     .dev-name { font-size: 1.08rem; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
     .contact-title { font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
     .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
@@ -119,13 +120,14 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <div class="avatar-slot" id="avatarSlot">
+        <div class="passport-slot" id="avatarSlot">
           <img id="avatarImg" src="https://i.ibb.co/ynBnqdsS/profile-majnu.jpg" alt="মজনু মিয়া" onload="this.style.display='block'; document.getElementById('avatarText').style.display='none';" onerror="this.style.display='none';" />
           <span id="avatarText">MM</span>
         </div>
         <div>
           <h1 id="t-title">ঘরের হিসাব | Ghorer Hisab (BDT)</h1>
           <p id="t-sub">আসসালামু আলাইকুম, আপনাদের সবাইকে আমার এই ওয়েবসাইটে স্বাগতম</p>
+          <p class="sub-help" id="t-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।</p>
         </div>
       </div>
       <div class="no-print">
@@ -143,6 +145,8 @@
       <button class="sec-btn" data-sec="ring" onclick="setSec('ring')">রিং হিসাব (Ring)</button>
       <button class="sec-btn" data-sec="slab" onclick="setSec('slab')">ছাদ (Slab)</button>
       <button class="sec-btn" data-sec="brick" onclick="setSec('brick')">ইট ও ব্লক</button>
+      <button class="sec-btn" data-sec="plaster" onclick="setSec('plaster')">প্লাস্টার</button>
+      <button class="sec-btn" data-sec="wood" onclick="setSec('wood')">কাঠ ও তক্তা</button>
       <button class="sec-btn" data-sec="tin" onclick="setSec('tin')">টিনসেট ঘর</button>
       <button class="sec-btn" data-sec="all" onclick="setSec('all')">পূর্ণাঙ্গ সামারি</button>
     </nav>
@@ -152,7 +156,7 @@
         <!-- 1. BASE -->
         <section class="card sec-panel" id="panel-base">
           <div class="sec-head">
-            <h2>১. বেইজ / ফুটিং (L-বেন্ড ও কভারসহ)</h2>
+            <h2 id="h-base">১. বেইজ / ফুটিং (L-বেন্ড ও কভারসহ)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('base')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -173,7 +177,7 @@
         <!-- 2. COLUMN -->
         <section class="card sec-panel hidden" id="panel-col">
           <div class="sec-head">
-            <h2>২. কলাম (L-স্টার্টার ও ল্যাপসহ)</h2>
+            <h2 id="h-col">২. কলাম (L-স্টার্টার ও ল্যাপসহ)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('col')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -193,7 +197,7 @@
         <!-- 3. BEAM -->
         <section class="card sec-panel hidden" id="panel-beam">
           <div class="sec-head">
-            <h2>৩. বিম (L-অ্যাঙ্কর ও ল্যাপসহ)</h2>
+            <h2 id="h-beam">৩. বিম (L-অ্যাঙ্কর ও ল্যাপসহ)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('beam')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -212,7 +216,7 @@
         <!-- 4. RING CALCULATOR -->
         <section class="card sec-panel hidden" id="panel-ring">
           <div class="sec-head">
-            <h2>৪. রিং হিসাব (বিম ও কলামের রিং / স্টিরাপ)</h2>
+            <h2 id="h-ring">৪. রিং হিসাব (বিম ও কলামের রিং / স্টিরাপ)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('ring')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -234,7 +238,7 @@
         <!-- 5. SLAB -->
         <section class="card sec-panel hidden" id="panel-slab">
           <div class="sec-head">
-            <h2>৫. ছাদ / স্ল্যাব</h2>
+            <h2 id="h-slab">৫. ছাদ / স্ল্যাব</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('slab')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -252,7 +256,7 @@
         <!-- 6. BRICK -->
         <section class="card sec-panel hidden" id="panel-brick">
           <div class="sec-head">
-            <h2>৬. ইট ও ব্লক (ইঞ্জিনিয়ারিং গাঁথুনি ও মর্টার হিসাব)</h2>
+            <h2 id="h-brick">৬. ইট ও ব্লক (ইঞ্জিনিয়ারিং গাঁথুনি ও মর্টার হিসাব)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('brick')">🧮 যোগ/হিসাব</button>
           </div>
           <div class="fields">
@@ -269,10 +273,93 @@
           <div class="status" id="st-brick"></div>
         </section>
 
+        <!-- 6B. PLASTER (INTERNATIONAL METHOD) -->
+        <section class="card sec-panel hidden" id="panel-plaster">
+          <div class="sec-head">
+            <h2 id="h-plaster">প্লাস্টার হিসাব (আন্তর্জাতিক Dry-Volume পদ্ধতি)</h2>
+            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('plaster')">🧮 যোগ/হিসাব</button>
+          </div>
+          <div class="fields">
+            <label>দৈর্ঘ্য (ft)<input type="number" id="plL" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
+            <label>প্রস্থ / উচ্চতা (ft)<input type="number" id="plW" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
+            <label>প্লাস্টারের ধরন<select id="plType" onchange="onPlasterType()"><option value="">--</option><option value="wall">দেয়াল প্লাস্টার (12mm)</option><option value="ceiling">সিলিং প্লাস্টার (10mm)</option><option value="outer">বাইরের প্লাস্টার (18mm)</option></select></label>
+            <label>পুরুত্ব (mm)<input type="number" id="plThickMm" min="6" max="40" oninput="syncPlasterAuto()" /></label>
+            <label>অনুপাত<select id="plRatio" onchange="syncPlasterAuto()"><option value="">--</option><option value="1:4">1:4</option><option value="1:5">1:5</option><option value="1:6">1:6</option></select></label>
+            <label>দরজা/জানালা ছাড় (%)<input type="number" id="plDedPct" min="0" max="50" oninput="syncPlasterAuto()" /></label>
+            <label>ড্রাই গুণক<input type="number" id="plDryFactor" step="0.01" oninput="syncPlasterAuto()" /></label>
+            <label>সিমেন্ট (অটো ব্যাগ)<input type="number" id="plCementAuto" readonly /></label>
+            <label>বালু (অটো cft)<input type="number" id="plSandAuto" readonly /></label>
+          </div>
+          <button class="submit-btn no-print" onclick="submitSection('plaster')">সাবমিট (প্লাস্টার সংরক্ষণ)</button>
+          <div class="status" id="st-plaster"></div>
+        </section>
+
+        <!-- 6C. WOOD / TAKTA (TEXTBOOK INTERNATIONAL FORMULA + OPEN INPUTS) -->
+        <section class="card sec-panel hidden" id="panel-wood">
+          <div class="sec-head">
+            <h2 id="h-wood">কাঠ ও তক্তা হিসাব (বইয়ের নিয়মে CFT / Board Feet)</h2>
+            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('wood')">🧮 যোগ/হিসাব</button>
+          </div>
+
+          <div class="sub-tabs no-print">
+            <button type="button" class="active" data-wsub="open" onclick="setWoodSub('open')">তক্তা / কাঠ (দৈর্ঘ্য×প্রস্থ×পুরুত্ব)</button>
+            <button type="button" data-wsub="join" onclick="setWoodSub('join')">জোড়া তক্তা (5"+5" / 4"+4")</button>
+            <button type="button" data-wsub="col" onclick="setWoodSub('col')">পিলার / কলাম (৪ কোণা)</button>
+            <button type="button" data-wsub="sec" onclick="setWoodSub('sec')">সেকশন (8×10, 8×8, 6×6, 5×5, 4×4)</button>
+          </div>
+
+          <div class="wood-sub" id="wsub-open">
+            <div class="fields">
+              <label>তক্তা/কাঠের সংখ্যা<input type="number" id="wdQty" min="0" oninput="syncWoodAuto()" /></label>
+              <label>দৈর্ঘ্য (ft)<input type="number" id="wdLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>প্রস্থ (inch)<input type="number" id="wdWidthIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>পুরুত্ব (inch)<input type="number" id="wdThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
+            </div>
+          </div>
+
+          <div class="wood-sub hidden" id="wsub-join">
+            <div class="fields">
+              <label>একটি তক্তার প্রস্থ (inch, যেমন 5)<input type="number" id="wdPairIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>জোড়া সংখ্যা (যেমন 2 = 5"+5")<input type="number" id="wdPairMult" min="1" max="6" oninput="syncWoodAuto()" /></label>
+              <label>জোড়া তক্তার দৈর্ঘ্য (ft)<input type="number" id="wdPairLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>জোড়া তক্তার পুরুত্ব (inch)<input type="number" id="wdPairThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
+            </div>
+          </div>
+
+          <div class="wood-sub hidden" id="wsub-col">
+            <div class="fields">
+              <label>পিলার/কলাম সংখ্যা (যেমন 5)<input type="number" id="wdColCount" min="0" oninput="syncWoodAuto()" /></label>
+              <label>প্রতি পিলারে তক্তা (যেমন 4)<input type="number" id="wdColSides" min="0" oninput="syncWoodAuto()" /></label>
+              <label>পিলারের উচ্চতা (ft)<input type="number" id="wdColH" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>কলাম তক্তার প্রস্থ×পুরুত্ব (inch, যেমন 5x1)<input type="text" id="wdColDim" oninput="syncWoodAuto()" /></label>
+            </div>
+          </div>
+
+          <div class="wood-sub hidden" id="wsub-sec">
+            <div class="fields">
+              <label>সেকশন<select id="wdSecChoice" onchange="syncWoodAuto()"><option value="">--</option><option value="8x10">8" × 10"</option><option value="8x8">8" × 8"</option><option value="6x6">6" × 6"</option><option value="5x5">5" × 5"</option><option value="4x4">4" × 4"</option></select></label>
+              <label>সেকশন সংখ্যা<input type="number" id="wdSecCount" min="0" oninput="syncWoodAuto()" /></label>
+              <label>দৈর্ঘ্য (ft)<input type="number" id="wdSecLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+              <label>অতিরিক্ত তক্তা (pcs)<input type="number" id="wdExtraBoards" min="0" oninput="syncWoodAuto()" /></label>
+            </div>
+          </div>
+
+          <div class="fields" style="margin-top:10px;">
+            <label>কাঠের দর / CFT (৳)<input type="number" id="wdRateCft" min="0" /></label>
+            <label>কাঠের বার্জিত / মার্জিন (%)<input type="number" id="wdMarginPct" min="0" max="100" /></label>
+            <label>মোট কাঠ (CFT)<input type="number" id="wdCftAuto" readonly /></label>
+            <label>মোট বোর্ড ফিট (BF)<input type="number" id="wdBfAuto" readonly /></label>
+            <label>মোট তক্তা (pcs)<input type="number" id="wdBoardsAuto" readonly /></label>
+          </div>
+
+          <button class="submit-btn no-print" onclick="submitSection('wood')">সাবমিট (কাঠ ও তক্তা সংরক্ষণ)</button>
+          <div class="status" id="st-wood"></div>
+        </section>
+
         <!-- 7. TIN -->
         <section class="card sec-panel hidden" id="panel-tin">
           <div class="sec-head">
-            <h2>৭. টিনসেট ঘর (আলাদা পূর্ণাঙ্গ পার্ট)</h2>
+            <h2 id="h-tin">৭. টিনসেট ঘর (আলাদা পূর্ণাঙ্গ পার্ট)</h2>
             <button type="button" class="mini-calc-btn" onclick="openMiniCalc('tin')">🧮 যোগ/হিসাব</button>
           </div>
 
@@ -287,8 +374,8 @@
             <div class="fields">
               <label>দৈর্ঘ্য (ft)<input type="number" id="tinL" min="0" step="0.5" oninput="syncTinAuto()" /></label>
               <label>প্রস্থ (ft)<input type="number" id="tinW" min="0" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>পিলার স্পেসিং (ft)<input type="number" id="tinPillarSpace" min="4" step="1" value="10" oninput="syncTinAuto()" /></label>
-              <label>পিলার সংখ্যা (অটো)<input type="number" id="tinPosts" min="0" oninput="this.dataset.manual='1'" /></label>
+              <label>পিলার স্পেসিং (ft)<input type="number" id="tinPillarSpace" min="4" step="1" oninput="syncTinAuto()" /></label>
+              <label>পিলার সংখ্যা<input type="number" id="tinPosts" min="0" oninput="this.dataset.manual='1'" /></label>
               <label>পিলার উচ্চতা (ft)<input type="number" id="tinH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
               <label>প্রতি পিলার খরচ (৳)<input type="number" id="tinPillarCost" min="0" /></label>
             </div>
@@ -296,9 +383,9 @@
 
           <div class="tin-sub hidden" id="tsub-sheet">
             <div class="fields">
-              <label>টিনের সাইজ (ft)<select id="tinSheetFt" onchange="syncTinAuto()"><option value="6">6 ft</option><option value="7">7 ft</option><option value="8">8 ft</option><option value="9">9 ft</option><option value="10" selected>10 ft</option><option value="12">12 ft</option></select></label>
-              <label>ঢাল গুণক<input type="number" id="tinSlope" step="0.05" value="1.15" oninput="syncTinAuto()" /></label>
-              <label>বেড়া কি টিনের?<select id="tinWallIsTin" onchange="syncTinAuto()"><option value="yes" selected>হ্যাঁ (৩ft বাদে)</option><option value="no">না (শুধু ছাদ)</option></select></label>
+              <label>টিনের সাইজ (ft)<select id="tinSheetFt" onchange="syncTinAuto()"><option value="">--</option><option value="6">6 ft</option><option value="7">7 ft</option><option value="8">8 ft</option><option value="9">9 ft</option><option value="10">10 ft</option><option value="12">12 ft</option></select></label>
+              <label>ঢাল গুণক<input type="number" id="tinSlope" step="0.05" oninput="syncTinAuto()" /></label>
+              <label>বেড়া কি টিনের?<select id="tinWallIsTin" onchange="syncTinAuto()"><option value="yes">হ্যাঁ (৩ft বাদে)</option><option value="no">না (শুধু ছাদ)</option></select></label>
               <label>মোট টিন শিট (অটো)<input type="number" id="tinSheetsAuto" readonly /></label>
               <label>মোট টিন (ft, অটো)<input type="number" id="tinTotalFtAuto" readonly /></label>
             </div>
@@ -307,7 +394,7 @@
           <div class="tin-sub hidden" id="tsub-rafter">
             <div class="fields">
               <label>বর্গার ধরন<select id="tinRafterKind"><option value="wood">কাঠের বর্গা</option><option value="steel">স্টিল / পাইপ</option></select></label>
-              <label>বর্গা স্পেসিং (ft)<input type="number" id="tinRafterSpace" min="2" step="0.5" value="4" oninput="syncTinAuto()" /></label>
+              <label>বর্গা স্পেসিং (ft)<input type="number" id="tinRafterSpace" min="2" step="0.5" oninput="syncTinAuto()" /></label>
               <label>পার্লিন লাইন<input type="number" id="tinPurlins" min="0" oninput="syncTinAuto()" /></label>
               <label>মোট বর্গা সংখ্যা (অটো)<input type="number" id="tinRafterCountAuto" readonly /></label>
               <label>মোট বর্গা (ft, অটো)<input type="number" id="tinRafterFtAuto" readonly /></label>
@@ -317,8 +404,8 @@
 
           <div class="tin-sub hidden" id="tsub-halfwall">
             <div class="fields">
-              <label>হাফ-ওয়াল উচ্চতা (ft)<input type="number" id="tinHalfWallH" min="0" step="0.5" value="3" oninput="syncTinAuto()" /></label>
-              <label>দরজা/জানালা ছাড় (%)<input type="number" id="tinOpenPct" min="0" max="50" value="10" /></label>
+              <label>হাফ-ওয়াল উচ্চতা (ft)<input type="number" id="tinHalfWallH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
+              <label>দরজা/জানালা ছাড় (%)<input type="number" id="tinOpenPct" min="0" max="50" /></label>
               <label>ইটের দর / pcs (৳)<input type="number" id="tinBrickRate" min="0" /></label>
             </div>
           </div>
@@ -329,15 +416,15 @@
 
         <!-- 8. ALL -->
         <section class="card sec-panel hidden" id="panel-all">
-          <h2>৮. পূর্ণাঙ্গ সামারি</h2>
-          <p class="note">সব সাবমিট করা সেকশনের রড, রিং, সিমেন্ট, বালু, পাথর, ইট/ব্লক ও টিনের হিসাব নিচে যুক্ত হয়েছে।</p>
+          <h2 id="h-all">৮. পূর্ণাঙ্গ সামারি</h2>
+          <p class="note">সব সাবমিট করা সেকশনের রড, রিং, সিমেন্ট, বালু, পাথর, ইট/ব্লক, প্লাস্টার, কাঠ ও টিনের হিসাব নিচে যুক্ত হয়েছে।</p>
           <button class="submit-btn no-print" onclick="submitSection('all')">সাবমিট (সামারি আপডেট)</button>
           <div class="status" id="st-all"></div>
         </section>
 
         <!-- RATES -->
         <section class="card no-print">
-          <h2>বাজার দর ও মার্জিন (BDT)</h2>
+          <h2 id="h-rates">বাজার দর ও মার্জিন (BDT)</h2>
           <div class="fields">
             <label>রড / kg (৳)<input type="number" id="rSteel" /></label>
             <label>সিমেন্ট / bag (৳)<input type="number" id="rCement" /></label>
@@ -358,17 +445,17 @@
           <h2 id="out-title">সংরক্ষিত সেকশনের হিসাব</h2>
           <div class="kpi-grid" id="kpis"></div>
           <table>
-            <thead><tr><th>আইটেম</th><th class="num">পরিমাণ</th><th class="num">খরচ</th></tr></thead>
+            <thead><tr><th id="th-item">আইটেম</th><th class="num" id="th-qty">পরিমাণ</th><th class="num" id="th-cost">খরচ</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
-          <div class="total-box"><span>মোট খরচ</span><strong id="sec-total">৳0</strong></div>
+          <div class="total-box"><span id="lbl-total">মোট খরচ</span><strong id="sec-total">৳0</strong></div>
           <p class="note" id="out-note"></p>
         </section>
       </div>
     </div>
 
     <section class="grand-banner">
-      <h2>সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ হিসাব (Grand Total)</h2>
+      <h2 id="h-grand">সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ হিসাব (Grand Total)</h2>
       <div class="grand-grid" id="grand-kpis"></div>
     </section>
 
@@ -381,28 +468,12 @@
 
       <div class="contact-title">যোগাযোগের জন্য</div>
       <div class="social-links">
-        <a class="social-btn" href="tel:01307830655">
-          <span class="social-badge b-imo">i</span>
-          <span>ইমো: 01307830655</span>
-        </a>
-        <a class="social-btn" href="https://wa.me/97451852459" target="_blank" rel="noopener noreferrer">
-          <span class="social-badge b-wa">W</span>
-          <span>হোয়াটসঅ্যাপ: +974 51852459</span>
-        </a>
-        <a class="social-btn" href="https://www.facebook.com/photo/?fbid=122124637293279619&set=a.122096244477279619" target="_blank" rel="noopener noreferrer">
-          <span class="social-badge b-fb">f</span>
-          <span>ফেসবুক</span>
-        </a>
-        <a class="social-btn" href="https://www.bangla-kobita.com/mojnumiah123/" target="_blank" rel="noopener noreferrer">
-          <span class="social-badge b-blog">ক</span>
-          <span>বাংলা কবিতা ব্লগ</span>
-        </a>
-        <a class="social-btn" href="https://whispersaftermidnight396-collab.github.io/mojnu-miah-poetry/" target="_blank" rel="noopener noreferrer">
-          <span class="social-badge b-po">P</span>
-          <span>কবিতা পোর্টাল</span>
-        </a>
+        <a class="social-btn" href="tel:01307830655"><span class="social-badge b-imo">i</span><span>ইমো: 01307830655</span></a>
+        <a class="social-btn" href="https://wa.me/97451852459" target="_blank" rel="noopener noreferrer"><span class="social-badge b-wa">W</span><span>হোয়াটসঅ্যাপ: +974 51852459</span></a>
+        <a class="social-btn" href="https://www.facebook.com/photo/?fbid=122124637293279619&set=a.122096244477279619" target="_blank" rel="noopener noreferrer"><span class="social-badge b-fb">f</span><span>ফেসবুক</span></a>
+        <a class="social-btn" href="https://www.bangla-kobita.com/mojnumiah123/" target="_blank" rel="noopener noreferrer"><span class="social-badge b-blog">ক</span><span>বাংলা কবিতা ব্লগ</span></a>
+        <a class="social-btn" href="https://whispersaftermidnight396-collab.github.io/mojnu-miah-poetry/" target="_blank" rel="noopener noreferrer"><span class="social-badge b-po">P</span><span>কবিতা পোর্টাল</span></a>
       </div>
-
       <div class="copy-line">© 2026 মজনু মিয়া (Mojnu Mia) — সর্বস্বত্ব সংরক্ষিত।</div>
     </footer>
   </div>
@@ -426,8 +497,28 @@
   </div>
 
   <script>
-    const KEY = 'ghorer_hisab_eng_v3';
-    const state = { lang: 'bn', sec: 'base', saved: { rates: { rMarkup: '10' } } };
+    const KEY = 'ghorer_hisab_eng_v6';
+    const state = { lang: 'bn', sec: 'base', saved: { rates: {} } };
+    const i18n = {
+      bn: {
+        title: 'ঘরের হিসাব | Ghorer Hisab (BDT)',
+        sub: 'আসসালামু আলাইকুম, আপনাদের সবাইকে আমার এই ওয়েবসাইটে স্বাগতম',
+        help: 'এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।',
+        clear: 'সব মুছুন', print: 'প্রিন্ট / PDF', outTitle: 'সংরক্ষিত সেকশনের হিসাব',
+        item: 'আইটেম', qty: 'পরিমাণ', cost: 'খরচ', total: 'মোট খরচ',
+        grand: 'সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ হিসাব (Grand Total)',
+        nav: { base:'বেইজ (Base)', col:'কলাম (Column)', beam:'বিম (Beam)', ring:'রিং হিসাব (Ring)', slab:'ছাদ (Slab)', brick:'ইট ও ব্লক', plaster:'প্লাস্টার', wood:'কাঠ ও তক্তা', tin:'টিনসেট ঘর', all:'পূর্ণাঙ্গ সামারি' }
+      },
+      en: {
+        title: 'House Estimator | Ghorer Hisab (BDT)',
+        sub: 'Assalamu Alaikum, welcome to this estimation website.',
+        help: 'Built for people who find house construction calculations difficult to do or understand.',
+        clear: 'Clear All', print: 'Print / PDF', outTitle: 'Saved Section Breakdown',
+        item: 'Item', qty: 'Quantity', cost: 'Cost', total: 'Total Cost',
+        grand: 'Grand Total Across All Submitted Sections',
+        nav: { base:'Base', col:'Column', beam:'Beam', ring:'Ring', slab:'Slab', brick:'Brick/Block', plaster:'Plaster', wood:'Wood & Boards', tin:'Tin-shed', all:'Summary' }
+      }
+    };
     const fields = {
       base: ['baseCount','baseL','baseW','baseCover','baseBarsPerSide','baseMm','baseBendFt','baseThick','baseRatio'],
       col: ['colCount','colH','colSize','colBars','colMm','colDevFt','colLapPct','colRatio'],
@@ -435,21 +526,21 @@
       ring: ['ringBeamLen','ringBeamSize','ringBeamSpace','ringColCount','ringColH','ringColSize','ringColSpace','ringCover','ringHookIn','ringMm'],
       slab: ['slabL','slabW','slabThick','slabMm','slabSpace','slabRatio'],
       brick: ['wallLen','wallH','wallThickIn','unitKind','uLen','uH','mortarRatio','openPct'],
-      tin: [
-        'tinL','tinW','tinH','tinPillarSpace','tinPosts','tinPillarCost',
-        'tinSheetFt','tinSlope','tinWallIsTin','tinPurlins','tinRafterKind',
-        'tinRafterSpace','rRafterFt','tinHalfWallH','tinOpenPct','tinBrickRate'
-      ],
+      plaster: ['plL','plW','plType','plThickMm','plRatio','plDedPct','plDryFactor'],
+      wood: ['wdQty','wdLenFt','wdWidthIn','wdThickIn','wdPairIn','wdPairMult','wdPairLenFt','wdPairThickIn','wdColCount','wdColSides','wdColH','wdColDim','wdSecChoice','wdSecCount','wdSecLenFt','wdExtraBoards','wdRateCft','wdMarginPct'],
+      tin: ['tinL','tinW','tinH','tinPillarSpace','tinPosts','tinPillarCost','tinSheetFt','tinSlope','tinWallIsTin','tinPurlins','tinRafterKind','tinRafterSpace','rRafterFt','tinHalfWallH','tinOpenPct','tinBrickRate'],
       rates: ['rSteel','rCement','rSand','rStone','rBrick','rTin','rMarkup','rLabor']
     };
     const calcTargets = {
-      base: [['baseCount','বেইজ সংখ্যা'],['baseL','দৈর্ঘ্য (ft)'],['baseW','প্রস্থ (ft)'],['baseThick','পুরুত্ব (inch)']],
-      col: [['colCount','কলাম সংখ্যা'],['colH','উচ্চতা (ft)'],['colBars','মেইন রড সংখ্যা']],
-      beam: [['beamLen','মোট দৈর্ঘ্য (ft)'],['beamBars','মেইন রড সংখ্যা']],
-      ring: [['ringBeamLen','বিমের দৈর্ঘ্য (ft)'],['ringColCount','কলাম সংখ্যা'],['ringColH','কলামের উচ্চতা (ft)']],
-      slab: [['slabL','দৈর্ঘ্য (ft)'],['slabW','প্রস্থ (ft)'],['slabThick','পুরুত্ব (inch)']],
-      brick: [['wallLen','মোট দেয়াল (ft)'],['wallH','উচ্চতা (ft)'],['openPct','ছাড় (%)']],
-      tin: [['tinL','দৈর্ঘ্য (ft)'],['tinW','প্রস্থ (ft)'],['tinH','পিলার উচ্চতা (ft)'],['tinPosts','পিলার সংখ্যা']]
+      base: [['baseCount','Count'],['baseL','Length (ft)'],['baseW','Width (ft)'],['baseThick','Thickness (in)']],
+      col: [['colCount','Count'],['colH','Height (ft)'],['colBars','Bars']],
+      beam: [['beamLen','Length (ft)'],['beamBars','Bars']],
+      ring: [['ringBeamLen','Beam Len (ft)'],['ringColCount','Col Count'],['ringColH','Col H (ft)']],
+      slab: [['slabL','Length (ft)'],['slabW','Width (ft)'],['slabThick','Thickness (in)']],
+      brick: [['wallLen','Wall Len (ft)'],['wallH','Wall H (ft)'],['openPct','Deduction (%)']],
+      plaster: [['plL','Length (ft)'],['plW','Width/H (ft)'],['plThickMm','Thickness (mm)'],['plDedPct','Deduction (%)']],
+      wood: [['wdQty','Qty'],['wdLenFt','Length (ft)'],['wdWidthIn','Width (in)'],['wdThickIn','Thick (in)']],
+      tin: [['tinL','Length (ft)'],['tinW','Width (ft)'],['tinH','Height (ft)'],['tinPosts','Posts']]
     };
 
     function openMiniCalc(sec) {
@@ -457,46 +548,80 @@
       const pop = document.getElementById('miniCalcPop');
       const sel = document.getElementById('mcTarget');
       sel.innerHTML = (calcTargets[sec] || []).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
-      document.getElementById('mcTitle').textContent = 'কুইক ক্যালকুলেটর — ' + (panel?.querySelector('h2')?.textContent || '');
-      const curVal = document.getElementById(sel.value)?.value || '';
-      document.getElementById('mcExpr').value = curVal;
-      evalMiniCalc();
-      panel.appendChild(pop);
-      pop.classList.remove('hidden');
-      document.getElementById('mcExpr').focus();
+      document.getElementById('mcTitle').textContent = panel?.querySelector('h2')?.textContent || 'Calc';
+      document.getElementById('mcExpr').value = document.getElementById(sel.value)?.value || '';
+      evalMiniCalc(); panel.appendChild(pop); pop.classList.remove('hidden'); document.getElementById('mcExpr').focus();
     }
-    function closeMiniCalc() {
-      document.getElementById('miniCalcPop').classList.add('hidden');
-    }
-    function addCurrentToExpr() {
-      const inp = document.getElementById('mcExpr');
-      const v = inp.value.trim();
-      if (!v || /[+\-*/]$/.test(v)) return;
-      inp.value = v + '+';
-      inp.focus();
-    }
+    function closeMiniCalc() { document.getElementById('miniCalcPop').classList.add('hidden'); }
+    function addCurrentToExpr() { const v = mcExpr.value.trim(); if (v && !/[+\-*/]$/.test(v)) { mcExpr.value = v + '+'; mcExpr.focus(); } }
     function evalMiniCalc() {
-      const raw = (document.getElementById('mcExpr').value || '').replace(/×/g,'*').replace(/÷/g,'/');
-      const clean = raw.replace(/[^0-9+\-*/().\s]/g, '');
-      let val = 0;
-      try {
-        if (clean.trim()) val = Function('"use strict";return (' + clean + ')')();
-        if (!Number.isFinite(val)) val = 0;
-      } catch(e) { val = 0; }
-      const rounded = Math.round(val * 100) / 100;
-      document.getElementById('mcValue').textContent = rounded;
-      return rounded;
+      const clean = (mcExpr.value || '').replace(/×/g,'*').replace(/÷/g,'/').replace(/[^0-9+\-*/().\s]/g,'');
+      let val = 0; try { if (clean.trim()) val = Function('"use strict";return (' + clean + ')')(); if (!Number.isFinite(val)) val = 0; } catch(e) { val = 0; }
+      const r = Math.round(val*100)/100; mcValue.textContent = r; return r;
     }
-    function applyMiniCalc() {
-      const targetId = document.getElementById('mcTarget').value;
-      const val = evalMiniCalc();
-      const el = document.getElementById(targetId);
-      if (el) { el.value = val; el.dispatchEvent(new Event('input')); }
-      closeMiniCalc();
+    function applyMiniCalc() { const el = document.getElementById(mcTarget.value); if (el) { el.value = evalMiniCalc(); el.dispatchEvent(new Event('input')); } closeMiniCalc(); }
+    function clearMiniCalc() { mcExpr.value = ''; mcValue.textContent = '0'; }
+
+    function onPlasterType() {
+      if (plType.value === 'ceiling') plThickMm.value = '10';
+      else if (plType.value === 'outer') plThickMm.value = '18';
+      else if (plType.value === 'wall') plThickMm.value = '12';
+      syncPlasterAuto();
     }
-    function clearMiniCalc() {
-      document.getElementById('mcExpr').value = '';
-      document.getElementById('mcValue').textContent = '0';
+    function calcPlasterData(o) {
+      const L = +(o.plL||0), W = +(o.plW||0);
+      const ded = Math.min(50, Math.max(0, +(o.plDedPct||0)));
+      const area = L * W * (1 - ded/100);
+      const thickFt = (+(o.plThickMm||0)) / 304.8;
+      const dryF = +(o.plDryFactor||0);
+      const dryVol = (area > 0 && thickFt > 0 && dryF > 0) ? area * thickFt * dryF : 0;
+      const parts = o.plRatio==='1:4' ? [1,4] : o.plRatio==='1:6' ? [1,6] : [1,5];
+      const cement = dryVol > 0 ? Math.ceil((dryVol*(parts[0]/(parts[0]+parts[1])))/1.25) : 0;
+      const sand = dryVol > 0 ? Math.round(dryVol*(parts[1]/(parts[0]+parts[1]))) : 0;
+      return { area, dryVol, cement, sand, parts };
+    }
+    function syncPlasterAuto() {
+      const d = calcPlasterData({ plL:plL.value, plW:plW.value, plThickMm:plThickMm.value, plRatio:plRatio.value, plDedPct:plDedPct.value, plDryFactor:plDryFactor.value });
+      plCementAuto.value = d.cement || ''; plSandAuto.value = d.sand || '';
+    }
+
+    function setWoodSub(sub) {
+      document.querySelectorAll('#panel-wood .sub-tabs button').forEach(b => b.classList.toggle('active', b.dataset.wsub === sub));
+      document.querySelectorAll('#panel-wood .wood-sub').forEach(d => d.classList.toggle('hidden', d.id !== 'wsub-' + sub));
+    }
+    const parseDim = s => { const m = (s||'').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i); return m ? [+m[1], +m[2]] : [0,0]; };
+    function calcWoodData(o) {
+      const qty = +(o.wdQty||0), len = +(o.wdLenFt||0), wIn = +(o.wdWidthIn||0), tIn = +(o.wdThickIn||0);
+      const openCft = (qty>0 && len>0 && wIn>0 && tIn>0) ? qty * (len * wIn * tIn) / 144 : 0;
+
+      const pIn = +(o.wdPairIn||0), pMult = Math.max(1, +(o.wdPairMult||1)), pLen = +(o.wdPairLenFt||0), pThick = +(o.wdPairThickIn||0);
+      const pairCft = (pIn>0 && pLen>0 && pThick>0) ? pMult * (pLen * (pIn*pMult) * pThick) / 144 : 0;
+
+      const colCnt = +(o.wdColCount||0), colSides = +(o.wdColSides||0), colH = +(o.wdColH||0);
+      const [cW, cT] = parseDim(o.wdColDim);
+      const colBoards = colCnt * colSides;
+      const colCft = (colBoards>0 && colH>0 && cW>0 && cT>0) ? colBoards * (colH * cW * cT) / 144 : 0;
+
+      const [sA, sB] = parseDim(o.wdSecChoice);
+      const secCnt = +(o.wdSecCount||0), secLen = +(o.wdSecLenFt||0);
+      const secCft = (secCnt>0 && secLen>0 && sA>0 && sB>0) ? secCnt * (secLen * sA * sB) / 144 : 0;
+
+      const extra = +(o.wdExtraBoards||0);
+      const cft = openCft + pairCft + colCft + secCft;
+      const bf = cft * 12;
+      const boards = (qty>0 ? qty : 0) + (pairCft>0 ? pMult : 0) + colBoards + secCnt + extra;
+      return { cft, bf, boards, colBoards };
+    }
+    function syncWoodAuto() {
+      const d = calcWoodData({
+        wdQty:wdQty.value, wdLenFt:wdLenFt.value, wdWidthIn:wdWidthIn.value, wdThickIn:wdThickIn.value,
+        wdPairIn:wdPairIn.value, wdPairMult:wdPairMult.value, wdPairLenFt:wdPairLenFt.value, wdPairThickIn:wdPairThickIn.value,
+        wdColCount:wdColCount.value, wdColSides:wdColSides.value, wdColH:wdColH.value, wdColDim:wdColDim.value,
+        wdSecChoice:wdSecChoice.value, wdSecCount:wdSecCount.value, wdSecLenFt:wdSecLenFt.value, wdExtraBoards:wdExtraBoards.value
+      });
+      wdCftAuto.value = d.cft ? (Math.round(d.cft*100)/100) : '';
+      wdBfAuto.value = d.bf ? (Math.round(d.bf*100)/100) : '';
+      wdBoardsAuto.value = d.boards || '';
     }
 
     function setTinSub(sub) {
@@ -504,36 +629,24 @@
       document.querySelectorAll('#panel-tin .tin-sub').forEach(d => d.classList.toggle('hidden', d.id !== 'tsub-' + sub));
     }
     function syncTinAuto() {
-      const L = +document.getElementById('tinL').value || 0;
-      const W = +document.getElementById('tinW').value || 0;
-      const H = +document.getElementById('tinH').value || 0;
-      const pSpace = Math.max(1, +document.getElementById('tinPillarSpace').value || 10);
-      const autoPosts = (L > 0 && W > 0) ? (Math.ceil(L / pSpace) + 1) * 2 + Math.max(0, Math.ceil(W / pSpace) - 1) * 2 : 0;
-      const postsEl = document.getElementById('tinPosts');
-      if (postsEl && !postsEl.dataset.manual) postsEl.value = autoPosts || '';
-
-      const sheetFt = Math.max(1, +document.getElementById('tinSheetFt').value || 10);
-      const slope = Math.max(1, +document.getElementById('tinSlope').value || 1.15);
-      const effW = 2.5;
-      const roofSheets = (L > 0 && W > 0) ? Math.ceil((L * W * slope) / (sheetFt * effW)) : 0;
-      const wallH = Math.max(0, H - (+document.getElementById('tinHalfWallH').value || 3));
-      const wallSheets = (document.getElementById('tinWallIsTin').value === 'yes' && L > 0 && W > 0 && wallH > 0)
-        ? Math.ceil((2 * (L + W) * wallH) / (sheetFt * effW)) : 0;
-      const totalSheets = roofSheets + wallSheets;
-      document.getElementById('tinSheetsAuto').value = totalSheets;
-      document.getElementById('tinTotalFtAuto').value = totalSheets * sheetFt;
-
-      const rSpace = Math.max(1, +document.getElementById('tinRafterSpace').value || 4);
-      const purlins = +document.getElementById('tinPurlins').value || 0;
-      const rafterLines = (L > 0 ? Math.ceil(L / rSpace) + 1 : 0) + purlins;
-      document.getElementById('tinRafterCountAuto').value = rafterLines;
-      document.getElementById('tinRafterFtAuto').value = rafterLines * W;
+      const L = +tinL.value||0, W = +tinW.value||0, H = +tinH.value||0;
+      const pSpace = +tinPillarSpace.value||0;
+      const autoPosts = (L>0&&W>0&&pSpace>0) ? (Math.ceil(L/pSpace)+1)*2 + Math.max(0,Math.ceil(W/pSpace)-1)*2 : 0;
+      if (tinPosts && !tinPosts.dataset.manual) tinPosts.value = autoPosts || '';
+      const sheetFt = +tinSheetFt.value||0, slope = +tinSlope.value||0;
+      const roof = (L>0&&W>0&&sheetFt>0&&slope>0) ? Math.ceil((L*W*slope)/(sheetFt*2.5)) : 0;
+      const wallH = Math.max(0, H-(+tinHalfWallH.value||0));
+      const wall = (tinWallIsTin.value==='yes'&&L>0&&W>0&&wallH>0&&sheetFt>0) ? Math.ceil((2*(L+W)*wallH)/(sheetFt*2.5)) : 0;
+      const total = roof + wall;
+      tinSheetsAuto.value = total || ''; tinTotalFtAuto.value = total*sheetFt || '';
+      const rSpace = +tinRafterSpace.value||0, purlins = +tinPurlins.value||0;
+      const lines = (L>0&&rSpace>0 ? Math.ceil(L/rSpace)+1 : 0) + purlins;
+      tinRafterCountAuto.value = lines || ''; tinRafterFtAuto.value = lines*W || '';
     }
 
     const kgFt = mm => ((mm*mm)/162)/3.28084;
     const fmt = n => '৳' + Math.round(n||0).toLocaleString('en-US');
     const num = (o,k) => +(o?.[k] ?? 0) || 0;
-    const parseDim = s => { const m = (s||'').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i); return m ? [+m[1], +m[2]] : [0,0]; };
     function mat(vol, ratio) {
       if (!vol || !ratio) return { c:0, s:0, a:0 };
       const dry = vol*1.54, [c,s,a] = ratio==='1:1.5:3'?[1,1.5,3]:[1,2,4], sum=c+s+a;
@@ -543,67 +656,76 @@
       try {
         const p = JSON.parse(localStorage.getItem(KEY) || '{}');
         if (p.saved) state.saved = { ...state.saved, ...p.saved };
+        if (p.lang) state.lang = p.lang;
         Object.entries(state.saved).forEach(([sec, data]) => {
           (fields[sec]||[]).forEach(id => { const el = document.getElementById(id); if (el && data[id] !== undefined) el.value = data[id]; });
           if (sec !== 'rates') document.querySelector(`.sec-btn[data-sec="${sec}"]`)?.classList.add('saved');
         });
       } catch(e){}
-      syncTinAuto();
+      syncTinAuto(); syncPlasterAuto(); syncWoodAuto();
     }
     function submitSection(sec) {
       if (sec !== 'all') {
         const d = {};
         (fields[sec]||[]).forEach(id => d[id] = document.getElementById(id).value);
         state.saved[sec] = d;
-        localStorage.setItem(KEY, JSON.stringify({ saved: state.saved }));
+        localStorage.setItem(KEY, JSON.stringify({ saved: state.saved, lang: state.lang }));
         if (sec !== 'rates') document.querySelector(`.sec-btn[data-sec="${sec}"]`)?.classList.add('saved');
       }
       const st = document.getElementById('st-'+sec);
-      if (st) { st.textContent = 'সাবমিট সম্পন্ন — তথ্য সংরক্ষিত হয়েছে।'; st.classList.add('show'); }
+      if (st) { st.textContent = state.lang === 'en' ? 'Submitted — saved.' : 'সাবমিট সম্পন্ন — তথ্য সংরক্ষিত হয়েছে।'; st.classList.add('show'); }
       render();
     }
     function clearAllSaved() {
-      localStorage.removeItem(KEY);
-      state.saved = { rates: { rMarkup: '10' } };
+      localStorage.removeItem(KEY); state.saved = { rates: {} };
       document.querySelectorAll('input').forEach(i => { i.value = ''; delete i.dataset.manual; });
       document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
-      document.getElementById('rMarkup').value = '10';
-      document.getElementById('tinPillarSpace').value = '10';
-      document.getElementById('tinSheetFt').value = '10';
-      document.getElementById('tinSlope').value = '1.15';
-      document.getElementById('tinRafterSpace').value = '4';
-      document.getElementById('tinHalfWallH').value = '3';
-      document.getElementById('tinOpenPct').value = '10';
       document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('saved'));
-      syncTinAuto();
-      render();
+      document.querySelectorAll('.status').forEach(s => s.classList.remove('show'));
+      syncTinAuto(); syncPlasterAuto(); syncWoodAuto(); render();
     }
     function setSec(sec) {
-      closeMiniCalc();
-      state.sec = sec;
+      closeMiniCalc(); state.sec = sec;
       document.querySelectorAll('.sec-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
       document.querySelectorAll('.sec-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-'+sec));
       render();
     }
     function setLang(l) {
       state.lang = l;
+      localStorage.setItem(KEY, JSON.stringify({ saved: state.saved, lang: state.lang }));
       document.getElementById('lang-bn').classList.toggle('active', l==='bn');
       document.getElementById('lang-en').classList.toggle('active', l==='en');
       render();
     }
     function onUnitKind() {
-      const k = document.getElementById('unitKind').value;
+      const k = unitKind.value;
       if (k==='brick'){ uLen.value=9.5; uH.value=2.75; if(!wallThickIn.value) wallThickIn.value='5'; }
       if (k==='block6'){ uLen.value=16; uH.value=8; wallThickIn.value='6'; }
       if (k==='block4'){ uLen.value=16; uH.value=8; wallThickIn.value='4'; }
     }
     function render() {
+      const T = i18n[state.lang] || i18n.bn;
+      document.getElementById('t-title').textContent = T.title;
+      document.getElementById('t-sub').textContent = T.sub;
+      document.getElementById('t-help').textContent = T.help;
+      document.getElementById('btn-clear').textContent = T.clear;
+      document.getElementById('btn-print').textContent = T.print;
+      document.getElementById('out-title').textContent = T.outTitle;
+      document.getElementById('th-item').textContent = T.item;
+      document.getElementById('th-qty').textContent = T.qty;
+      document.getElementById('th-cost').textContent = T.cost;
+      document.getElementById('lbl-total').textContent = T.total;
+      document.getElementById('h-grand').textContent = T.grand;
+      Object.entries(T.nav).forEach(([k, label]) => {
+        const b = document.querySelector(`.sec-btn[data-sec="${k}"]`);
+        if (b) b.textContent = label;
+      });
+
       const r = state.saved.rates || {};
       const m = 1 + (Math.max(0, num(r,'rMarkup')) / 100);
       const labor = Math.min(1, Math.max(0, num(r,'rLabor') / 100));
       const rSteel = num(r,'rSteel')*m, rCement = num(r,'rCement')*m, rSand = num(r,'rSand')*m, rStone = num(r,'rStone')*m, rBrick = num(r,'rBrick')*m, rTin = num(r,'rTin')*m;
 
-      // Base
       const b = state.saved.base || {};
       const baseCount = num(b,'baseCount'), baseL = num(b,'baseL'), baseW = num(b,'baseW'), baseCov = num(b,'baseCover')/12;
       const baseBars = num(b,'baseBarsPerSide'), baseMm = num(b,'baseMm'), baseBend = num(b,'baseBendFt'), baseThick = num(b,'baseThick');
@@ -613,7 +735,6 @@
       const baseSub = baseKg*rSteel + baseMat.c*rCement + baseMat.s*rSand + baseMat.a*rStone;
       const baseTot = baseSub*(1+labor);
 
-      // Column
       const c = state.saved.col || {};
       const colCount = num(c,'colCount'), colH = num(c,'colH'), colBars = num(c,'colBars'), colMm = num(c,'colMm');
       const [colA, colB] = parseDim(c.colSize);
@@ -624,7 +745,6 @@
       const colSub = colKg*rSteel + colMat.c*rCement + colMat.s*rSand + colMat.a*rStone;
       const colTot = colSub*(1+labor);
 
-      // Beam
       const bm = state.saved.beam || {};
       const beamLen = num(bm,'beamLen'), beamBars = num(bm,'beamBars'), beamMm = num(bm,'beamMm');
       const [beamA, beamB] = parseDim(bm.beamSize);
@@ -635,126 +755,117 @@
       const beamSub = beamKg*rSteel + beamMat.c*rCement + beamMat.s*rSand + beamMat.a*rStone;
       const beamTot = beamSub*(1+labor);
 
-      // Ring
       const rg = state.saved.ring || {};
-      const [rBA, rBB] = parseDim(rg.ringBeamSize);
-      const [rCA, rCB] = parseDim(rg.ringColSize);
+      const [rBA, rBB] = parseDim(rg.ringBeamSize), [rCA, rCB] = parseDim(rg.ringColSize);
       const rCov = num(rg,'ringCover'), rHook = num(rg,'ringHookIn'), rMm = num(rg,'ringMm');
-      const beamRingQty = num(rg,'ringBeamSpace') > 0 ? Math.ceil((num(rg,'ringBeamLen')*12)/num(rg,'ringBeamSpace')) + 1 : 0;
-      const colRingQty = num(rg,'ringColSpace') > 0 ? (Math.ceil((num(rg,'ringColH')*12)/num(rg,'ringColSpace')) + 1) * num(rg,'ringColCount') : 0;
-      const beamRingCutFt = (rBA && rBB) ? ((Math.max(0,rBA-2*rCov) + Math.max(0,rBB-2*rCov))*2 + rHook)/12 : 0;
-      const colRingCutFt = (rCA && rCB) ? ((Math.max(0,rCA-2*rCov) + Math.max(0,rCB-2*rCov))*2 + rHook)/12 : 0;
-      const ringTotalQty = (num(rg,'ringBeamLen')>0 ? beamRingQty : 0) + (num(rg,'ringColCount')>0 ? colRingQty : 0);
-      const ringTotalFt = (num(rg,'ringBeamLen')>0 ? beamRingQty*beamRingCutFt : 0) + (num(rg,'ringColCount')>0 ? colRingQty*colRingCutFt : 0);
+      const beamRingQty = num(rg,'ringBeamSpace')>0 ? Math.ceil((num(rg,'ringBeamLen')*12)/num(rg,'ringBeamSpace'))+1 : 0;
+      const colRingQty = num(rg,'ringColSpace')>0 ? (Math.ceil((num(rg,'ringColH')*12)/num(rg,'ringColSpace'))+1)*num(rg,'ringColCount') : 0;
+      const beamRingCutFt = (rBA&&rBB) ? ((Math.max(0,rBA-2*rCov)+Math.max(0,rBB-2*rCov))*2+rHook)/12 : 0;
+      const colRingCutFt = (rCA&&rCB) ? ((Math.max(0,rCA-2*rCov)+Math.max(0,rCB-2*rCov))*2+rHook)/12 : 0;
+      const ringTotalQty = (num(rg,'ringBeamLen')>0?beamRingQty:0) + (num(rg,'ringColCount')>0?colRingQty:0);
+      const ringTotalFt = (num(rg,'ringBeamLen')>0?beamRingQty*beamRingCutFt:0) + (num(rg,'ringColCount')>0?colRingQty*colRingCutFt:0);
       const ringKg = ringTotalFt * kgFt(rMm);
       const ringTot = ringKg * rSteel * (1+labor);
 
-      // Slab
       const sl = state.saved.slab || {};
       const slabArea = num(sl,'slabL')*num(sl,'slabW'), slabMm = num(sl,'slabMm'), slabSp = num(sl,'slabSpace');
-      const slabFt = slabSp > 0 ? slabArea * (12/slabSp) * 2.05 : 0;
+      const slabFt = slabSp>0 ? slabArea*(12/slabSp)*2.05 : 0;
       const slabKg = slabFt * kgFt(slabMm);
       const slabMat = mat(slabArea*(num(sl,'slabThick')/12), sl.slabRatio);
       const slabSub = slabKg*rSteel + slabMat.c*rCement + slabMat.s*rSand + slabMat.a*rStone;
       const slabTot = slabSub*(1+labor);
 
-      // Brick & Block
       const br = state.saved.brick || {};
-      const rawWallArea = num(br,'wallLen') * num(br,'wallH');
-      const wallArea = rawWallArea * (1 - num(br,'openPct') / 100);
-      const kind = br.unitKind || 'brick';
-      const isBlock = kind === 'block6' || kind === 'block4';
-      const uLenIn = num(br,'uLen') || (isBlock ? 16 : 9.5);
-      const uHIn   = num(br,'uH')   || (isBlock ? 8 : 2.75);
-      const wallThickIn = num(br,'wallThickIn') || (kind === 'block6' ? 6 : kind === 'block4' ? 4 : 5);
-      const uArea = ((uLenIn + 0.375) * (uHIn + 0.375)) / 144;
-      const thickFactor = (!isBlock && wallThickIn >= 9) ? 2 : 1;
-      const brickQty = (wallArea > 0 && uArea > 0) ? Math.ceil((wallArea / uArea) * thickFactor * 1.05) : 0;
-      const masonryVol = wallArea * (wallThickIn / 12);
-      const mortarFactor = isBlock ? 0.14 : 0.28;
-      const mortarDry = masonryVol * mortarFactor * 1.33;
-      const ratioParts = (br.mortarRatio === '1:6') ? [1, 6] : [1, 5];
-      const ratioSum = ratioParts[0] + ratioParts[1];
-      const brickCement = brickQty > 0 ? Math.ceil((mortarDry * (ratioParts[0] / ratioSum)) / 1.25) : 0;
-      const brickSand   = brickQty > 0 ? Math.round(mortarDry * (ratioParts[1] / ratioSum)) : 0;
-      const brickSub = brickQty * rBrick + brickSand * rSand + brickCement * rCement;
-      const brickTot = brickSub * (1 + labor);
+      const wallArea = num(br,'wallLen')*num(br,'wallH')*(1-num(br,'openPct')/100);
+      const kind = br.unitKind || 'brick', isBlock = kind==='block6'||kind==='block4';
+      const uLenIn = num(br,'uLen')||(isBlock?16:9.5), uHIn = num(br,'uH')||(isBlock?8:2.75);
+      const wallThickIn = num(br,'wallThickIn')||(kind==='block6'?6:kind==='block4'?4:5);
+      const uArea = ((uLenIn+0.375)*(uHIn+0.375))/144;
+      const brickQty = (wallArea>0&&uArea>0) ? Math.ceil((wallArea/uArea)*(!isBlock&&wallThickIn>=9?2:1)*1.05) : 0;
+      const mortarDry = wallArea*(wallThickIn/12)*(isBlock?0.14:0.28)*1.33;
+      const rp = br.mortarRatio==='1:6'?[1,6]:[1,5];
+      const brickCement = brickQty>0 ? Math.ceil((mortarDry*(rp[0]/(rp[0]+rp[1])))/1.25) : 0;
+      const brickSand = brickQty>0 ? Math.round(mortarDry*(rp[1]/(rp[0]+rp[1]))) : 0;
+      const brickSub = brickQty*rBrick + brickSand*rSand + brickCement*rCement;
+      const brickTot = brickSub*(1+labor);
 
-      // Tin (Sub-sections: Pillar, Sheet ft, Rafter ft, 3ft Half-wall)
+      const pl = state.saved.plaster || {};
+      const plData = calcPlasterData(pl);
+      const plSub = plData.cement*rCement + plData.sand*rSand;
+      const plTot = plSub*(1+labor);
+
+      // Wood uses ONLY its own rate & margin (no steel/cement/brick mix)
+      const wd = state.saved.wood || {};
+      const wdData = calcWoodData(wd);
+      const wdMargin = 1 + (Math.max(0, num(wd,'wdMarginPct')) / 100);
+      const wdRate = num(wd,'wdRateCft') * wdMargin;
+      const wdSub = wdData.cft * wdRate;
+      const wdTot = wdSub*(1+labor);
+
       const tn = state.saved.tin || {};
-      const tL = num(tn,'tinL'), tW = num(tn,'tinW'), tH = num(tn,'tinH');
-      const tPSpace = Math.max(1, num(tn,'tinPillarSpace') || 10);
-      const tinPosts = num(tn,'tinPosts') || ((tL>0 && tW>0) ? (Math.ceil(tL/tPSpace)+1)*2 + Math.max(0, Math.ceil(tW/tPSpace)-1)*2 : 0);
+      const tL = num(tn,'tinL'), tW = num(tn,'tinW'), tH = num(tn,'tinH'), tPS = num(tn,'tinPillarSpace');
+      const tinPosts = num(tn,'tinPosts') || ((tL>0&&tW>0&&tPS>0)?(Math.ceil(tL/tPS)+1)*2+Math.max(0,Math.ceil(tW/tPS)-1)*2:0);
       const tinPillarCost = tinPosts * num(tn,'tinPillarCost');
-
-      const tSheetFt = Math.max(1, num(tn,'tinSheetFt') || 10);
-      const tSlope = Math.max(1, num(tn,'tinSlope') || 1.15);
-      const halfWallH = num(tn,'tinHalfWallH') || 3;
-      const tRoofSheets = (tL>0 && tW>0) ? Math.ceil((tL*tW*tSlope)/(tSheetFt*2.5)) : 0;
-      const tWallH = Math.max(0, tH - halfWallH);
-      const tWallSheets = (tn.tinWallIsTin !== 'no' && tL>0 && tW>0 && tWallH>0) ? Math.ceil((2*(tL+tW)*tWallH)/(tSheetFt*2.5)) : 0;
-      const tinSheets = tRoofSheets + tWallSheets;
-      const tinTotalFt = tinSheets * tSheetFt;
-
-      const tRSpace = Math.max(1, num(tn,'tinRafterSpace') || 4);
-      const tinRafterCount = (tL>0 ? Math.ceil(tL/tRSpace)+1 : 0) + num(tn,'tinPurlins');
-      const tinRafterFt = tinRafterCount * tW;
-      const tinRafterCost = tinRafterFt * (num(tn,'rRafterFt') || (rSteel * 0.35));
-
-      const tinWallArea = (tL>0 && tW>0) ? 2*(tL+tW)*halfWallH*(1 - num(tn,'tinOpenPct')/100) : 0;
-      const tinBrickQty = tinWallArea > 0 ? Math.ceil(tinWallArea * 4.85) : 0;
-      const tinBrickRate = num(tn,'tinBrickRate') || rBrick;
-      const tinBrickCost = tinBrickQty * tinBrickRate;
-
-      const tinCement = tinBrickQty > 0 ? Math.ceil(tinBrickQty / 220) : 0;
-      const tinSand = tinBrickQty > 0 ? Math.round(tinBrickQty * 0.025) : 0;
-      const tinSteelKg = (tn.tinRafterKind === 'steel') ? tinRafterFt * 0.45 : 0;
+      const tSF = num(tn,'tinSheetFt'), tSl = num(tn,'tinSlope'), tHW = num(tn,'tinHalfWallH');
+      const tRoof = (tL>0&&tW>0&&tSF>0&&tSl>0)?Math.ceil((tL*tW*tSl)/(tSF*2.5)):0;
+      const tWH = Math.max(0, tH-tHW);
+      const tWall = (tn.tinWallIsTin!=='no'&&tL>0&&tW>0&&tWH>0&&tSF>0)?Math.ceil((2*(tL+tW)*tWH)/(tSF*2.5)):0;
+      const tinSheets = tRoof + tWall, tinTotalFt = tinSheets*tSF;
+      const tRS = num(tn,'tinRafterSpace');
+      const tinRafterCount = (tL>0&&tRS>0?Math.ceil(tL/tRS)+1:0) + num(tn,'tinPurlins');
+      const tinRafterFt = tinRafterCount*tW;
+      const tinRafterCost = tinRafterFt * num(tn,'rRafterFt');
+      const tinWallArea = (tL>0&&tW>0)?2*(tL+tW)*tHW*(1-num(tn,'tinOpenPct')/100):0;
+      const tinBrickQty = tinWallArea>0?Math.ceil(tinWallArea*4.85):0;
+      const tinBrickCost = tinBrickQty * (num(tn,'tinBrickRate')||rBrick);
+      const tinCement = tinBrickQty>0?Math.ceil(tinBrickQty/220):0;
+      const tinSand = tinBrickQty>0?Math.round(tinBrickQty*0.025):0;
+      const tinSteelKg = tn.tinRafterKind==='steel'?tinRafterFt*0.45:0;
       const tinSub = tinPillarCost + tinSheets*rTin + tinRafterCost + tinBrickCost + tinCement*rCement + tinSand*rSand;
-      const tinTot = tinSub * (1 + labor);
+      const tinTot = tinSub*(1+labor);
 
       let kpis=[], rows=[], secTot=0, note='';
       const s = state.sec;
-      if (s==='ring') {
-        kpis = [['মোট রিং', ringTotalQty+' pcs'], ['মোট রিং ওজন', Math.round(ringKg)+' kg'], ['বিম রিং', (num(rg,'ringBeamLen')>0?beamRingQty:0)+' pcs'], ['কলাম রিং', (num(rg,'ringColCount')>0?colRingQty:0)+' pcs']];
-        rows = [['Beam Rings', (num(rg,'ringBeamLen')>0?beamRingQty:0)+' pcs ('+beamRingCutFt.toFixed(1)+' ft/pc)', (num(rg,'ringBeamLen')>0?beamRingQty*beamRingCutFt*kgFt(rMm)*rSteel*(1+labor):0)], ['Column Rings', (num(rg,'ringColCount')>0?colRingQty:0)+' pcs ('+colRingCutFt.toFixed(1)+' ft/pc)', (num(rg,'ringColCount')>0?colRingQty*colRingCutFt*kgFt(rMm)*rSteel*(1+labor):0)]];
-        secTot = ringTot; note = 'হুক ও কভার বাদ দিয়ে কাটিং লেন্থ হিসাব করা হয়েছে।';
+      if (s==='wood') {
+        kpis = [['CFT', (Math.round(wdData.cft*100)/100)+' cft'], ['Board Feet', (Math.round(wdData.bf*100)/100)+' bf'], ['Boards', wdData.boards+' pcs'], ['Margin', num(wd,'wdMarginPct')+'%']];
+        rows = [['Wood (CFT × Rate × Margin)', (Math.round(wdData.cft*100)/100)+' cft', wdSub], ['Labor', Math.round(labor*100)+'%', wdSub*labor]];
+        secTot = wdTot; note = state.lang==='en' ? 'Formula: (L × W_in × T_in) / 144 = CFT; BF = CFT × 12.' : 'সূত্র: (দৈর্ঘ্য × প্রস্থ_ইঞ্চি × পুরুত্ব_ইঞ্চি) ÷ ১৪৪ = CFT; বোর্ড ফিট = CFT × ১২।';
+      } else if (s==='plaster') {
+        kpis = [['Area', Math.round(plData.area)+' sft'], ['Cement', plData.cement+' bag'], ['Sand', plData.sand+' cft'], ['Dry Vol', plData.dryVol.toFixed(1)+' cft']];
+        rows = [['Cement', plData.cement+' bag', plData.cement*rCement], ['Sand', plData.sand+' cft', plData.sand*rSand], ['Labor', Math.round(labor*100)+'%', plSub*labor]];
+        secTot = plTot;
+      } else if (s==='ring') {
+        kpis = [['Rings', ringTotalQty+' pcs'], ['Weight', Math.round(ringKg)+' kg'], ['Beam Rings', beamRingQty+' pcs'], ['Col Rings', colRingQty+' pcs']];
+        rows = [['Rings', ringTotalQty+' pcs', ringTot]];
+        secTot = ringTot;
       } else if (s==='base') {
-        kpis = [['রড', Math.round(baseKg)+' kg'], ['সিমেন্ট', baseMat.c+' bag'], ['বালু', baseMat.s+' cft'], ['পাথর', baseMat.a+' cft']];
+        kpis = [['Steel', Math.round(baseKg)+' kg'], ['Cement', baseMat.c+' bag'], ['Sand', baseMat.s+' cft'], ['Stone', baseMat.a+' cft']];
         rows = [['Rebar', Math.round(baseFt)+' ft', baseKg*rSteel], ['Cement', baseMat.c+' bag', baseMat.c*rCement], ['Sand', baseMat.s+' cft', baseMat.s*rSand], ['Stone', baseMat.a+' cft', baseMat.a*rStone], ['Labor', Math.round(labor*100)+'%', baseSub*labor]];
         secTot = baseTot;
       } else if (s==='col') {
-        kpis = [['রড', Math.round(colKg)+' kg'], ['সিমেন্ট', colMat.c+' bag'], ['বালু', colMat.s+' cft'], ['পাথর', colMat.a+' cft']];
+        kpis = [['Steel', Math.round(colKg)+' kg'], ['Cement', colMat.c+' bag'], ['Sand', colMat.s+' cft'], ['Stone', colMat.a+' cft']];
         rows = [['Rebar', Math.round(colFt)+' ft', colKg*rSteel], ['Cement', colMat.c+' bag', colMat.c*rCement], ['Sand', colMat.s+' cft', colMat.s*rSand], ['Stone', colMat.a+' cft', colMat.a*rStone], ['Labor', Math.round(labor*100)+'%', colSub*labor]];
         secTot = colTot;
       } else if (s==='beam') {
-        kpis = [['রড', Math.round(beamKg)+' kg'], ['সিমেন্ট', beamMat.c+' bag'], ['বালু', beamMat.s+' cft'], ['পাথর', beamMat.a+' cft']];
-        rows = [['Rebar', Math.round(beamFt)+' ft', beamKg*rSteel], ['Cement', beamMat.c+' bag', beamMat.c*rCement], ['Sand', beamMat.s+' cft', beamMat.s*rSand], ['Stone', baseMat.a+' cft', beamMat.a*rStone], ['Labor', Math.round(labor*100)+'%', beamSub*labor]];
+        kpis = [['Steel', Math.round(beamKg)+' kg'], ['Cement', beamMat.c+' bag'], ['Sand', beamMat.s+' cft'], ['Stone', beamMat.a+' cft']];
+        rows = [['Rebar', Math.round(beamFt)+' ft', beamKg*rSteel], ['Cement', beamMat.c+' bag', beamMat.c*rCement], ['Sand', beamMat.s+' cft', beamMat.s*rSand], ['Stone', beamMat.a+' cft', beamMat.a*rStone], ['Labor', Math.round(labor*100)+'%', beamSub*labor]];
         secTot = beamTot;
       } else if (s==='slab') {
-        kpis = [['রড', Math.round(slabKg)+' kg'], ['সিমেন্ট', slabMat.c+' bag'], ['বালু', slabMat.s+' cft'], ['পাথর', slabMat.a+' cft']];
+        kpis = [['Steel', Math.round(slabKg)+' kg'], ['Cement', slabMat.c+' bag'], ['Sand', slabMat.s+' cft'], ['Stone', slabMat.a+' cft']];
         rows = [['Rebar', Math.round(slabFt)+' ft', slabKg*rSteel], ['Cement', slabMat.c+' bag', slabMat.c*rCement], ['Sand', slabMat.s+' cft', slabMat.s*rSand], ['Stone', slabMat.a+' cft', slabMat.a*rStone], ['Labor', Math.round(labor*100)+'%', slabSub*labor]];
         secTot = slabTot;
       } else if (s==='brick') {
-        kpis = [['ইট/ব্লক', brickQty+' pcs'], ['সিমেন্ট', brickCement+' bag'], ['বালু', brickSand+' cft'], ['দেয়াল', Math.round(wallArea)+' sft']];
-        rows = [['Brick/Block ('+wallThickIn+'")', brickQty+' pcs', brickQty*rBrick], ['Cement ('+ratioParts[0]+':'+ratioParts[1]+')', brickCement+' bag', brickCement*rCement], ['Sand', brickSand+' cft', brickSand*rSand], ['Labor', Math.round(labor*100)+'%', brickSub*labor]];
+        kpis = [['Units', brickQty+' pcs'], ['Cement', brickCement+' bag'], ['Sand', brickSand+' cft'], ['Area', Math.round(wallArea)+' sft']];
+        rows = [['Units', brickQty+' pcs', brickQty*rBrick], ['Cement', brickCement+' bag', brickCement*rCement], ['Sand', brickSand+' cft', brickSand*rSand], ['Labor', Math.round(labor*100)+'%', brickSub*labor]];
         secTot = brickTot;
-        note = 'মর্টার অনুপাত ' + ratioParts[0] + ':' + ratioParts[1] + ' (ড্রাই ভলিউম 1.33x, 5% ওয়েস্টেজসহ)।';
       } else if (s==='tin') {
-        kpis = [['পিলার', tinPosts+' pcs'], ['টিন', tinSheets+' pcs ('+tinTotalFt+' ft)'], ['বর্গা', tinRafterCount+' pcs ('+tinRafterFt+' ft)'], ['৩ft হাফ-ওয়াল ইট', tinBrickQty+' pcs']];
-        rows = [
-          ['Pillars', tinPosts+' pcs', tinPillarCost],
-          ['Tin Sheets ('+tSheetFt+' ft)', tinSheets+' pcs / '+tinTotalFt+' ft', tinSheets*rTin],
-          ['Rafters / বর্গা', tinRafterCount+' pcs / '+tinRafterFt+' ft', tinRafterCost],
-          ['Half-wall Bricks ('+halfWallH+' ft)', tinBrickQty+' pcs', tinBrickCost],
-          ['Cement & Sand', tinCement+' bag / '+tinSand+' cft', tinCement*rCement + tinSand*rSand],
-          ['Labor', Math.round(labor*100)+'%', tinSub*labor]
-        ];
+        kpis = [['Pillars', tinPosts+' pcs'], ['Tin', tinSheets+' pcs'], ['Rafters', tinRafterCount+' pcs'], ['Bricks', tinBrickQty+' pcs']];
+        rows = [['Pillars', tinPosts+' pcs', tinPillarCost], ['Tin', tinSheets+' pcs', tinSheets*rTin], ['Rafters', tinRafterCount+' pcs', tinRafterCost], ['Bricks', tinBrickQty+' pcs', tinBrickCost], ['Labor', Math.round(labor*100)+'%', tinSub*labor]];
         secTot = tinTot;
-        note = 'পিলার খরচ আলাদা হিসাব হয়েছে; টিন ও বর্গা ফুটসহ দেখানো হয়েছে।';
       } else {
-        kpis = [['বেইজ', fmt(baseTot)], ['কলাম', fmt(colTot)], ['বিম', fmt(beamTot)], ['রিং', fmt(ringTot)]];
-        rows = [['Base', baseCount+' nos', baseTot], ['Column', colCount+' nos', colTot], ['Beam', num(bm,'beamLen')+' ft', beamTot], ['Rings', ringTotalQty+' pcs', ringTot], ['Slab', Math.round(slabArea)+' sft', slabTot], ['Brick/Block', brickQty+' pcs', brickTot], ['Tin-shed', tinSheets+' pcs', tinTot]];
-        secTot = baseTot + colTot + beamTot + ringTot + slabTot + brickTot + tinTot;
+        kpis = [['Base', fmt(baseTot)], ['Column', fmt(colTot)], ['Wood', fmt(wdTot)], ['Plaster', fmt(plTot)]];
+        rows = [['Base', baseCount+' nos', baseTot], ['Column', colCount+' nos', colTot], ['Beam', num(bm,'beamLen')+' ft', beamTot], ['Rings', ringTotalQty+' pcs', ringTot], ['Slab', Math.round(slabArea)+' sft', slabTot], ['Brick/Block', brickQty+' pcs', brickTot], ['Plaster', Math.round(plData.area)+' sft', plTot], ['Wood', (Math.round(wdData.cft*100)/100)+' cft', wdTot], ['Tin-shed', tinSheets+' pcs', tinTot]];
+        secTot = baseTot+colTot+beamTot+ringTot+slabTot+brickTot+plTot+wdTot+tinTot;
       }
 
       document.getElementById('kpis').innerHTML = kpis.map(([k,v])=>`<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
@@ -762,19 +873,19 @@
       document.getElementById('sec-total').textContent = fmt(secTot);
       document.getElementById('out-note').textContent = note;
 
-      const allSteel = baseKg + colKg + beamKg + ringKg + slabKg + tinSteelKg;
-      const allCement = baseMat.c + colMat.c + beamMat.c + slabMat.c + brickCement + tinCement;
-      const allSand = baseMat.s + colMat.s + beamMat.s + slabMat.s + brickSand + tinSand;
-      const allStone = baseMat.a + colMat.a + beamMat.a + slabMat.a;
-      const grand = baseTot + colTot + beamTot + ringTot + slabTot + brickTot + tinTot;
+      const allSteel = baseKg+colKg+beamKg+ringKg+slabKg+tinSteelKg;
+      const allCement = baseMat.c+colMat.c+beamMat.c+slabMat.c+brickCement+plData.cement+tinCement;
+      const allSand = baseMat.s+colMat.s+beamMat.s+slabMat.s+brickSand+plData.sand+tinSand;
+      const allStone = baseMat.a+colMat.a+beamMat.a+slabMat.a;
+      const grand = baseTot+colTot+beamTot+ringTot+slabTot+brickTot+plTot+wdTot+tinTot;
 
       document.getElementById('grand-kpis').innerHTML = [
-        ['মোট রড (রিংসহ)', Math.round(allSteel)+' kg'],
-        ['মোট রিং', ringTotalQty+' pcs'],
-        ['মোট সিমেন্ট', allCement+' bag'],
-        ['মোট বালু', allSand+' cft'],
-        ['মোট পাথর', allStone+' cft'],
-        ['সর্বমোট বাজেট', fmt(grand)]
+        [state.lang==='en'?'Total Steel':'মোট রড (রিংসহ)', Math.round(allSteel)+' kg'],
+        [state.lang==='en'?'Total Cement':'মোট সিমেন্ট', allCement+' bag'],
+        [state.lang==='en'?'Total Sand':'মোট বালু', allSand+' cft'],
+        [state.lang==='en'?'Total Stone':'মোট পাথর', allStone+' cft'],
+        [state.lang==='en'?'Total Wood':'মোট কাঠ / তক্তা', (Math.round(wdData.cft*100)/100)+' cft ('+wdData.boards+' pcs)'],
+        [state.lang==='en'?'Grand Total':'সর্বমোট বাজেট', fmt(grand)]
       ].map(([k,v])=>`<div class="g-box"><small>${k}</small><strong>${v}</strong></div>`).join('');
     }
     load();
