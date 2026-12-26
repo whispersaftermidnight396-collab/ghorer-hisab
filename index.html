@@ -208,13 +208,15 @@
 
         <!-- 6. BRICK -->
         <section class="card sec-panel hidden" id="panel-brick">
-          <h2>৬. ইট ও ব্লক</h2>
+          <h2>৬. ইট ও ব্লক (ইঞ্জিনিয়ারিং গাঁথুনি ও মর্টার হিসাব)</h2>
           <div class="fields">
             <label>মোট দেয়াল (ft)<input type="number" id="wallLen" min="0" /></label>
             <label>উচ্চতা (ft)<input type="number" id="wallH" min="0" step="0.5" /></label>
+            <label>দেয়ালের পুরুত্ব (inch)<select id="wallThickIn"><option value="">--</option><option value="5">5" (এক ইট / পার্টিশন)</option><option value="10">10" (দুই ইট / মেইন)</option></select></label>
             <label>ধরন<select id="unitKind" onchange="onUnitKind()"><option value="">--</option><option value="brick">ইট (9.5×4.5×2.75")</option><option value="block6">ব্লক 6" (16×8×6")</option><option value="block4">ব্লক 4" (16×8×4")</option></select></label>
             <label>দৈর্ঘ্য (inch)<input type="number" id="uLen" step="0.25" /></label>
             <label>উচ্চতা (inch)<input type="number" id="uH" step="0.25" /></label>
+            <label>মর্টার অনুপাত<select id="mortarRatio"><option value="">--</option><option value="1:5">1:5 (সাধারণ গাঁথুনি)</option><option value="1:6">1:6 (হালকা গাঁথুনি)</option></select></label>
             <label>ছাড় (%)<input type="number" id="openPct" min="0" max="45" /></label>
           </div>
           <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট (ইট ও ব্লক সংরক্ষণ)</button>
@@ -325,7 +327,7 @@
       beam: ['beamLen','beamSize','beamBars','beamMm','beamDevFt','beamLapPct','beamRatio'],
       ring: ['ringBeamLen','ringBeamSize','ringBeamSpace','ringColCount','ringColH','ringColSize','ringColSpace','ringCover','ringHookIn','ringMm'],
       slab: ['slabL','slabW','slabThick','slabMm','slabSpace','slabRatio'],
-      brick: ['wallLen','wallH','unitKind','uLen','uH','openPct'],
+      brick: ['wallLen','wallH','wallThickIn','unitKind','uLen','uH','mortarRatio','openPct'],
       tin: ['tinL','tinW','tinH','tinSlope','tinPosts','tinPurlins'],
       rates: ['rSteel','rCement','rSand','rStone','rBrick','rTin','rMarkup','rLabor']
     };
@@ -383,8 +385,9 @@
     }
     function onUnitKind() {
       const k = document.getElementById('unitKind').value;
-      if (k==='brick'){ uLen.value=9.5; uH.value=2.75; }
-      if (k==='block6'||k==='block4'){ uLen.value=16; uH.value=8; }
+      if (k==='brick'){ uLen.value=9.5; uH.value=2.75; if(!wallThickIn.value) wallThickIn.value='5'; }
+      if (k==='block6'){ uLen.value=16; uH.value=8; wallThickIn.value='6'; }
+      if (k==='block4'){ uLen.value=16; uH.value=8; wallThickIn.value='4'; }
     }
     function render() {
       const r = state.saved.rates || {};
@@ -447,13 +450,27 @@
       const slabSub = slabKg*rSteel + slabMat.c*rCement + slabMat.s*rSand + slabMat.a*rStone;
       const slabTot = slabSub*(1+labor);
 
-      // Brick
+      // Brick & Block (Engineering Masonry + Mortar Ratio)
       const br = state.saved.brick || {};
-      const wallArea = num(br,'wallLen')*num(br,'wallH')*(1 - num(br,'openPct')/100);
-      const uArea = ((num(br,'uLen')+0.375)*(num(br,'uH')+0.375))/144;
-      const brickQty = (wallArea>0 && uArea>0) ? Math.ceil((wallArea/uArea)*1.05) : 0;
-      const brickSand = Math.round(brickQty*0.03), brickCement = Math.ceil(brickQty/180);
-      const brickTot = (brickQty*rBrick + brickSand*rSand + brickCement*rCement)*(1+labor);
+      const rawWallArea = num(br,'wallLen') * num(br,'wallH');
+      const wallArea = rawWallArea * (1 - num(br,'openPct') / 100);
+      const kind = br.unitKind || 'brick';
+      const isBlock = kind === 'block6' || kind === 'block4';
+      const uLenIn = num(br,'uLen') || (isBlock ? 16 : 9.5);
+      const uHIn   = num(br,'uH')   || (isBlock ? 8 : 2.75);
+      const wallThickIn = num(br,'wallThickIn') || (kind === 'block6' ? 6 : kind === 'block4' ? 4 : 5);
+      const uArea = ((uLenIn + 0.375) * (uHIn + 0.375)) / 144;
+      const thickFactor = (!isBlock && wallThickIn >= 9) ? 2 : 1;
+      const brickQty = (wallArea > 0 && uArea > 0) ? Math.ceil((wallArea / uArea) * thickFactor * 1.05) : 0;
+      const masonryVol = wallArea * (wallThickIn / 12);
+      const mortarFactor = isBlock ? 0.14 : 0.28;
+      const mortarDry = masonryVol * mortarFactor * 1.33;
+      const ratioParts = (br.mortarRatio === '1:6') ? [1, 6] : [1, 5];
+      const ratioSum = ratioParts[0] + ratioParts[1];
+      const brickCement = brickQty > 0 ? Math.ceil((mortarDry * (ratioParts[0] / ratioSum)) / 1.25) : 0;
+      const brickSand   = brickQty > 0 ? Math.round(mortarDry * (ratioParts[1] / ratioSum)) : 0;
+      const brickSub = brickQty * rBrick + brickSand * rSand + brickCement * rCement;
+      const brickTot = brickSub * (1 + labor);
 
       // Tin
       const tn = state.saved.tin || {};
@@ -487,8 +504,9 @@
         secTot = slabTot;
       } else if (s==='brick') {
         kpis = [['ইট/ব্লক', brickQty+' pcs'], ['সিমেন্ট', brickCement+' bag'], ['বালু', brickSand+' cft'], ['দেয়াল', Math.round(wallArea)+' sft']];
-        rows = [['Brick/Block', brickQty+' pcs', brickQty*rBrick], ['Cement', brickCement+' bag', brickCement*rCement], ['Sand', brickSand+' cft', brickSand*rSand]];
+        rows = [['Brick/Block ('+wallThickIn+'")', brickQty+' pcs', brickQty*rBrick], ['Cement ('+ratioParts[0]+':'+ratioParts[1]+')', brickCement+' bag', brickCement*rCement], ['Sand', brickSand+' cft', brickSand*rSand], ['Labor', Math.round(labor*100)+'%', brickSub*labor]];
         secTot = brickTot;
+        note = 'মর্টার অনুপাত ' + ratioParts[0] + ':' + ratioParts[1] + ' (ড্রাই ভলিউম 1.33x, 5% ওয়েস্টেজসহ)।';
       } else if (s==='tin') {
         kpis = [['টিন শিট', tinSheets+' pcs'], ['ফ্রেম', Math.round(tinSteelKg)+' kg'], ['সিমেন্ট', tinCement+' bag'], ['মার্জিন', Math.round((m-1)*100)+'%']];
         rows = [['Tin Sheets', tinSheets+' pcs', tinSheets*rTin], ['Frame', Math.round(tinSteelKg)+' kg', tinSteelKg*rSteel], ['Cement', tinCement+' bag', tinCement*rCement]];
