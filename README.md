@@ -16,26 +16,6 @@ A single-file, zero-dependency house construction and tin-shed estimation web ap
 - **Bilingual & BDT / বাংলা-ইংরেজি ও BDT (`৳`):** Instant language toggle, clipboard copy, and print/PDF support.
 
 ---
-
-## GitHub Pages Deployment / গিটহাবে প্রকাশের নিয়ম
-
-1. Create a new repository named `ghorer-hisab` on GitHub.
-2. Upload your `index.html` (and this `README.md`) to the root branch.
-3. Go to **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. Open `https://<your-username>.github.io/ghorer-hisab/`.
-
----
-
-## Project Structure / ফাইল কাঠামো
-
-```text
-ghorer-hisab/
-├── index.html
-└── README.md
-```
-
----
-
 ## Disclaimer / সতর্কতা
 
 Estimates are for planning purposes only. Always verify structural dimensions, rebar schedules, mix ratios, and local rates with a licensed civil engineer before construction.
