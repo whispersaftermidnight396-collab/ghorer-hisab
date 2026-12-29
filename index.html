@@ -310,7 +310,7 @@
         <div>
           <div class="role" id="m-role">সফটওয়্যার ও ওয়েবসাইট ডেভেলপার</div>
           <div class="name">মজনু মিয়া</div>
-          <div class="desc" id="m-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়</div>
+          <div class="desc" id="m-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।</div>
         </div>
       </div>
 
@@ -370,9 +370,9 @@
           <span id="avatarText">MM</span>
         </div>
         <div>
-          <h1 id="t-title">ডিজিটাল পদ্ধতিতে ঘরের হিসাব</h1>
+          <h1 id="t-title">ঘরের হিসাব | Ghorer Hisab (BDT)</h1>
           <p id="t-sub">আসসালামু আলাইকুম, আপনাদের সবাইকে আমার এই ওয়েবসাইটে স্বাগতম</p>
-          <p class="sub-help" id="t-help"></p>
+          <p class="sub-help" id="t-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।</p>
         </div>
       </div>
     </header>
@@ -511,8 +511,8 @@
             <div class="fields">
               <label>মোট দেয়াল (ft)<input type="number" id="wallLen" min="0" /></label>
               <label>উচ্চতা (ft)<input type="number" id="wallH" min="0" step="0.5" /></label>
-              <label>দেয়ালের পুরুত্ব (inch)<select id="wallThickIn"><option value="">--</option><option value="5">5" (এক ইট / পার্টিশন)</option><option value="10">10" (দুই ইট / মেইন)</option></select></label>
-              <label>ধরন<select id="unitKind" onchange="onUnitKind()"><option value="">--</option><option value="brick">ইট (9.5×4.5×2.75")</option><option value="block6">ব্লক 6" (16×8×6")</option><option value="block4">ব্লক 4" (16×8×4")</option></select></label>
+              <label>দেয়ালের পুরুত্ব (inch)<select id="wallThickIn" onchange="onWallThickChange()"><option value="">--</option><option value="3">3" (খাড়া ইট গাঁথুনি)</option><option value="5">5" (সাধারণ ইট গাঁথুনি)</option><option value="10">10" (দুই ইট / মেইন)</option><option value="6">6" (ব্লক গাঁথুনি)</option><option value="4">4" (ব্লক গাঁথুনি)</option></select></label>
+              <label>ধরন<select id="unitKind" onchange="onUnitKind()"><option value="">--</option><option value="brick3">৩" ইট গাঁথুনি (9.5×4.5")</option><option value="brick">৫" ইট গাঁথুনি (9.5×2.75")</option><option value="block6">ব্লক 6" (16×8×6")</option><option value="block4">ব্লক 4" (16×8×4")</option></select></label>
               <label>দৈর্ঘ্য (inch)<input type="number" id="uLen" step="0.25" /></label>
               <label>উচ্চতা (inch)<input type="number" id="uH" step="0.25" /></label>
               <label>মর্টার অনুপাত<select id="mortarRatio"><option value="">--</option><option value="1:5">1:5 (সাধারণ গাঁথুনি)</option><option value="1:6">1:6 (হালকা গাঁথুনি)</option></select></label>
@@ -1138,9 +1138,17 @@
     function setLang(l) { state.lang = l; persist(); render(); }
     function onUnitKind() {
       const k = unitKind.value;
-      if (k==='brick'){ uLen.value=9.5; uH.value=2.75; if(!wallThickIn.value) wallThickIn.value='5'; }
+      if (k==='brick3'){ uLen.value=9.5; uH.value=4.5; wallThickIn.value='3'; }
+      if (k==='brick'){ uLen.value=9.5; uH.value=2.75; wallThickIn.value='5'; }
       if (k==='block6'){ uLen.value=16; uH.value=8; wallThickIn.value='6'; }
       if (k==='block4'){ uLen.value=16; uH.value=8; wallThickIn.value='4'; }
+    }
+    function onWallThickChange() {
+      const t = wallThickIn.value;
+      if (t==='3'){ unitKind.value='brick3'; uLen.value=9.5; uH.value=4.5; }
+      else if (t==='5' || t==='10'){ unitKind.value='brick'; uLen.value=9.5; uH.value=2.75; }
+      else if (t==='6'){ unitKind.value='block6'; uLen.value=16; uH.value=8; }
+      else if (t==='4'){ unitKind.value='block4'; uLen.value=16; uH.value=8; }
     }
     function render() {
       const T = i18n[state.lang] || i18n.bn;
@@ -1226,9 +1234,9 @@
 
       const br = state.saved.brick || {};
       const wallArea = num(br,'wallLen')*num(br,'wallH')*(1-num(br,'openPct')/100);
-      const kind = br.unitKind || 'brick', isBlock = kind==='block6'||kind==='block4';
-      const uLenIn = num(br,'uLen')||(isBlock?16:9.5), uHIn = num(br,'uH')||(isBlock?8:2.75);
-      const wallThickIn = num(br,'wallThickIn')||(kind==='block6'?6:kind==='block4'?4:5);
+      const kind = br.unitKind || 'brick', isBlock = kind==='block6'||kind==='block4', isBrick3 = kind==='brick3'||num(br,'wallThickIn')===3;
+      const uLenIn = num(br,'uLen')||(isBlock?16:9.5), uHIn = num(br,'uH')||(isBlock?8:(isBrick3?4.5:2.75));
+      const wallThickIn = num(br,'wallThickIn')||(kind==='block6'?6:kind==='block4'?4:(isBrick3?3:5));
       const uArea = ((uLenIn+0.375)*(uHIn+0.375))/144;
       const brickQty = (wallArea>0&&uArea>0) ? Math.ceil((wallArea/uArea)*(!isBlock&&wallThickIn>=9?2:1)*1.05) : 0;
       const mortarDry = wallArea*(wallThickIn/12)*(isBlock?0.14:0.28)*1.33;
