@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -10,10 +9,124 @@
       --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
       --line: #cbd5e1; --primary: #0f766e; --primary-soft: #ccfbf1;
       --ok: #15803d; --ok-soft: #dcfce7; --radius: 14px;
+      --header-bg: #ffffff; --nav-bg: #f8fafc;
+    }
+    body.theme-dark {
+      --bg: #0b1120; --card: #111827; --ink: #f1f5f9; --muted: #94a3b8;
+      --line: #1f2937; --primary: #14b8a6; --primary-soft: rgba(20, 184, 166, 0.16);
+      --ok: #4ade80; --ok-soft: rgba(74, 222, 128, 0.15);
+      --header-bg: #111827; --nav-bg: #0f172a;
+    }
+    body.theme-slate {
+      --bg: #e2e8f0; --card: #f8fafc; --ink: #0f172a; --muted: #334155;
+      --line: #94a3b8; --primary: #0369a1; --primary-soft: #e0f2fe;
+      --ok: #15803d; --ok-soft: #dcfce7;
+      --header-bg: #f8fafc; --nav-bg: #eff6ff;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 14px 86px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 14px 96px; }
+
+    /* Top Mobile Screen Header: Small Left Photo Logo + Separate Search Bar */
+    .top-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--header-bg); border: 1px solid var(--line);
+      border-radius: 16px; padding: 7px 10px; margin-bottom: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .top-avatar-btn {
+      width: 38px; height: 38px; border-radius: 50%; padding: 0; overflow: hidden;
+      border: 2px solid var(--primary); background: var(--primary-soft);
+      display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    }
+    .top-avatar-btn img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .search-wrap { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; background: var(--nav-bg); border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; }
+    .search-input {
+      width: 100%; border: none; background: transparent; color: var(--ink);
+      padding: 7px 26px 7px 4px; font-size: 0.92rem; outline: none;
+    }
+    .search-clear {
+      position: absolute; right: 6px; border: none; background: transparent;
+      color: var(--muted); padding: 2px 6px; font-size: 1rem; line-height: 1;
+    }
+    .search-results {
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2); z-index: 80; max-height: 290px; overflow-y: auto;
+    }
+    .search-item {
+      width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--ink); padding: 10px 14px; border-radius: 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--primary-soft); }
+    .search-item small { color: var(--muted); font-size: 0.78rem; }
+
+    /* Separate Section Status Strip */
+    .status-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 7px 14px; margin-bottom: 12px; font-size: 0.84rem;
+    }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--primary); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .status-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Three-Dot Drawer / Menu */
+    .menu-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.45); z-index: 90; }
+    .dots-menu {
+      position: fixed; bottom: 82px; right: 14px; width: 344px; max-width: calc(100vw - 28px);
+      max-height: calc(100vh - 106px); overflow-y: auto;
+      background: var(--card); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px; z-index: 100;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.32);
+    }
+    .menu-profile {
+      display: flex; gap: 12px; align-items: center; padding-bottom: 12px;
+      border-bottom: 1px solid var(--line); margin-bottom: 12px;
+    }
+    .menu-profile img {
+      width: 56px; height: 68px; border-radius: 8px; object-fit: cover; object-position: top center;
+      border: 2px solid var(--primary); flex: 0 0 auto;
+    }
+    .menu-profile .role { font-size: 0.76rem; font-weight: 800; color: var(--primary); }
+    .menu-profile .name { font-size: 1rem; font-weight: 800; }
+    .menu-profile .desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .menu-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .menu-action {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--nav-bg); color: var(--ink); text-align: left;
+    }
+    .menu-action:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .settings-box {
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+      background: var(--nav-bg); margin-top: 8px;
+    }
+    .settings-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--primary); }
+    .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .auth-card { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+    .auth-badge {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border-radius: 10px; background: var(--ok-soft); color: var(--ok);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .auth-input {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 0.86rem; margin-bottom: 8px;
+    }
+    .google-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: #ffffff; color: #0f172a; font-weight: 700;
+    }
+    .g-mark {
+      width: 20px; height: 20px; border-radius: 50%; background: #4285f4; color: #fff;
+      font-size: 0.78rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    }
+
     header, .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; position: relative; }
     header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -23,9 +136,9 @@
       display: flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 auto;
     }
     .passport-slot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: none; }
-    header h1 { margin: 0; font-size: 1.3rem; }
-    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
-    header .sub-help { font-size: 0.84rem; color: var(--primary); font-weight: 600; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+    header .sub-help { font-size: 0.82rem; color: var(--primary); font-weight: 600; }
     button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
     button.active, button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     button.submit-btn { margin-top: 14px; width: 100%; padding: 11px; background: #0f172a; color: #fff; border: none; font-weight: 700; font-size: 0.95rem; }
@@ -34,7 +147,7 @@
     .sec-head h2 { margin: 0; font-size: 1.08rem; }
     .mini-calc-btn {
       padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      border: 1px solid var(--primary); background: var(--primary-soft); color: #042f2e;
+      border: 1px solid var(--primary); background: var(--primary-soft); color: var(--ink);
       white-space: nowrap; flex-shrink: 0;
     }
     .mini-calc-btn:hover { background: var(--primary); color: #fff; }
@@ -58,103 +171,78 @@
     .mc-clear { background: #334155; color: #fff; border: none; }
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 
-    /* bKash/Nagad-style compact circular quick-action bar */
-    .bkash-hub {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px 12px 10px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    /* Original Calculation Tab Hub (collapses when a tab is clicked) */
+    .tab-hub {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 14px;
     }
-    .bkash-hub-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding: 0 2px;
-    }
-    .bkash-hub-title {
-      font-size: 0.84rem; font-weight: 800; color: #042f2e;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .bkash-hub-pill {
-      font-size: 0.72rem; font-weight: 700; color: var(--primary);
-      background: var(--primary-soft); padding: 2px 8px; border-radius: 999px;
-    }
-    .sec-nav {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px 6px;
-      margin-bottom: 0;
-    }
-    @media (min-width: 760px) {
-      .sec-nav { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px 8px; }
-    }
+    .sec-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; }
     .sec-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      gap: 5px; padding: 4px 2px; border: none; background: transparent; border-radius: 12px;
-      font-weight: 700; text-align: center; position: relative; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 6px 4px; border: none; background: transparent; border-radius: 12px;
+      font-weight: 700; text-align: center;
     }
     .sec-btn .circle-ico {
-      width: 46px; height: 46px; border-radius: 50%;
+      width: 48px; height: 48px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem; background: #f1f5f9; color: #0f172a;
-      border: 1.5px solid #cbd5e1; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-      position: relative;
+      font-size: 1.2rem; background: var(--nav-bg); color: var(--ink);
+      border: 1.5px solid var(--line); position: relative;
     }
-    .sec-btn .sec-label {
-      font-size: 0.72rem; line-height: 1.2; color: var(--ink); font-weight: 700;
-      word-break: break-word;
-    }
-    .sec-btn.active .circle-ico {
-      border-color: var(--primary); background: var(--primary); color: #fff;
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25); transform: translateY(-1px);
-    }
-    .sec-btn.active .sec-label { color: var(--primary); }
+    .sec-btn .sec-label { font-size: 0.75rem; line-height: 1.2; color: var(--ink); }
     .sec-btn.saved .circle-ico::after {
       content: "✓"; position: absolute; right: -3px; bottom: -3px;
       width: 17px; height: 17px; border-radius: 50%; background: var(--ok); color: #fff;
       font-size: 0.68rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      border: 2px solid #fff;
+      border: 2px solid var(--card);
     }
-    .sec-btn.saved::after { content: none; }
 
-    /* Sticky bottom quick-action dock on mobile */
-    .mobile-dock {
-      display: none;
+    .focus-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 10px 14px; margin-bottom: 12px;
     }
-    @media (max-width: 759px) {
-      .mobile-dock {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-        display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
-        background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
-        border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
-      }
-      .dock-btn {
-        border: none; background: transparent; padding: 3px 2px; border-radius: 10px;
-        display: flex; flex-direction: column; align-items: center; gap: 2px;
-        font-size: 0.68rem; font-weight: 700; color: var(--muted);
-      }
-      .dock-btn .dock-circle {
-        width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-        background: #f1f5f9; color: #0f172a; font-size: 0.95rem;
-      }
-      .dock-btn.active { color: var(--primary); }
-      .dock-btn.active .dock-circle { background: var(--primary); color: #fff; }
+    .focus-title { font-weight: 800; font-size: 0.98rem; color: var(--primary); }
+    .back-btn { background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-weight: 700; }
+
+    /* Bottom App Navigation: Home | Time (Calendar & Alarm) | Camera | Email | Three-Dot Menu */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--header-bg); border-top: 1px solid var(--line);
+      padding: 6px 8px; box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
     }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border: none; background: transparent; color: var(--muted); padding: 6px 4px; border-radius: 10px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .bnav-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .bnav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Utility App Panels (Time/Calendar/Alarm & Camera & Email) */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+    .cal-head { font-size: 0.76rem; font-weight: 700; color: var(--muted); padding: 4px; }
+    .cal-day { padding: 8px 4px; border-radius: 9px; border: 1px solid var(--line); font-size: 0.85rem; background: var(--nav-bg); }
+    .cal-day.today { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 800; }
+    .alarm-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .alarm-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .alarm-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--nav-bg); font-size: 0.88rem; }
+    .photo-preview-box { margin-top: 12px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px; text-align: center; background: var(--nav-bg); }
+    .photo-preview-box img { max-width: 100%; max-height: 260px; border-radius: 10px; object-fit: contain; }
 
     .layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 14px; align-items: start; }
     @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
     .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 11px; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); font-weight: 600; }
-    input, select { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid #94a3b8; font-size: 0.93rem; background: #fff; }
-    input[readonly] { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); font-size: 0.93rem; background: var(--card); color: var(--ink); font-family: inherit; }
+    input[readonly] { background: var(--nav-bg); font-weight: 700; color: var(--ink); }
     .status { margin-top: 8px; font-size: 0.83rem; color: var(--ok); background: var(--ok-soft); padding: 6px 10px; border-radius: 8px; display: none; }
     .status.show { display: block; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .kpi { background: var(--nav-bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
     .kpi small { color: var(--muted); font-size: 0.77rem; display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .total-box { margin-top: 10px; background: #0f172a; color: #fff; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
     .total-box strong { font-size: 1.3rem; color: #5eead4; }
@@ -180,26 +268,101 @@
     .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
     .social-btn {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px;
-      border-radius: 999px; border: 1px solid var(--line); background: #f8fafc;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--nav-bg);
       color: var(--ink); text-decoration: none; font-size: 0.86rem; font-weight: 600;
     }
-    .social-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: #042f2e; }
+    .social-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
     .social-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 22px; height: 22px; border-radius: 50%; font-size: 0.72rem; font-weight: 800; color: #fff;
     }
-    .b-imo { background: #0284c7; }
-    .b-wa { background: #16a34a; }
-    .b-fb { background: #1877f2; }
-    .b-blog { background: #0f766e; }
-    .b-po { background: #334155; }
-    .copy-line { font-size: 0.82rem; color: var(--muted); border-top: 1px solid #e2e8f0; padding-top: 12px; }
+    .b-imo { background: #0284c7; } .b-wa { background: #16a34a; } .b-fb { background: #1877f2; } .b-blog { background: #0f766e; } .b-po { background: #334155; }
+    .copy-line { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
     .hidden { display: none; }
-    @media print { .no-print, .mini-calc-btn, .mini-calc-pop, .mobile-dock { display: none !important; } body { background: #fff; } }
+    @media print { .no-print, .top-bar, .status-strip, .bottom-nav, .menu-backdrop, .dots-menu, .mini-calc-btn, .mini-calc-pop { display: none !important; } body { background: #fff; color: #0f172a; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- Top Mobile Header: Small Left Profile Photo + Separate Search Bar -->
+    <div class="top-bar no-print">
+      <button type="button" class="top-avatar-btn" onclick="openDotsMenu(true)" aria-label="Profile Logo">
+        <img src="https://i.ibb.co/ynBnqdsS/profile-majnu.jpg" alt="মজনু মিয়া" />
+      </button>
+      <div class="search-wrap">
+        <input type="search" id="globalSearch" class="search-input" autocomplete="off" oninput="runGlobalSearch()" onfocus="runGlobalSearch()" />
+        <button type="button" class="search-clear hidden" id="searchClearBtn" onclick="clearGlobalSearch()">×</button>
+        <div class="search-results hidden" id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- Separate Section Status Strip -->
+    <div class="status-strip no-print">
+      <span class="status-pill"><span class="status-dot"></span><span id="statusSectionText">হোম • ঘরের হিসাব</span></span>
+      <span class="status-meta" id="liveClockMeta"></span>
+    </div>
+
+    <!-- Backdrop & Three-Dot Menu -->
+    <div class="menu-backdrop hidden" id="menuBackdrop" onclick="closeDotsMenu()"></div>
+    <aside class="dots-menu hidden" id="dotsMenu" aria-label="Options Menu">
+      <div class="menu-profile">
+        <img src="https://i.ibb.co/ynBnqdsS/profile-majnu.jpg" alt="মজনু মিয়া" />
+        <div>
+          <div class="role" id="m-role">সফটওয়্যার ও ওয়েবসাইট ডেভেলপার</div>
+          <div class="name">মজনু মিয়া</div>
+          <div class="desc" id="m-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।</div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <button type="button" class="menu-action" onclick="toggleLangFromMenu()">
+          <span id="m-lang-lbl">ভাষা পরিবর্তন (Language)</span>
+          <strong id="m-lang-val">বাংলা / EN</strong>
+        </button>
+        <button type="button" class="menu-action" onclick="closeDotsMenu(); window.print();">
+          <span id="m-print-lbl">প্রিন্ট / PDF</span>
+          <span>🖨️</span>
+        </button>
+        <button type="button" class="menu-action" onclick="toggleSettingsPanel()">
+          <span id="m-set-lbl">সেটিংস (Settings)</span>
+          <span>⚙️</span>
+        </button>
+        <button type="button" class="menu-action" onclick="closeDotsMenu(); openAppTab('time');">
+          <span id="m-cal-lbl">ক্যালেন্ডার ও অ্যালার্ম</span>
+          <span>🗓️</span>
+        </button>
+        <button type="button" class="menu-action" onclick="closeDotsMenu(); clearAllSaved();">
+          <span id="m-clear-lbl">সব মুছুন</span>
+          <span>🗑️</span>
+        </button>
+      </div>
+
+      <div class="settings-box" id="settingsBox">
+        <h3 id="m-theme-title">ওয়েবসাইট থিম পরিবর্তন</h3>
+        <div class="theme-row">
+          <button type="button" data-theme="light" onclick="setTheme('light')">Light</button>
+          <button type="button" data-theme="slate" onclick="setTheme('slate')">Slate</button>
+          <button type="button" data-theme="dark" onclick="setTheme('dark')">Dark</button>
+        </div>
+
+        <div class="auth-card">
+          <div id="authSignedOut">
+            <input type="email" id="authEmail" class="auth-input" placeholder="Google / Gmail রেজিস্ট্রেশন" />
+            <button type="button" class="google-btn" onclick="signInWithGoogle()">
+              <span class="g-mark">G</span>
+              <span id="m-google-lbl">গুগল ইমেইল দিয়ে রেজিস্ট্রেশন / লগইন</span>
+            </button>
+          </div>
+          <div id="authSignedIn" class="hidden">
+            <div class="auth-badge"><span>✓</span><span id="authUserLabel"></span></div>
+            <button type="button" class="menu-action" onclick="signOutGoogle()">
+              <span id="m-logout-lbl">লগআউট</span><span>↪</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
     <header>
       <div class="brand">
         <div class="passport-slot" id="avatarSlot">
@@ -212,335 +375,375 @@
           <p class="sub-help" id="t-help">এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।</p>
         </div>
       </div>
-      <div class="no-print">
-        <button id="lang-bn" class="active" onclick="setLang('bn')">বাংলা</button>
-        <button id="lang-en" onclick="setLang('en')">English</button>
-        <button onclick="clearAllSaved()" id="btn-clear">সব মুছুন</button>
-        <button class="primary" onclick="window.print()" id="btn-print">প্রিন্ট / PDF</button>
-      </div>
     </header>
 
-    <div class="bkash-hub no-print">
-      <div class="bkash-hub-top">
-        <span class="bkash-hub-title" id="hub-title">⚡ কুইক মেনু (এক ট্যাপে সব হিসাব)</span>
-        <span class="bkash-hub-pill" id="hub-badge">10 Services</span>
-      </div>
-      <nav class="sec-nav" aria-label="Quick sections">
-        <button type="button" class="sec-btn active" data-sec="base" onclick="setSec('base')"><span class="circle-ico">🧱</span><span class="sec-label">বেইজ (Base)</span></button>
-        <button type="button" class="sec-btn" data-sec="col" onclick="setSec('col')"><span class="circle-ico">🏛️</span><span class="sec-label">কলাম (Column)</span></button>
-        <button type="button" class="sec-btn" data-sec="beam" onclick="setSec('beam')"><span class="circle-ico">📏</span><span class="sec-label">বিম (Beam)</span></button>
-        <button type="button" class="sec-btn" data-sec="ring" onclick="setSec('ring')"><span class="circle-ico">⭕</span><span class="sec-label">রিং হিসাব (Ring)</span></button>
-        <button type="button" class="sec-btn" data-sec="slab" onclick="setSec('slab')"><span class="circle-ico">🏢</span><span class="sec-label">ছাদ (Slab)</span></button>
-        <button type="button" class="sec-btn" data-sec="brick" onclick="setSec('brick')"><span class="circle-ico">🟥</span><span class="sec-label">ইট ও ব্লক</span></button>
-        <button type="button" class="sec-btn" data-sec="plaster" onclick="setSec('plaster')"><span class="circle-ico">🪣</span><span class="sec-label">প্লাস্টার</span></button>
-        <button type="button" class="sec-btn" data-sec="wood" onclick="setSec('wood')"><span class="circle-ico">🪵</span><span class="sec-label">কাঠ ও তক্তা</span></button>
-        <button type="button" class="sec-btn" data-sec="tin" onclick="setSec('tin')"><span class="circle-ico">🏠</span><span class="sec-label">টিনসেট ঘর</span></button>
-        <button type="button" class="sec-btn" data-sec="all" onclick="setSec('all')"><span class="circle-ico">📊</span><span class="sec-label">পূর্ণাঙ্গ সামারি</span></button>
+    <!-- Original Calculation Tab Hub (collapses when a tab is clicked) -->
+    <div class="tab-hub no-print" id="tabHub">
+      <nav class="sec-nav" aria-label="Sections">
+        <button type="button" class="sec-btn" data-sec="base" onclick="openTab('base')"><span class="circle-ico">🧱</span><span class="sec-label">বেইজ (Base)</span></button>
+        <button type="button" class="sec-btn" data-sec="col" onclick="openTab('col')"><span class="circle-ico">🏛️</span><span class="sec-label">কলাম (Column)</span></button>
+        <button type="button" class="sec-btn" data-sec="beam" onclick="openTab('beam')"><span class="circle-ico">📏</span><span class="sec-label">বিম (Beam)</span></button>
+        <button type="button" class="sec-btn" data-sec="ring" onclick="openTab('ring')"><span class="circle-ico">⭕</span><span class="sec-label">রিং হিসাব (Ring)</span></button>
+        <button type="button" class="sec-btn" data-sec="slab" onclick="openTab('slab')"><span class="circle-ico">🏢</span><span class="sec-label">ছাদ (Slab)</span></button>
+        <button type="button" class="sec-btn" data-sec="brick" onclick="openTab('brick')"><span class="circle-ico">🟥</span><span class="sec-label">ইট ও ব্লক</span></button>
+        <button type="button" class="sec-btn" data-sec="plaster" onclick="openTab('plaster')"><span class="circle-ico">🪣</span><span class="sec-label">প্লাস্টার</span></button>
+        <button type="button" class="sec-btn" data-sec="wood" onclick="openTab('wood')"><span class="circle-ico">🪵</span><span class="sec-label">কাঠ ও তক্তা</span></button>
+        <button type="button" class="sec-btn" data-sec="tin" onclick="openTab('tin')"><span class="circle-ico">🏠</span><span class="sec-label">টিনসেট ঘর</span></button>
+        <button type="button" class="sec-btn" data-sec="all" onclick="openTab('all')"><span class="circle-ico">📊</span><span class="sec-label">পূর্ণাঙ্গ সামারি</span></button>
       </nav>
     </div>
 
-    <div class="layout">
-      <div>
-        <!-- 1. BASE -->
-        <section class="card sec-panel" id="panel-base">
-          <div class="sec-head">
-            <h2 id="h-base">১. বেইজ / ফুটিং (L-বেন্ড ও কভারসহ)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('base')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>বেইজ সংখ্যা<input type="number" id="baseCount" min="0" /></label>
-            <label>দৈর্ঘ্য (ft)<input type="number" id="baseL" min="0" step="0.5" /></label>
-            <label>প্রস্থ (ft)<input type="number" id="baseW" min="0" step="0.5" /></label>
-            <label>কভার (inch)<input type="number" id="baseCover" min="0" step="0.5" /></label>
-            <label>প্রতি দিকে রড<input type="number" id="baseBarsPerSide" min="0" /></label>
-            <label>রড সাইজ (mm)<select id="baseMm"><option value="">--</option><option value="10">10 mm</option><option value="12">12 mm</option><option value="16">16 mm</option></select></label>
-            <label>L-হুক / বেন্ড (ft)<input type="number" id="baseBendFt" min="0" step="0.25" /></label>
-            <label>পুরুত্ব (inch)<input type="number" id="baseThick" min="0" /></label>
-            <label>অনুপাত<select id="baseRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('base')">সাবমিট (বেইজ সংরক্ষণ)</button>
-          <div class="status" id="st-base"></div>
-        </section>
-
-        <!-- 2. COLUMN -->
-        <section class="card sec-panel hidden" id="panel-col">
-          <div class="sec-head">
-            <h2 id="h-col">২. কলাম (L-স্টার্টার ও ল্যাপসহ)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('col')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>কলাম সংখ্যা<input type="number" id="colCount" min="0" /></label>
-            <label>উচ্চতা (ft)<input type="number" id="colH" min="0" step="0.5" /></label>
-            <label>সাইজ (যেমন 10x12)<input type="text" id="colSize" /></label>
-            <label>মেইন রড সংখ্যা<input type="number" id="colBars" min="0" /></label>
-            <label>রড সাইজ (mm)<select id="colMm"><option value="">--</option><option value="12">12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option></select></label>
-            <label>L / ডেভেলপমেন্ট (ft)<input type="number" id="colDevFt" min="0" step="0.25" /></label>
-            <label>ল্যাপ শতাংশ (%)<input type="number" id="colLapPct" min="0" max="50" /></label>
-            <label>অনুপাত<select id="colRatio"><option value="">--</option><option value="1:1.5:3">1:1.5:3</option><option value="1:2:4">1:2:4</option></select></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('col')">সাবমিট (কলাম সংরক্ষণ)</button>
-          <div class="status" id="st-col"></div>
-        </section>
-
-        <!-- 3. BEAM -->
-        <section class="card sec-panel hidden" id="panel-beam">
-          <div class="sec-head">
-            <h2 id="h-beam">৩. বিম (L-অ্যাঙ্কর ও ল্যাপসহ)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('beam')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>মোট দৈর্ঘ্য (ft)<input type="number" id="beamLen" min="0" /></label>
-            <label>সাইজ (যেমন 10x15)<input type="text" id="beamSize" /></label>
-            <label>মেইন রড সংখ্যা<input type="number" id="beamBars" min="0" /></label>
-            <label>রড সাইজ (mm)<select id="beamMm"><option value="">--</option><option value="12">12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option></select></label>
-            <label>L / অ্যাঙ্কর (ft)<input type="number" id="beamDevFt" min="0" step="0.25" /></label>
-            <label>ল্যাপ শতাংশ (%)<input type="number" id="beamLapPct" min="0" max="50" /></label>
-            <label>অনুপাত<select id="beamRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('beam')">সাবমিট (বিম সংরক্ষণ)</button>
-          <div class="status" id="st-beam"></div>
-        </section>
-
-        <!-- 4. RING CALCULATOR -->
-        <section class="card sec-panel hidden" id="panel-ring">
-          <div class="sec-head">
-            <h2 id="h-ring">৪. রিং হিসাব (বিম ও কলামের রিং / স্টিরাপ)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('ring')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>বিমের মোট দৈর্ঘ্য (ft)<input type="number" id="ringBeamLen" min="0" /></label>
-            <label>বিমের সাইজ (যেমন 10x15)<input type="text" id="ringBeamSize" /></label>
-            <label>বিমের রিং স্পেসিং (inch)<input type="number" id="ringBeamSpace" min="0" /></label>
-            <label>কলাম সংখ্যা<input type="number" id="ringColCount" min="0" /></label>
-            <label>কলামের উচ্চতা (ft)<input type="number" id="ringColH" min="0" /></label>
-            <label>কলামের সাইজ (যেমন 10x12)<input type="text" id="ringColSize" /></label>
-            <label>কলামের রিং স্পেসিং (inch)<input type="number" id="ringColSpace" min="0" /></label>
-            <label>কভার (inch)<input type="number" id="ringCover" min="0" step="0.25" /></label>
-            <label>হুক দৈর্ঘ্য (inch, ২ মাথায়)<input type="number" id="ringHookIn" min="0" step="0.5" /></label>
-            <label>রিং রড সাইজ (mm)<select id="ringMm"><option value="">--</option><option value="8">8 mm</option><option value="10">10 mm</option></select></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('ring')">সাবমিট (রিং হিসাব সংরক্ষণ)</button>
-          <div class="status" id="st-ring"></div>
-        </section>
-
-        <!-- 5. SLAB -->
-        <section class="card sec-panel hidden" id="panel-slab">
-          <div class="sec-head">
-            <h2 id="h-slab">৫. ছাদ / স্ল্যাব</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('slab')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>দৈর্ঘ্য (ft)<input type="number" id="slabL" min="0" /></label>
-            <label>প্রস্থ (ft)<input type="number" id="slabW" min="0" /></label>
-            <label>পুরুত্ব (inch)<input type="number" id="slabThick" min="0" step="0.5" /></label>
-            <label>রড সাইজ (mm)<select id="slabMm"><option value="">--</option><option value="10">10 mm</option><option value="12">12 mm</option></select></label>
-            <label>স্পেসিং (inch)<input type="number" id="slabSpace" min="0" /></label>
-            <label>অনুপাত<select id="slabRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('slab')">সাবমিট (ছাদ সংরক্ষণ)</button>
-          <div class="status" id="st-slab"></div>
-        </section>
-
-        <!-- 6. BRICK -->
-        <section class="card sec-panel hidden" id="panel-brick">
-          <div class="sec-head">
-            <h2 id="h-brick">৬. ইট ও ব্লক (ইঞ্জিনিয়ারিং গাঁথুনি ও মর্টার হিসাব)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('brick')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>মোট দেয়াল (ft)<input type="number" id="wallLen" min="0" /></label>
-            <label>উচ্চতা (ft)<input type="number" id="wallH" min="0" step="0.5" /></label>
-            <label>দেয়ালের পুরুত্ব (inch)<select id="wallThickIn"><option value="">--</option><option value="5">5" (এক ইট / পার্টিশন)</option><option value="10">10" (দুই ইট / মেইন)</option></select></label>
-            <label>ধরন<select id="unitKind" onchange="onUnitKind()"><option value="">--</option><option value="brick">ইট (9.5×4.5×2.75")</option><option value="block6">ব্লক 6" (16×8×6")</option><option value="block4">ব্লক 4" (16×8×4")</option></select></label>
-            <label>দৈর্ঘ্য (inch)<input type="number" id="uLen" step="0.25" /></label>
-            <label>উচ্চতা (inch)<input type="number" id="uH" step="0.25" /></label>
-            <label>মর্টার অনুপাত<select id="mortarRatio"><option value="">--</option><option value="1:5">1:5 (সাধারণ গাঁথুনি)</option><option value="1:6">1:6 (হালকা গাঁথুনি)</option></select></label>
-            <label>ছাড় (%)<input type="number" id="openPct" min="0" max="45" /></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট (ইট ও ব্লক সংরক্ষণ)</button>
-          <div class="status" id="st-brick"></div>
-        </section>
-
-        <!-- 6B. PLASTER (INTERNATIONAL METHOD) -->
-        <section class="card sec-panel hidden" id="panel-plaster">
-          <div class="sec-head">
-            <h2 id="h-plaster">প্লাস্টার হিসাব (আন্তর্জাতিক Dry-Volume পদ্ধতি)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('plaster')">🧮 যোগ/হিসাব</button>
-          </div>
-          <div class="fields">
-            <label>দৈর্ঘ্য (ft)<input type="number" id="plL" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
-            <label>প্রস্থ / উচ্চতা (ft)<input type="number" id="plW" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
-            <label>প্লাস্টারের ধরন<select id="plType" onchange="onPlasterType()"><option value="">--</option><option value="wall">দেয়াল প্লাস্টার (12mm)</option><option value="ceiling">সিলিং প্লাস্টার (10mm)</option><option value="outer">বাইরের প্লাস্টার (18mm)</option></select></label>
-            <label>পুরুত্ব (mm)<input type="number" id="plThickMm" min="6" max="40" oninput="syncPlasterAuto()" /></label>
-            <label>অনুপাত<select id="plRatio" onchange="syncPlasterAuto()"><option value="">--</option><option value="1:4">1:4</option><option value="1:5">1:5</option><option value="1:6">1:6</option></select></label>
-            <label>দরজা/জানালা ছাড় (%)<input type="number" id="plDedPct" min="0" max="50" oninput="syncPlasterAuto()" /></label>
-            <label>ড্রাই গুণক<input type="number" id="plDryFactor" step="0.01" oninput="syncPlasterAuto()" /></label>
-            <label>সিমেন্ট (অটো ব্যাগ)<input type="number" id="plCementAuto" readonly /></label>
-            <label>বালু (অটো cft)<input type="number" id="plSandAuto" readonly /></label>
-          </div>
-          <button class="submit-btn no-print" onclick="submitSection('plaster')">সাবমিট (প্লাস্টার সংরক্ষণ)</button>
-          <div class="status" id="st-plaster"></div>
-        </section>
-
-        <!-- 6C. WOOD / TAKTA (TEXTBOOK INTERNATIONAL FORMULA + OPEN INPUTS) -->
-        <section class="card sec-panel hidden" id="panel-wood">
-          <div class="sec-head">
-            <h2 id="h-wood">কাঠ ও তক্তা হিসাব (বইয়ের নিয়মে CFT / Board Feet)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('wood')">🧮 যোগ/হিসাব</button>
-          </div>
-
-          <div class="sub-tabs no-print">
-            <button type="button" class="active" data-wsub="open" onclick="setWoodSub('open')">তক্তা / কাঠ (দৈর্ঘ্য×প্রস্থ×পুরুত্ব)</button>
-            <button type="button" data-wsub="join" onclick="setWoodSub('join')">জোড়া তক্তা (5"+5" / 4"+4")</button>
-            <button type="button" data-wsub="col" onclick="setWoodSub('col')">পিলার / কলাম (৪ কোণা)</button>
-            <button type="button" data-wsub="sec" onclick="setWoodSub('sec')">সেকশন (8×10, 8×8, 6×6, 5×5, 4×4)</button>
-          </div>
-
-          <div class="wood-sub" id="wsub-open">
-            <div class="fields">
-              <label>তক্তা/কাঠের সংখ্যা<input type="number" id="wdQty" min="0" oninput="syncWoodAuto()" /></label>
-              <label>দৈর্ঘ্য (ft)<input type="number" id="wdLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>প্রস্থ (inch)<input type="number" id="wdWidthIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>পুরুত্ব (inch)<input type="number" id="wdThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
-            </div>
-          </div>
-
-          <div class="wood-sub hidden" id="wsub-join">
-            <div class="fields">
-              <label>একটি তক্তার প্রস্থ (inch, যেমন 5)<input type="number" id="wdPairIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>জোড়া সংখ্যা (যেমন 2 = 5"+5")<input type="number" id="wdPairMult" min="1" max="6" oninput="syncWoodAuto()" /></label>
-              <label>জোড়া তক্তার দৈর্ঘ্য (ft)<input type="number" id="wdPairLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>জোড়া তক্তার পুরুত্ব (inch)<input type="number" id="wdPairThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
-            </div>
-          </div>
-
-          <div class="wood-sub hidden" id="wsub-col">
-            <div class="fields">
-              <label>পিলার/কলাম সংখ্যা (যেমন 5)<input type="number" id="wdColCount" min="0" oninput="syncWoodAuto()" /></label>
-              <label>প্রতি পিলারে তক্তা (যেমন 4)<input type="number" id="wdColSides" min="0" oninput="syncWoodAuto()" /></label>
-              <label>পিলারের উচ্চতা (ft)<input type="number" id="wdColH" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>কলাম তক্তার প্রস্থ×পুরুত্ব (inch, যেমন 5x1)<input type="text" id="wdColDim" oninput="syncWoodAuto()" /></label>
-            </div>
-          </div>
-
-          <div class="wood-sub hidden" id="wsub-sec">
-            <div class="fields">
-              <label>সেকশন<select id="wdSecChoice" onchange="syncWoodAuto()"><option value="">--</option><option value="8x10">8" × 10"</option><option value="8x8">8" × 8"</option><option value="6x6">6" × 6"</option><option value="5x5">5" × 5"</option><option value="4x4">4" × 4"</option></select></label>
-              <label>সেকশন সংখ্যা<input type="number" id="wdSecCount" min="0" oninput="syncWoodAuto()" /></label>
-              <label>দৈর্ঘ্য (ft)<input type="number" id="wdSecLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
-              <label>অতিরিক্ত তক্তা (pcs)<input type="number" id="wdExtraBoards" min="0" oninput="syncWoodAuto()" /></label>
-            </div>
-          </div>
-
-          <div class="fields" style="margin-top:10px;">
-            <label>কাঠের দর / CFT (৳)<input type="number" id="wdRateCft" min="0" /></label>
-            <label>কাঠের বার্জিত / মার্জিন (%)<input type="number" id="wdMarginPct" min="0" max="100" /></label>
-            <label>মোট কাঠ (CFT)<input type="number" id="wdCftAuto" readonly /></label>
-            <label>মোট বোর্ড ফিট (BF)<input type="number" id="wdBfAuto" readonly /></label>
-            <label>মোট তক্তা (pcs)<input type="number" id="wdBoardsAuto" readonly /></label>
-          </div>
-
-          <button class="submit-btn no-print" onclick="submitSection('wood')">সাবমিট (কাঠ ও তক্তা সংরক্ষণ)</button>
-          <div class="status" id="st-wood"></div>
-        </section>
-
-        <!-- 7. TIN -->
-        <section class="card sec-panel hidden" id="panel-tin">
-          <div class="sec-head">
-            <h2 id="h-tin">৭. টিনসেট ঘর (আলাদা পূর্ণাঙ্গ পার্ট)</h2>
-            <button type="button" class="mini-calc-btn" onclick="openMiniCalc('tin')">🧮 যোগ/হিসাব</button>
-          </div>
-
-          <div class="sub-tabs no-print">
-            <button type="button" class="active" data-tsub="pillar" onclick="setTinSub('pillar')">১. পিলার</button>
-            <button type="button" data-tsub="sheet" onclick="setTinSub('sheet')">২. টিন (ft)</button>
-            <button type="button" data-tsub="rafter" onclick="setTinSub('rafter')">৩. বর্গা (ft)</button>
-            <button type="button" data-tsub="halfwall" onclick="setTinSub('halfwall')">৪. ৩ft হাফ-ওয়াল</button>
-          </div>
-
-          <div class="tin-sub" id="tsub-pillar">
-            <div class="fields">
-              <label>দৈর্ঘ্য (ft)<input type="number" id="tinL" min="0" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>প্রস্থ (ft)<input type="number" id="tinW" min="0" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>পিলার স্পেসিং (ft)<input type="number" id="tinPillarSpace" min="4" step="1" oninput="syncTinAuto()" /></label>
-              <label>পিলার সংখ্যা<input type="number" id="tinPosts" min="0" oninput="this.dataset.manual='1'" /></label>
-              <label>পিলার উচ্চতা (ft)<input type="number" id="tinH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>প্রতি পিলার খরচ (৳)<input type="number" id="tinPillarCost" min="0" /></label>
-            </div>
-          </div>
-
-          <div class="tin-sub hidden" id="tsub-sheet">
-            <div class="fields">
-              <label>টিনের সাইজ (ft)<select id="tinSheetFt" onchange="syncTinAuto()"><option value="">--</option><option value="6">6 ft</option><option value="7">7 ft</option><option value="8">8 ft</option><option value="9">9 ft</option><option value="10">10 ft</option><option value="12">12 ft</option></select></label>
-              <label>ঢাল গুণক<input type="number" id="tinSlope" step="0.05" oninput="syncTinAuto()" /></label>
-              <label>বেড়া কি টিনের?<select id="tinWallIsTin" onchange="syncTinAuto()"><option value="yes">হ্যাঁ (৩ft বাদে)</option><option value="no">না (শুধু ছাদ)</option></select></label>
-              <label>মোট টিন শিট (অটো)<input type="number" id="tinSheetsAuto" readonly /></label>
-              <label>মোট টিন (ft, অটো)<input type="number" id="tinTotalFtAuto" readonly /></label>
-            </div>
-          </div>
-
-          <div class="tin-sub hidden" id="tsub-rafter">
-            <div class="fields">
-              <label>বর্গার ধরন<select id="tinRafterKind"><option value="wood">কাঠের বর্গা</option><option value="steel">স্টিল / পাইপ</option></select></label>
-              <label>বর্গা স্পেসিং (ft)<input type="number" id="tinRafterSpace" min="2" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>পার্লিন লাইন<input type="number" id="tinPurlins" min="0" oninput="syncTinAuto()" /></label>
-              <label>মোট বর্গা সংখ্যা (অটো)<input type="number" id="tinRafterCountAuto" readonly /></label>
-              <label>মোট বর্গা (ft, অটো)<input type="number" id="tinRafterFtAuto" readonly /></label>
-              <label>বর্গা / ft দর (৳)<input type="number" id="rRafterFt" min="0" /></label>
-            </div>
-          </div>
-
-          <div class="tin-sub hidden" id="tsub-halfwall">
-            <div class="fields">
-              <label>হাফ-ওয়াল উচ্চতা (ft)<input type="number" id="tinHalfWallH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
-              <label>দরজা/জানালা ছাড় (%)<input type="number" id="tinOpenPct" min="0" max="50" /></label>
-              <label>ইটের দর / pcs (৳)<input type="number" id="tinBrickRate" min="0" /></label>
-            </div>
-          </div>
-
-          <button class="submit-btn no-print" onclick="submitSection('tin')">সাবমিট (টিনসেট সংরক্ষণ)</button>
-          <div class="status" id="st-tin"></div>
-        </section>
-
-        <!-- 8. ALL -->
-        <section class="card sec-panel hidden" id="panel-all">
-          <h2 id="h-all">৮. পূর্ণাঙ্গ সামারি</h2>
-          <p class="note">সব সাবমিট করা সেকশনের রড, রিং, সিমেন্ট, বালু, পাথর, ইট/ব্লক, প্লাস্টার, কাঠ ও টিনের হিসাব নিচে যুক্ত হয়েছে।</p>
-          <button class="submit-btn no-print" onclick="submitSection('all')">সাবমিট (সামারি আপডেট)</button>
-          <div class="status" id="st-all"></div>
-        </section>
-
-        <!-- RATES -->
-        <section class="card no-print">
-          <h2 id="h-rates">বাজার দর ও মার্জিন (BDT)</h2>
-          <div class="fields">
-            <label>রড / kg (৳)<input type="number" id="rSteel" /></label>
-            <label>সিমেন্ট / bag (৳)<input type="number" id="rCement" /></label>
-            <label>বালু / cft (৳)<input type="number" id="rSand" /></label>
-            <label>পাথর / cft (৳)<input type="number" id="rStone" /></label>
-            <label>ইট বা ব্লক / pcs (৳)<input type="number" id="rBrick" /></label>
-            <label>টিন / pcs (৳)<input type="number" id="rTin" /></label>
-            <label>মার্জিন (%)<input type="number" id="rMarkup" min="0" max="100" /></label>
-            <label>কাজের খরচ (%)<input type="number" id="rLabor" min="0" max="100" /></label>
-          </div>
-          <button class="submit-btn" onclick="submitSection('rates')">সাবমিট (দর ও মার্জিন সংরক্ষণ)</button>
-          <div class="status" id="st-rates"></div>
-        </section>
+    <!-- Focused Calculation Workspace (with Break/Back button) -->
+    <div id="focusedWorkspace" class="hidden">
+      <div class="focus-bar no-print">
+        <span class="focus-title" id="focusTitle"></span>
+        <button type="button" class="back-btn" id="backToTabsBtn" onclick="exitTab()">← ব্রেক / সব ট্যাব</button>
       </div>
 
-      <div>
-        <section class="card">
-          <h2 id="out-title">সংরক্ষিত সেকশনের হিসাব</h2>
-          <div class="kpi-grid" id="kpis"></div>
-          <table>
-            <thead><tr><th id="th-item">আইটেম</th><th class="num" id="th-qty">পরিমাণ</th><th class="num" id="th-cost">খরচ</th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
-          <div class="total-box"><span id="lbl-total">মোট খরচ</span><strong id="sec-total">৳0</strong></div>
-          <p class="note" id="out-note"></p>
-        </section>
+      <div class="layout">
+        <div>
+          <!-- 1. BASE -->
+          <section class="card sec-panel hidden" id="panel-base">
+            <div class="sec-head">
+              <h2 id="h-base">১. বেইজ / ফুটিং (L-বেন্ড ও কভারসহ)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('base')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>বেইজ সংখ্যা<input type="number" id="baseCount" min="0" /></label>
+              <label>দৈর্ঘ্য (ft)<input type="number" id="baseL" min="0" step="0.5" /></label>
+              <label>প্রস্থ (ft)<input type="number" id="baseW" min="0" step="0.5" /></label>
+              <label>কভার (inch)<input type="number" id="baseCover" min="0" step="0.5" /></label>
+              <label>প্রতি দিকে রড<input type="number" id="baseBarsPerSide" min="0" /></label>
+              <label>রড সাইজ (mm)<select id="baseMm"><option value="">--</option><option value="10">10 mm</option><option value="12">12 mm</option><option value="16">16 mm</option></select></label>
+              <label>L-হুক / বেন্ড (ft)<input type="number" id="baseBendFt" min="0" step="0.25" /></label>
+              <label>পুরুত্ব (inch)<input type="number" id="baseThick" min="0" /></label>
+              <label>অনুপাত<select id="baseRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('base')">সাবমিট (বেইজ সংরক্ষণ)</button>
+            <div class="status" id="st-base"></div>
+          </section>
+
+          <!-- 2. COLUMN -->
+          <section class="card sec-panel hidden" id="panel-col">
+            <div class="sec-head">
+              <h2 id="h-col">২. কলাম (L-স্টার্টার ও ল্যাপসহ)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('col')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>কলাম সংখ্যা<input type="number" id="colCount" min="0" /></label>
+              <label>উচ্চতা (ft)<input type="number" id="colH" min="0" step="0.5" /></label>
+              <label>সাইজ (যেমন 10x12)<input type="text" id="colSize" /></label>
+              <label>মেইন রড সংখ্যা<input type="number" id="colBars" min="0" /></label>
+              <label>রড সাইজ (mm)<select id="colMm"><option value="">--</option><option value="12">12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option></select></label>
+              <label>L / ডেভেলপমেন্ট (ft)<input type="number" id="colDevFt" min="0" step="0.25" /></label>
+              <label>ল্যাপ শতাংশ (%)<input type="number" id="colLapPct" min="0" max="50" /></label>
+              <label>অনুপাত<select id="colRatio"><option value="">--</option><option value="1:1.5:3">1:1.5:3</option><option value="1:2:4">1:2:4</option></select></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('col')">সাবমিট (কলাম সংরক্ষণ)</button>
+            <div class="status" id="st-col"></div>
+          </section>
+
+          <!-- 3. BEAM -->
+          <section class="card sec-panel hidden" id="panel-beam">
+            <div class="sec-head">
+              <h2 id="h-beam">৩. বিম (L-অ্যাঙ্কর ও ল্যাপসহ)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('beam')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>মোট দৈর্ঘ্য (ft)<input type="number" id="beamLen" min="0" /></label>
+              <label>সাইজ (যেমন 10x15)<input type="text" id="beamSize" /></label>
+              <label>মেইন রড সংখ্যা<input type="number" id="beamBars" min="0" /></label>
+              <label>রড সাইজ (mm)<select id="beamMm"><option value="">--</option><option value="12">12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option></select></label>
+              <label>L / অ্যাঙ্কর (ft)<input type="number" id="beamDevFt" min="0" step="0.25" /></label>
+              <label>ল্যাপ শতাংশ (%)<input type="number" id="beamLapPct" min="0" max="50" /></label>
+              <label>অনুপাত<select id="beamRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('beam')">সাবমিট (বিম সংরক্ষণ)</button>
+            <div class="status" id="st-beam"></div>
+          </section>
+
+          <!-- 4. RING CALCULATOR -->
+          <section class="card sec-panel hidden" id="panel-ring">
+            <div class="sec-head">
+              <h2 id="h-ring">৪. রিং হিসাব (বিম ও কলামের রিং / স্টিরাপ)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('ring')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>বিমের মোট দৈর্ঘ্য (ft)<input type="number" id="ringBeamLen" min="0" /></label>
+              <label>বিমের সাইজ (যেমন 10x15)<input type="text" id="ringBeamSize" /></label>
+              <label>বিমের রিং স্পেসিং (inch)<input type="number" id="ringBeamSpace" min="0" /></label>
+              <label>কলাম সংখ্যা<input type="number" id="ringColCount" min="0" /></label>
+              <label>কলামের উচ্চতা (ft)<input type="number" id="ringColH" min="0" /></label>
+              <label>কলামের সাইজ (যেমন 10x12)<input type="text" id="ringColSize" /></label>
+              <label>কলামের রিং স্পেসিং (inch)<input type="number" id="ringColSpace" min="0" /></label>
+              <label>কভার (inch)<input type="number" id="ringCover" min="0" step="0.25" /></label>
+              <label>হুক দৈর্ঘ্য (inch, ২ মাথায়)<input type="number" id="ringHookIn" min="0" step="0.5" /></label>
+              <label>রিং রড সাইজ (mm)<select id="ringMm"><option value="">--</option><option value="8">8 mm</option><option value="10">10 mm</option></select></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('ring')">সাবমিট (রিং হিসাব সংরক্ষণ)</button>
+            <div class="status" id="st-ring"></div>
+          </section>
+
+          <!-- 5. SLAB -->
+          <section class="card sec-panel hidden" id="panel-slab">
+            <div class="sec-head">
+              <h2 id="h-slab">৫. ছাদ / স্ল্যাব</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('slab')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>দৈর্ঘ্য (ft)<input type="number" id="slabL" min="0" /></label>
+              <label>প্রস্থ (ft)<input type="number" id="slabW" min="0" /></label>
+              <label>পুরুত্ব (inch)<input type="number" id="slabThick" min="0" step="0.5" /></label>
+              <label>রড সাইজ (mm)<select id="slabMm"><option value="">--</option><option value="10">10 mm</option><option value="12">12 mm</option></select></label>
+              <label>স্পেসিং (inch)<input type="number" id="slabSpace" min="0" /></label>
+              <label>অনুপাত<select id="slabRatio"><option value="">--</option><option value="1:2:4">1:2:4</option><option value="1:1.5:3">1:1.5:3</option></select></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('slab')">সাবমিট (ছাদ সংরক্ষণ)</button>
+            <div class="status" id="st-slab"></div>
+          </section>
+
+          <!-- 6. BRICK -->
+          <section class="card sec-panel hidden" id="panel-brick">
+            <div class="sec-head">
+              <h2 id="h-brick">৬. ইট ও ব্লক (ইঞ্জিনিয়ারিং গাঁথুনি ও মর্টার হিসাব)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('brick')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>মোট দেয়াল (ft)<input type="number" id="wallLen" min="0" /></label>
+              <label>উচ্চতা (ft)<input type="number" id="wallH" min="0" step="0.5" /></label>
+              <label>দেয়ালের পুরুত্ব (inch)<select id="wallThickIn"><option value="">--</option><option value="5">5" (এক ইট / পার্টিশন)</option><option value="10">10" (দুই ইট / মেইন)</option></select></label>
+              <label>ধরন<select id="unitKind" onchange="onUnitKind()"><option value="">--</option><option value="brick">ইট (9.5×4.5×2.75")</option><option value="block6">ব্লক 6" (16×8×6")</option><option value="block4">ব্লক 4" (16×8×4")</option></select></label>
+              <label>দৈর্ঘ্য (inch)<input type="number" id="uLen" step="0.25" /></label>
+              <label>উচ্চতা (inch)<input type="number" id="uH" step="0.25" /></label>
+              <label>মর্টার অনুপাত<select id="mortarRatio"><option value="">--</option><option value="1:5">1:5 (সাধারণ গাঁথুনি)</option><option value="1:6">1:6 (হালকা গাঁথুনি)</option></select></label>
+              <label>ছাড় (%)<input type="number" id="openPct" min="0" max="45" /></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('brick')">সাবমিট (ইট ও ব্লক সংরক্ষণ)</button>
+            <div class="status" id="st-brick"></div>
+          </section>
+
+          <!-- 6B. PLASTER -->
+          <section class="card sec-panel hidden" id="panel-plaster">
+            <div class="sec-head">
+              <h2 id="h-plaster">প্লাস্টার হিসাব (আন্তর্জাতিক Dry-Volume পদ্ধতি)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('plaster')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="fields">
+              <label>দৈর্ঘ্য (ft)<input type="number" id="plL" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
+              <label>প্রস্থ / উচ্চতা (ft)<input type="number" id="plW" min="0" step="0.5" oninput="syncPlasterAuto()" /></label>
+              <label>প্লাস্টারের ধরন<select id="plType" onchange="onPlasterType()"><option value="">--</option><option value="wall">দেয়াল প্লাস্টার (12mm)</option><option value="ceiling">সিলিং প্লাস্টার (10mm)</option><option value="outer">বাইরের প্লাস্টার (18mm)</option></select></label>
+              <label>পুরুত্ব (mm)<input type="number" id="plThickMm" min="6" max="40" oninput="syncPlasterAuto()" /></label>
+              <label>অনুপাত<select id="plRatio" onchange="syncPlasterAuto()"><option value="">--</option><option value="1:4">1:4</option><option value="1:5">1:5</option><option value="1:6">1:6</option></select></label>
+              <label>দরজা/জানালা ছাড় (%)<input type="number" id="plDedPct" min="0" max="50" oninput="syncPlasterAuto()" /></label>
+              <label>ড্রাই গুণক<input type="number" id="plDryFactor" step="0.01" oninput="syncPlasterAuto()" /></label>
+              <label>সিমেন্ট (অটো ব্যাগ)<input type="number" id="plCementAuto" readonly /></label>
+              <label>বালু (অটো cft)<input type="number" id="plSandAuto" readonly /></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('plaster')">সাবমিট (প্লাস্টার সংরক্ষণ)</button>
+            <div class="status" id="st-plaster"></div>
+          </section>
+
+          <!-- 6C. WOOD -->
+          <section class="card sec-panel hidden" id="panel-wood">
+            <div class="sec-head">
+              <h2 id="h-wood">কাঠ ও তক্তা হিসাব (বইয়ের নিয়মে CFT / Board Feet)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('wood')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="sub-tabs no-print">
+              <button type="button" class="active" data-wsub="open" onclick="setWoodSub('open')">তক্তা / কাঠ</button>
+              <button type="button" data-wsub="join" onclick="setWoodSub('join')">জোড়া তক্তা</button>
+              <button type="button" data-wsub="col" onclick="setWoodSub('col')">পিলার / কলাম</button>
+              <button type="button" data-wsub="sec" onclick="setWoodSub('sec')">সেকশন</button>
+            </div>
+            <div class="wood-sub" id="wsub-open">
+              <div class="fields">
+                <label>তক্তা/কাঠের সংখ্যা<input type="number" id="wdQty" min="0" oninput="syncWoodAuto()" /></label>
+                <label>দৈর্ঘ্য (ft)<input type="number" id="wdLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>প্রস্থ (inch)<input type="number" id="wdWidthIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>পুরুত্ব (inch)<input type="number" id="wdThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
+              </div>
+            </div>
+            <div class="wood-sub hidden" id="wsub-join">
+              <div class="fields">
+                <label>একটি তক্তার প্রস্থ (inch)<input type="number" id="wdPairIn" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>জোড়া সংখ্যা<input type="number" id="wdPairMult" min="1" max="6" oninput="syncWoodAuto()" /></label>
+                <label>জোড়া তক্তার দৈর্ঘ্য (ft)<input type="number" id="wdPairLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>জোড়া তক্তার পুরুত্ব (inch)<input type="number" id="wdPairThickIn" min="0" step="0.25" oninput="syncWoodAuto()" /></label>
+              </div>
+            </div>
+            <div class="wood-sub hidden" id="wsub-col">
+              <div class="fields">
+                <label>পিলার/কলাম সংখ্যা<input type="number" id="wdColCount" min="0" oninput="syncWoodAuto()" /></label>
+                <label>প্রতি পিলারে তক্তা<input type="number" id="wdColSides" min="0" oninput="syncWoodAuto()" /></label>
+                <label>পিলারের উচ্চতা (ft)<input type="number" id="wdColH" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>কলাম তক্তার প্রস্থ×পুরুত্ব<input type="text" id="wdColDim" oninput="syncWoodAuto()" /></label>
+              </div>
+            </div>
+            <div class="wood-sub hidden" id="wsub-sec">
+              <div class="fields">
+                <label>সেকশন<select id="wdSecChoice" onchange="syncWoodAuto()"><option value="">--</option><option value="8x10">8" × 10"</option><option value="8x8">8" × 8"</option><option value="6x6">6" × 6"</option><option value="5x5">5" × 5"</option><option value="4x4">4" × 4"</option></select></label>
+                <label>সেকশন সংখ্যা<input type="number" id="wdSecCount" min="0" oninput="syncWoodAuto()" /></label>
+                <label>দৈর্ঘ্য (ft)<input type="number" id="wdSecLenFt" min="0" step="0.5" oninput="syncWoodAuto()" /></label>
+                <label>অতিরিক্ত তক্তা (pcs)<input type="number" id="wdExtraBoards" min="0" oninput="syncWoodAuto()" /></label>
+              </div>
+            </div>
+            <div class="fields" style="margin-top:10px;">
+              <label>কাঠের দর / CFT (৳)<input type="number" id="wdRateCft" min="0" /></label>
+              <label>কাঠের বার্জিত / মার্জিন (%)<input type="number" id="wdMarginPct" min="0" max="100" /></label>
+              <label>মোট কাঠ (CFT)<input type="number" id="wdCftAuto" readonly /></label>
+              <label>মোট বোর্ড ফিট (BF)<input type="number" id="wdBfAuto" readonly /></label>
+              <label>মোট তক্তা (pcs)<input type="number" id="wdBoardsAuto" readonly /></label>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('wood')">সাবমিট (কাঠ ও তক্তা সংরক্ষণ)</button>
+            <div class="status" id="st-wood"></div>
+          </section>
+
+          <!-- 7. TIN -->
+          <section class="card sec-panel hidden" id="panel-tin">
+            <div class="sec-head">
+              <h2 id="h-tin">৭. টিনসেট ঘর (আলাদা পূর্ণাঙ্গ পার্ট)</h2>
+              <button type="button" class="mini-calc-btn" onclick="openMiniCalc('tin')">🧮 যোগ/হিসাব</button>
+            </div>
+            <div class="sub-tabs no-print">
+              <button type="button" class="active" data-tsub="pillar" onclick="setTinSub('pillar')">১. পিলার</button>
+              <button type="button" class="active" data-tsub="sheet" onclick="setTinSub('sheet')">২. টিন (ft)</button>
+              <button type="button" data-tsub="rafter" onclick="setTinSub('rafter')">৩. বর্গা (ft)</button>
+              <button type="button" data-tsub="halfwall" onclick="setTinSub('halfwall')">৪. ৩ft হাফ-ওয়াল</button>
+            </div>
+            <div class="tin-sub" id="tsub-pillar">
+              <div class="fields">
+                <label>দৈর্ঘ্য (ft)<input type="number" id="tinL" min="0" step="0.5" oninput="syncTinAuto()" /></label>
+                <label>প্রস্থ (ft)<input type="number" id="tinW" min="0" step="0.5" oninput="syncTinAuto()" /></label>
+                <label>পিলার স্পেসিং (ft)<input type="number" id="tinPillarSpace" min="4" step="1" oninput="syncTinAuto()" /></label>
+                <label>পিলার সংখ্যা<input type="number" id="tinPosts" min="0" oninput="this.dataset.manual='1'" /></label>
+                <label>পিলার উচ্চতা (ft)<input type="number" id="tinH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
+                <label>প্রতি পিলার খরচ (৳)<input type="number" id="tinPillarCost" min="0" /></label>
+              </div>
+            </div>
+            <div class="tin-sub hidden" id="tsub-sheet">
+              <div class="fields">
+                <label>টিনের সাইজ (ft)<select id="tinSheetFt" onchange="syncTinAuto()"><option value="">--</option><option value="6">6 ft</option><option value="7">7 ft</option><option value="8">8 ft</option><option value="9">9 ft</option><option value="10">10 ft</option><option value="12">12 ft</option></select></label>
+                <label>ঢাল গুণক<input type="number" id="tinSlope" step="0.05" oninput="syncTinAuto()" /></label>
+                <label>বেড়া কি টিনের?<select id="tinWallIsTin" onchange="syncTinAuto()"><option value="yes">হ্যাঁ (৩ft বাদে)</option><option value="no">না (শুধু ছাদ)</option></select></label>
+                <label>মোট টিন শিট (অটো)<input type="number" id="tinSheetsAuto" readonly /></label>
+                <label>মোট টিন (ft, অটো)<input type="number" id="tinTotalFtAuto" readonly /></label>
+              </div>
+            </div>
+            <div class="tin-sub hidden" id="tsub-rafter">
+              <div class="fields">
+                <label>বর্গার ধরন<select id="tinRafterKind"><option value="wood">কাঠের বর্গা</option><option value="steel">স্টিল / পাইপ</option></select></label>
+                <label>বর্গা স্পেসিং (ft)<input type="number" id="tinRafterSpace" min="2" step="0.5" oninput="syncTinAuto()" /></label>
+                <label>পার্লিন লাইন<input type="number" id="tinPurlins" min="0" oninput="syncTinAuto()" /></label>
+                <label>মোট বর্গা সংখ্যা (অটো)<input type="number" id="tinRafterCountAuto" readonly /></label>
+                <label>মোট বর্গা (ft, অটো)<input type="number" id="tinRafterFtAuto" readonly /></label>
+                <label>বর্গা / ft দর (৳)<input type="number" id="rRafterFt" min="0" /></label>
+              </div>
+            </div>
+            <div class="tin-sub hidden" id="tsub-halfwall">
+              <div class="fields">
+                <label>হাফ-ওয়াল উচ্চতা (ft)<input type="number" id="tinHalfWallH" min="0" step="0.5" oninput="syncTinAuto()" /></label>
+                <label>দরজা/জানালা ছাড় (%)<input type="number" id="tinOpenPct" min="0" max="50" /></label>
+                <label>ইটের দর / pcs (৳)<input type="number" id="tinBrickRate" min="0" /></label>
+              </div>
+            </div>
+            <button class="submit-btn no-print" onclick="submitSection('tin')">সাবমিট (টিনসেট সংরক্ষণ)</button>
+            <div class="status" id="st-tin"></div>
+          </section>
+
+          <!-- 8. ALL -->
+          <section class="card sec-panel hidden" id="panel-all">
+            <h2 id="h-all">৮. পূর্ণাঙ্গ সামারি</h2>
+            <p class="note">সব সাবমিট করা সেকশনের রড, রিং, সিমেন্ট, বালু, পাথর, ইট/ব্লক, প্লাস্টার, কাঠ ও টিনের হিসাব নিচে যুক্ত হয়েছে।</p>
+            <button class="submit-btn no-print" onclick="submitSection('all')">সাবমিট (সামারি আপডেট)</button>
+            <div class="status" id="st-all"></div>
+          </section>
+
+          <!-- RATES -->
+          <section class="card no-print">
+            <h2 id="h-rates">বাজার দর ও মার্জিন (BDT)</h2>
+            <div class="fields">
+              <label>রড / kg (৳)<input type="number" id="rSteel" /></label>
+              <label>সিমেন্ট / bag (৳)<input type="number" id="rCement" /></label>
+              <label>বালু / cft (৳)<input type="number" id="rSand" /></label>
+              <label>পাথর / cft (৳)<input type="number" id="rStone" /></label>
+              <label>ইট বা ব্লক / pcs (৳)<input type="number" id="rBrick" /></label>
+              <label>টিন / pcs (৳)<input type="number" id="rTin" /></label>
+              <label>মার্জিন (%)<input type="number" id="rMarkup" min="0" max="100" /></label>
+              <label>কাজের খরচ (%)<input type="number" id="rLabor" min="0" max="100" /></label>
+            </div>
+            <button class="submit-btn" onclick="submitSection('rates')">সাবমিট (দর ও মার্জিন সংরক্ষণ)</button>
+            <div class="status" id="st-rates"></div>
+          </section>
+        </div>
+
+        <div>
+          <section class="card">
+            <h2 id="out-title">সংরক্ষিত সেকশনের হিসাব</h2>
+            <div class="kpi-grid" id="kpis"></div>
+            <table>
+              <thead><tr><th id="th-item">আইটেম</th><th class="num" id="th-qty">পরিমাণ</th><th class="num" id="th-cost">খরচ</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="total-box"><span id="lbl-total">মোট খরচ</span><strong id="sec-total">৳0</strong></div>
+            <p class="note" id="out-note"></p>
+          </section>
+        </div>
       </div>
     </div>
+
+    <!-- Bottom App Tab 2: Time (Calendar + Alarm) -->
+    <section class="card app-panel hidden" id="app-time">
+      <div class="sec-head">
+        <h2>⏱️ টাইম, ক্যালেন্ডার ও অ্যালার্ম</h2>
+        <button type="button" class="back-btn" onclick="openAppTab('home')">← হোম</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><small>বর্তমান সময়</small><strong id="timeClockBig">--:--:--</strong></div>
+        <div class="kpi"><small>আজকের তারিখ</small><strong id="timeDateBig">--</strong></div>
+      </div>
+      <h3 style="margin:12px 0 6px; font-size:0.98rem;">🗓️ ক্যালেন্ডার</h3>
+      <div class="cal-grid" id="calGrid"></div>
+      <h3 style="margin:16px 0 6px; font-size:0.98rem;">⏰ অ্যালার্ম সেট করুন</h3>
+      <div class="alarm-row">
+        <input type="time" id="alarmTimeInput" style="max-width:170px;" />
+        <input type="text" id="alarmLabelInput" placeholder="নোট (যেমন: সাইট ভিজিট)" style="flex:1; min-width:160px;" />
+        <button type="button" class="primary" onclick="addAlarm()">অ্যালার্ম যোগ</button>
+      </div>
+      <div class="alarm-list" id="alarmList"></div>
+    </section>
+
+    <!-- Bottom App Tab 3: Photo / Camera -->
+    <section class="card app-panel hidden" id="app-camera">
+      <div class="sec-head">
+        <h2>📷 ফটো / ক্যামেরা</h2>
+        <button type="button" class="back-btn" onclick="openAppTab('home')">← হোম</button>
+      </div>
+      <div class="fields">
+        <label>ক্যামেরা বা গ্যালারি থেকে ফটো নিন
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handleCameraPhoto(event)" />
+        </label>
+      </div>
+      <div class="photo-preview-box" id="cameraPreview">
+        <span class="note">কোনো ফটো নির্বাচন করা হয়নি।</span>
+      </div>
+    </section>
+
+    <!-- Bottom App Tab 4: Email -->
+    <section class="card app-panel hidden" id="app-email">
+      <div class="sec-head">
+        <h2>✉️ ইমেইল</h2>
+        <button type="button" class="back-btn" onclick="openAppTab('home')">← হোম</button>
+      </div>
+      <div class="fields">
+        <label>প্রাপকের ইমেইল<input type="email" id="mailTo" placeholder="example@gmail.com" /></label>
+        <label>বিষয়<input type="text" id="mailSubject" value="ঘরের হিসাব (Ghorer Hisab)" /></label>
+      </div>
+      <label style="margin-top:10px;">বার্তা
+        <textarea id="mailBody" rows="4" placeholder="হিসাবের সারসংক্ষেপ বা নোট লিখুন..."></textarea>
+      </label>
+      <button type="button" class="submit-btn" onclick="sendMailDraft()">ইমেইল অ্যাপে পাঠান</button>
+      <div class="status" id="st-mail"></div>
+    </section>
 
     <section class="grand-banner">
       <h2 id="h-grand">সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ হিসাব (Grand Total)</h2>
@@ -566,14 +769,14 @@
     </footer>
   </div>
 
-  <!-- Sticky bottom quick-action dock for mobile -->
-  <div class="mobile-dock no-print" aria-label="Mobile quick dock">
-    <button type="button" class="dock-btn active" data-dock="base" onclick="setSec('base')"><span class="dock-circle">🧱</span><span>বেইজ</span></button>
-    <button type="button" class="dock-btn" data-dock="col" onclick="setSec('col')"><span class="dock-circle">🏛️</span><span>কলাম</span></button>
-    <button type="button" class="dock-btn" data-dock="slab" onclick="setSec('slab')"><span class="dock-circle">🏢</span><span>ছাদ</span></button>
-    <button type="button" class="dock-btn" data-dock="brick" onclick="setSec('brick')"><span class="dock-circle">🟥</span><span>ইট</span></button>
-    <button type="button" class="dock-btn" data-dock="all" onclick="setSec('all')"><span class="dock-circle">📊</span><span>সামারি</span></button>
-  </div>
+  <!-- Bottom Navigation Bar: Home | Time | Camera | Email | Three-Dot Menu -->
+  <nav class="bottom-nav no-print" aria-label="Bottom Navigation">
+    <button type="button" class="bnav-btn active" id="bnav-home" onclick="openAppTab('home')"><span class="ico">🏠</span><span>হোম</span></button>
+    <button type="button" class="bnav-btn" id="bnav-time" onclick="openAppTab('time')"><span class="ico">⏱️</span><span>টাইম</span></button>
+    <button type="button" class="bnav-btn" id="bnav-camera" onclick="openAppTab('camera')"><span class="ico">📷</span><span>ফটো</span></button>
+    <button type="button" class="bnav-btn" id="bnav-email" onclick="openAppTab('email')"><span class="ico">✉️</span><span>ইমেইল</span></button>
+    <button type="button" class="bnav-btn" id="bnav-menu" onclick="toggleDotsMenu()"><span class="ico">⋮</span><span>মেনু</span></button>
+  </nav>
 
   <!-- মিনি ক্যালকুলেটর পপওভার -->
   <div class="mini-calc-pop hidden" id="miniCalcPop">
@@ -595,29 +798,33 @@
 
   <script>
     const KEY = 'ghorer_hisab_eng_v6';
-    const state = { lang: 'bn', sec: 'base', saved: { rates: {} } };
+    const state = { lang: 'bn', sec: null, appTab: 'home', theme: 'light', auth: null, alarms: [], saved: { rates: {} } };
     const i18n = {
       bn: {
         title: 'ঘরের হিসাব | Ghorer Hisab (BDT)',
         sub: 'আসসালামু আলাইকুম, আপনাদের সবাইকে আমার এই ওয়েবসাইটে স্বাগতম',
         help: 'এই ওয়েবসাইটটি তাদের জন্য, যাদের ঘরের হিসাব করতে বা বুঝতে অসুবিধা হয়।',
-        clear: 'সব মুছুন', print: 'প্রিন্ট / PDF', outTitle: 'সংরক্ষিত সেকশনের হিসাব',
+        role: 'সফটওয়্যার ও ওয়েবসাইট ডেভেলপার',
+        langLbl: 'ভাষা পরিবর্তন (Language)', printLbl: 'প্রিন্ট / PDF', setLbl: 'সেটিংস (Settings)',
+        calLbl: 'ক্যালেন্ডার ও অ্যালার্ম', clearLbl: 'সব মুছুন', themeTitle: 'ওয়েবসাইট থিম পরিবর্তন',
+        googleLbl: 'গুগল ইমেইল দিয়ে রেজিস্ট্রেশন / লগইন', logoutLbl: 'লগআউট',
+        backBtn: '← ব্রেক / সব ট্যাব', outTitle: 'সংরক্ষিত সেকশনের হিসাব',
         item: 'আইটেম', qty: 'পরিমাণ', cost: 'খরচ', total: 'মোট খরচ',
         grand: 'সব সাবমিট করা সেকশন মিলিয়ে পূর্ণাঙ্গ হিসাব (Grand Total)',
-        hubTitle: '⚡ কুইক মেনু (এক ট্যাপে সব হিসাব)', hubBadge: '10 Services',
-        nav: { base:'বেইজ (Base)', col:'কলাম (Column)', beam:'বিম (Beam)', ring:'রিং হিসাব (Ring)', slab:'ছাদ (Slab)', brick:'ইট ও ব্লক', plaster:'প্লাস্টার', wood:'কাঠ ও তক্তা', tin:'টিনসেট ঘর', all:'পূর্ণাঙ্গ সামারি' },
-        dock: { base:'বেইজ', col:'কলাম', slab:'ছাদ', brick:'ইট', all:'সামারি' }
+        nav: { base:'বেইজ (Base)', col:'কলাম (Column)', beam:'বিম (Beam)', ring:'রিং হিসাব (Ring)', slab:'ছাদ (Slab)', brick:'ইট ও ব্লক', plaster:'প্লাস্টার', wood:'কাঠ ও তক্তা', tin:'টিনসেট ঘর', all:'পূর্ণাঙ্গ সামারি' }
       },
       en: {
         title: 'House Estimator | Ghorer Hisab (BDT)',
         sub: 'Assalamu Alaikum, welcome to this estimation website.',
         help: 'Built for people who find house construction calculations difficult to do or understand.',
-        clear: 'Clear All', print: 'Print / PDF', outTitle: 'Saved Section Breakdown',
+        role: 'Software & Website Developer',
+        langLbl: 'Language', printLbl: 'Print / PDF', setLbl: 'Settings',
+        calLbl: 'Calendar & Alarm', clearLbl: 'Clear All', themeTitle: 'Website Theme',
+        googleLbl: 'Register / Sign in with Google Email', logoutLbl: 'Sign out',
+        backBtn: '← Break / All Tabs', outTitle: 'Saved Section Breakdown',
         item: 'Item', qty: 'Quantity', cost: 'Cost', total: 'Total Cost',
         grand: 'Grand Total Across All Submitted Sections',
-        hubTitle: '⚡ Quick Menu (One-Tap Access)', hubBadge: '10 Services',
-        nav: { base:'Base', col:'Column', beam:'Beam', ring:'Ring', slab:'Slab', brick:'Brick/Block', plaster:'Plaster', wood:'Wood & Boards', tin:'Tin-shed', all:'Summary' },
-        dock: { base:'Base', col:'Column', slab:'Slab', brick:'Brick', all:'Summary' }
+        nav: { base:'Base', col:'Column', beam:'Beam', ring:'Ring', slab:'Slab', brick:'Brick/Block', plaster:'Plaster', wood:'Wood & Boards', tin:'Tin-shed', all:'Summary' }
       }
     };
     const fields = {
@@ -643,6 +850,148 @@
       wood: [['wdQty','Qty'],['wdLenFt','Length (ft)'],['wdWidthIn','Width (in)'],['wdThickIn','Thick (in)']],
       tin: [['tinL','Length (ft)'],['tinW','Width (ft)'],['tinH','Height (ft)'],['tinPosts','Posts']]
     };
+
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify({ saved: state.saved, lang: state.lang, theme: state.theme, auth: state.auth, alarms: state.alarms }));
+    }
+    function toggleDotsMenu() { openDotsMenu(document.getElementById('dotsMenu').classList.contains('hidden')); }
+    function openDotsMenu(show) {
+      document.getElementById('dotsMenu').classList.toggle('hidden', !show);
+      document.getElementById('menuBackdrop').classList.toggle('hidden', !show);
+      document.getElementById('bnav-menu').classList.toggle('active', show);
+    }
+    function closeDotsMenu() { openDotsMenu(false); }
+    function toggleSettingsPanel() { document.getElementById('settingsBox').classList.toggle('hidden'); }
+    function toggleLangFromMenu() { setLang(state.lang === 'bn' ? 'en' : 'bn'); }
+    function setTheme(t) {
+      state.theme = t;
+      document.body.classList.remove('theme-dark', 'theme-slate');
+      if (t === 'dark') document.body.classList.add('theme-dark');
+      if (t === 'slate') document.body.classList.add('theme-slate');
+      document.querySelectorAll('.theme-row button').forEach(b => b.classList.toggle('active', b.dataset.theme === t));
+      persist();
+    }
+    function renderAuth() {
+      const signedIn = !!(state.auth && state.auth.email);
+      document.getElementById('authSignedOut').classList.toggle('hidden', signedIn);
+      document.getElementById('authSignedIn').classList.toggle('hidden', !signedIn);
+      if (signedIn) document.getElementById('authUserLabel').textContent = state.auth.email;
+    }
+    function signInWithGoogle() {
+      const email = (document.getElementById('authEmail').value || '').trim() || 'user@gmail.com';
+      state.auth = { email, provider: 'google' };
+      persist(); renderAuth();
+    }
+    function signOutGoogle() {
+      state.auth = null; document.getElementById('authEmail').value = '';
+      persist(); renderAuth();
+    }
+
+    function openAppTab(tab) {
+      closeDotsMenu();
+      state.appTab = tab;
+      ['home','time','camera','email'].forEach(k => document.getElementById('bnav-'+k)?.classList.toggle('active', k===tab));
+      document.querySelectorAll('.app-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'app-'+tab));
+      const isHome = tab === 'home';
+      document.getElementById('tabHub').classList.toggle('hidden', !isHome || !!state.sec);
+      document.getElementById('focusedWorkspace').classList.toggle('hidden', !isHome || !state.sec);
+      const labels = { home:'হোম • ঘরের হিসাব', time:'টাইম • ক্যালেন্ডার ও অ্যালার্ম', camera:'ফটো • ক্যামেরা', email:'ইমেইল' };
+      document.getElementById('statusSectionText').textContent = state.sec ? (i18n[state.lang].nav[state.sec] || state.sec) : (labels[tab] || tab);
+      if (tab === 'time') renderCalendar();
+    }
+
+    function runGlobalSearch() {
+      const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+      const box = document.getElementById('searchResults');
+      document.getElementById('searchClearBtn').classList.toggle('hidden', !q);
+      if (!q) { box.classList.add('hidden'); return; }
+      const entries = [
+        ['base', 'বেইজ (Base)'], ['col', 'কলাম (Column)'], ['beam', 'বিম (Beam)'],
+        ['ring', 'রিং হিসাব (Ring)'], ['slab', 'ছাদ (Slab)'], ['brick', 'ইট ও ব্লক'],
+        ['plaster', 'প্লাস্টার'], ['wood', 'কাঠ ও তক্তা'], ['tin', 'টিনসেট ঘর'], ['all', 'পূর্ণাঙ্গ সামারি']
+      ];
+      const matches = entries.filter(([, lbl]) => lbl.toLowerCase().includes(q));
+      box.innerHTML = matches.length
+        ? matches.map(([sec, lbl]) => `<button type="button" class="search-item" onclick="openAppTab('home'); openTab('${sec}'); clearGlobalSearch();"><span>${lbl}</span><small>→</small></button>`).join('')
+        : `<div style="padding:10px 14px; font-size:0.84rem; color:var(--muted);">—</div>`;
+      box.classList.remove('hidden');
+    }
+    function clearGlobalSearch() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('searchClearBtn').classList.add('hidden');
+      document.getElementById('searchResults').classList.add('hidden');
+    }
+
+    function openTab(sec) {
+      closeMiniCalc();
+      state.appTab = 'home';
+      state.sec = sec;
+      document.querySelectorAll('.app-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tabHub').classList.add('hidden');
+      document.getElementById('focusedWorkspace').classList.remove('hidden');
+      document.querySelectorAll('.sec-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + sec));
+      const T = i18n[state.lang] || i18n.bn;
+      document.getElementById('focusTitle').textContent = T.nav[sec] || sec;
+      document.getElementById('statusSectionText').textContent = T.nav[sec] || sec;
+      render();
+    }
+    function exitTab() {
+      closeMiniCalc();
+      state.sec = null;
+      document.getElementById('focusedWorkspace').classList.add('hidden');
+      document.getElementById('tabHub').classList.remove('hidden');
+      document.getElementById('statusSectionText').textContent = 'হোম • ঘরের হিসাব';
+      render();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const t = now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+      const d = now.toLocaleDateString([], { year:'numeric', month:'short', day:'numeric' });
+      document.getElementById('liveClockMeta').textContent = `${d} • ${t}`;
+      const tb = document.getElementById('timeClockBig'); if (tb) tb.textContent = t;
+      const db = document.getElementById('timeDateBig'); if (db) db.textContent = d;
+    }
+    function renderCalendar() {
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+      const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
+      const names = ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
+      let html = names.map(n => `<div class="cal-head">${n}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) html += `<div class="cal-day ${d===today?'today':''}">${d}</div>`;
+      document.getElementById('calGrid').innerHTML = html;
+      renderAlarms();
+    }
+    function addAlarm() {
+      const time = document.getElementById('alarmTimeInput').value;
+      if (!time) return;
+      const label = (document.getElementById('alarmLabelInput').value || '').trim() || 'অ্যালার্ম';
+      state.alarms.push({ id: Date.now(), time, label });
+      persist(); renderAlarms();
+    }
+    function removeAlarm(id) { state.alarms = state.alarms.filter(a => a.id !== id); persist(); renderAlarms(); }
+    function renderAlarms() {
+      document.getElementById('alarmList').innerHTML = (state.alarms || []).map(a =>
+        `<div class="alarm-item"><span>⏰ <strong>${a.time}</strong> — ${a.label}</span><button type="button" onclick="removeAlarm(${a.id})">মুছুন</button></div>`
+      ).join('');
+    }
+    function handleCameraPhoto(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('cameraPreview').innerHTML = `<img src="${reader.result}" alt="Captured photo" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+    function sendMailDraft() {
+      const to = encodeURIComponent(document.getElementById('mailTo').value || '');
+      const sub = encodeURIComponent(document.getElementById('mailSubject').value || '');
+      const body = encodeURIComponent(document.getElementById('mailBody').value || '');
+      window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+      const st = document.getElementById('st-mail');
+      st.textContent = 'ইমেইল ড্রাফট প্রস্তুত হয়েছে।'; st.classList.add('show');
+    }
 
     function openMiniCalc(sec) {
       const panel = document.getElementById('panel-' + sec);
@@ -694,19 +1043,15 @@
     function calcWoodData(o) {
       const qty = +(o.wdQty||0), len = +(o.wdLenFt||0), wIn = +(o.wdWidthIn||0), tIn = +(o.wdThickIn||0);
       const openCft = (qty>0 && len>0 && wIn>0 && tIn>0) ? qty * (len * wIn * tIn) / 144 : 0;
-
       const pIn = +(o.wdPairIn||0), pMult = Math.max(1, +(o.wdPairMult||1)), pLen = +(o.wdPairLenFt||0), pThick = +(o.wdPairThickIn||0);
       const pairCft = (pIn>0 && pLen>0 && pThick>0) ? pMult * (pLen * (pIn*pMult) * pThick) / 144 : 0;
-
       const colCnt = +(o.wdColCount||0), colSides = +(o.wdColSides||0), colH = +(o.wdColH||0);
       const [cW, cT] = parseDim(o.wdColDim);
       const colBoards = colCnt * colSides;
       const colCft = (colBoards>0 && colH>0 && cW>0 && cT>0) ? colBoards * (colH * cW * cT) / 144 : 0;
-
       const [sA, sB] = parseDim(o.wdSecChoice);
       const secCnt = +(o.wdSecCount||0), secLen = +(o.wdSecLenFt||0);
       const secCft = (secCnt>0 && secLen>0 && sA>0 && sB>0) ? secCnt * (secLen * sA * sB) / 144 : 0;
-
       const extra = +(o.wdExtraBoards||0);
       const cft = openCft + pairCft + colCft + secCft;
       const bf = cft * 12;
@@ -758,11 +1103,16 @@
         const p = JSON.parse(localStorage.getItem(KEY) || '{}');
         if (p.saved) state.saved = { ...state.saved, ...p.saved };
         if (p.lang) state.lang = p.lang;
+        if (p.theme) state.theme = p.theme;
+        if (p.auth) state.auth = p.auth;
+        if (Array.isArray(p.alarms)) state.alarms = p.alarms;
         Object.entries(state.saved).forEach(([sec, data]) => {
           (fields[sec]||[]).forEach(id => { const el = document.getElementById(id); if (el && data[id] !== undefined) el.value = data[id]; });
           if (sec !== 'rates') document.querySelector(`.sec-btn[data-sec="${sec}"]`)?.classList.add('saved');
         });
       } catch(e){}
+      setTheme(state.theme || 'light');
+      renderAuth(); renderAlarms();
       syncTinAuto(); syncPlasterAuto(); syncWoodAuto();
     }
     function submitSection(sec) {
@@ -770,7 +1120,7 @@
         const d = {};
         (fields[sec]||[]).forEach(id => d[id] = document.getElementById(id).value);
         state.saved[sec] = d;
-        localStorage.setItem(KEY, JSON.stringify({ saved: state.saved, lang: state.lang }));
+        persist();
         if (sec !== 'rates') document.querySelector(`.sec-btn[data-sec="${sec}"]`)?.classList.add('saved');
       }
       const st = document.getElementById('st-'+sec);
@@ -778,27 +1128,14 @@
       render();
     }
     function clearAllSaved() {
-      localStorage.removeItem(KEY); state.saved = { rates: {} };
-      document.querySelectorAll('input').forEach(i => { i.value = ''; delete i.dataset.manual; });
+      localStorage.removeItem(KEY); state.saved = { rates: {} }; state.auth = null; state.alarms = [];
+      document.querySelectorAll('input:not(#globalSearch):not(#authEmail)').forEach(i => { i.value = ''; delete i.dataset.manual; });
       document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
       document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('saved'));
       document.querySelectorAll('.status').forEach(s => s.classList.remove('show'));
-      syncTinAuto(); syncPlasterAuto(); syncWoodAuto(); render();
+      renderAuth(); renderAlarms(); syncTinAuto(); syncPlasterAuto(); syncWoodAuto(); render();
     }
-    function setSec(sec) {
-      closeMiniCalc(); state.sec = sec;
-      document.querySelectorAll('.sec-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.dock === sec));
-      document.querySelectorAll('.sec-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-'+sec));
-      render();
-    }
-    function setLang(l) {
-      state.lang = l;
-      localStorage.setItem(KEY, JSON.stringify({ saved: state.saved, lang: state.lang }));
-      document.getElementById('lang-bn').classList.toggle('active', l==='bn');
-      document.getElementById('lang-en').classList.toggle('active', l==='en');
-      render();
-    }
+    function setLang(l) { state.lang = l; persist(); render(); }
     function onUnitKind() {
       const k = unitKind.value;
       if (k==='brick'){ uLen.value=9.5; uH.value=2.75; if(!wallThickIn.value) wallThickIn.value='5'; }
@@ -810,23 +1147,27 @@
       document.getElementById('t-title').textContent = T.title;
       document.getElementById('t-sub').textContent = T.sub;
       document.getElementById('t-help').textContent = T.help;
-      document.getElementById('hub-title').textContent = T.hubTitle;
-      document.getElementById('hub-badge').textContent = T.hubBadge;
-      document.getElementById('btn-clear').textContent = T.clear;
-      document.getElementById('btn-print').textContent = T.print;
+      document.getElementById('m-role').textContent = T.role;
+      document.getElementById('m-help').textContent = T.help;
+      document.getElementById('m-lang-lbl').textContent = T.langLbl;
+      document.getElementById('m-print-lbl').textContent = T.printLbl;
+      document.getElementById('m-set-lbl').textContent = T.setLbl;
+      document.getElementById('m-cal-lbl').textContent = T.calLbl;
+      document.getElementById('m-clear-lbl').textContent = T.clearLbl;
+      document.getElementById('m-theme-title').textContent = T.themeTitle;
+      document.getElementById('m-google-lbl').textContent = T.googleLbl;
+      document.getElementById('m-logout-lbl').textContent = T.logoutLbl;
+      document.getElementById('backToTabsBtn').textContent = T.backBtn;
       document.getElementById('out-title').textContent = T.outTitle;
       document.getElementById('th-item').textContent = T.item;
       document.getElementById('th-qty').textContent = T.qty;
       document.getElementById('th-cost').textContent = T.cost;
       document.getElementById('lbl-total').textContent = T.total;
       document.getElementById('h-grand').textContent = T.grand;
+      if (state.sec) document.getElementById('focusTitle').textContent = T.nav[state.sec] || state.sec;
       Object.entries(T.nav).forEach(([k, label]) => {
         const lbl = document.querySelector(`.sec-btn[data-sec="${k}"] .sec-label`);
         if (lbl) lbl.textContent = label;
-      });
-      Object.entries(T.dock).forEach(([k, label]) => {
-        const dbtn = document.querySelector(`.dock-btn[data-dock="${k}"] span:last-child`);
-        if (dbtn) dbtn.textContent = label;
       });
 
       const r = state.saved.rates || {};
@@ -917,7 +1258,7 @@
       const tRoof = (tL>0&&tW>0&&tSF>0&&tSl>0)?Math.ceil((tL*tW*tSl)/(tSF*2.5)):0;
       const tWH = Math.max(0, tH-tHW);
       const tWall = (tn.tinWallIsTin!=='no'&&tL>0&&tW>0&&tWH>0&&tSF>0)?Math.ceil((2*(tL+tW)*tWH)/(tSF*2.5)):0;
-      const tinSheets = tRoof + tWall, tinTotalFt = tinSheets*tSF;
+      const tinSheets = tRoof + tWall;
       const tRS = num(tn,'tinRafterSpace');
       const tinRafterCount = (tL>0&&tRS>0?Math.ceil(tL/tRS)+1:0) + num(tn,'tinPurlins');
       const tinRafterFt = tinRafterCount*tW;
@@ -936,7 +1277,7 @@
       if (s==='wood') {
         kpis = [['CFT', (Math.round(wdData.cft*100)/100)+' cft'], ['Board Feet', (Math.round(wdData.bf*100)/100)+' bf'], ['Boards', wdData.boards+' pcs'], ['Margin', num(wd,'wdMarginPct')+'%']];
         rows = [['Wood (CFT × Rate × Margin)', (Math.round(wdData.cft*100)/100)+' cft', wdSub], ['Labor', Math.round(labor*100)+'%', wdSub*labor]];
-        secTot = wdTot; note = state.lang==='en' ? 'Formula: (L × W_in × T_in) / 144 = CFT; BF = CFT × 12.' : 'সূত্র: (দৈর্ঘ্য × প্রস্থ_ইঞ্চি × পুরুত্ব_ইঞ্চি) ÷ ১৪৪ = CFT; বোর্ড ফিট = CFT × ১২।';
+        secTot = wdTot;
       } else if (s==='plaster') {
         kpis = [['Area', Math.round(plData.area)+' sft'], ['Cement', plData.cement+' bag'], ['Sand', plData.sand+' cft'], ['Dry Vol', plData.dryVol.toFixed(1)+' cft']];
         rows = [['Cement', plData.cement+' bag', plData.cement*rCement], ['Sand', plData.sand+' cft', plData.sand*rSand], ['Labor', Math.round(labor*100)+'%', plSub*labor]];
@@ -969,16 +1310,18 @@
         kpis = [['Pillars', tinPosts+' pcs'], ['Tin', tinSheets+' pcs'], ['Rafters', tinRafterCount+' pcs'], ['Bricks', tinBrickQty+' pcs']];
         rows = [['Pillars', tinPosts+' pcs', tinPillarCost], ['Tin', tinSheets+' pcs', tinSheets*rTin], ['Rafters', tinRafterCount+' pcs', tinRafterCost], ['Bricks', tinBrickQty+' pcs', tinBrickCost], ['Labor', Math.round(labor*100)+'%', tinSub*labor]];
         secTot = tinTot;
-      } else {
+      } else if (s==='all') {
         kpis = [['Base', fmt(baseTot)], ['Column', fmt(colTot)], ['Wood', fmt(wdTot)], ['Plaster', fmt(plTot)]];
         rows = [['Base', baseCount+' nos', baseTot], ['Column', colCount+' nos', colTot], ['Beam', num(bm,'beamLen')+' ft', beamTot], ['Rings', ringTotalQty+' pcs', ringTot], ['Slab', Math.round(slabArea)+' sft', slabTot], ['Brick/Block', brickQty+' pcs', brickTot], ['Plaster', Math.round(plData.area)+' sft', plTot], ['Wood', (Math.round(wdData.cft*100)/100)+' cft', wdTot], ['Tin-shed', tinSheets+' pcs', tinTot]];
         secTot = baseTot+colTot+beamTot+ringTot+slabTot+brickTot+plTot+wdTot+tinTot;
       }
 
-      document.getElementById('kpis').innerHTML = kpis.map(([k,v])=>`<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
-      document.getElementById('rows').innerHTML = rows.map(([a,b,c])=>`<tr><td>${a}</td><td class="num">${b}</td><td class="num">${fmt(c)}</td></tr>`).join('');
-      document.getElementById('sec-total').textContent = fmt(secTot);
-      document.getElementById('out-note').textContent = note;
+      if (s) {
+        document.getElementById('kpis').innerHTML = kpis.map(([k,v])=>`<div class="kpi"><small>${k}</small><strong>${v}</strong></div>`).join('');
+        document.getElementById('rows').innerHTML = rows.map(([a,b,c])=>`<tr><td>${a}</td><td class="num">${b}</td><td class="num">${fmt(c)}</td></tr>`).join('');
+        document.getElementById('sec-total').textContent = fmt(secTot);
+        document.getElementById('out-note').textContent = note;
+      }
 
       const allSteel = baseKg+colKg+beamKg+ringKg+slabKg+tinSteelKg;
       const allCement = baseMat.c+colMat.c+beamMat.c+slabMat.c+brickCement+plData.cement+tinCement;
@@ -997,6 +1340,8 @@
     }
     load();
     render();
+    updateClock();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
