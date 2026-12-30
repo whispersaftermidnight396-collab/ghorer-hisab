@@ -1,56 +1,101 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b6b4f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>হিসাব ঘর প্রো</title><style>
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;background:#dfe7e4;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:#14251f}
-#app{max-width:520px;height:100%;height:100dvh;margin:auto;background:#f4f7f6;display:flex;flex-direction:column;position:relative;overflow:hidden}
-header{background:#0b6b4f;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 22px 22px}
-.who{display:flex;gap:12px;align-items:center}.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff}.who b{display:block;font-size:20px}.who small{opacity:.85}
-#q{width:100%;margin-top:12px;border:0;border-radius:24px;padding:11px 18px;font:16px inherit}
-main{flex:1;overflow:auto;padding:4px 12px 16px}section{background:#fff;border-radius:18px;margin-top:12px;padding:12px 6px}h2{font-size:15px;padding:0 10px 8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 2px}button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px}.tile span{width:52px;height:52px;border-radius:18px;background:#e3f4ed;color:#0b6b4f;display:grid;place-items:center}.tile .ic{width:28px;height:28px}.tile:active span{background:#0b6b4f;color:#fff}
-#g-house .tile span{background:#fdf0dc;color:#a65f00}#g-est .tile span{background:#e6ecfb;color:#2f4fa8}
-nav{display:flex;background:#fff;border-top:1px solid #dde6e2;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}nav button{flex:1;font-size:12px;display:flex;flex-direction:column;align-items:center;color:#0b6b4f}.ic{width:22px;height:22px}
-#view{position:absolute;inset:0;background:#fff;display:none;flex-direction:column}#view.on{display:flex}
-#bar{display:flex;align-items:center;gap:8px;background:#0b6b4f;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}#bar button{color:#fff;display:flex;padding:6px}
-#frames{flex:1;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}iframe.on{display:block}
-#splash{position:absolute;inset:0;background:#0b6b4f;color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;font-size:26px;z-index:9;transition:opacity .3s}#splash .ic{width:72px;height:72px}
-
-#topnav{display:flex;gap:4px;margin-top:10px;background:rgba(255,255,255,.14);border-radius:16px;padding:4px}
-#topnav button{flex:1;min-width:0;min-height:50px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;border-radius:12px}
-#topnav em{font-style:normal;white-space:nowrap}#topnav button:active{background:rgba(255,255,255,.22)}
-#sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:8}#sheet.on{display:flex}
-#box{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
-#shead{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px}#shead button{font-size:18px;width:40px;height:40px}
-[data-p]{display:none}[data-p].on{display:block}[data-p] p{margin:6px 0}
-.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1;min-height:46px;border:1px solid #cfdcd6;border-radius:14px;font-size:15px}.row button.sel{background:#0b6b4f;border-color:#0b6b4f;color:#fff}
-#stars{display:flex;justify-content:center}#stars button{font-size:40px;color:#c9d2ce;padding:4px 7px}#stars button.sel{color:#e8a400}
-.me{text-align:center}.me.on{display:flex;flex-direction:column;align-items:center}.me img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #0b6b4f}
-.me a{display:block;width:100%;margin-top:8px;padding:11px;border:1px solid #cfdcd6;border-radius:14px;color:inherit;text-decoration:none}.me small{margin-top:12px;opacity:.7}
-body[data-th=dark] #app,body[data-th=dark] #box{background:#0e1713;color:#e8f1ec}body[data-th=dark] section,body[data-th=dark] nav{background:#16221c;border-color:#2a3e34}body[data-th=dark] nav button{color:#6ee7b7}body[data-th=dark] header,body[data-th=dark] #bar{background:#07503b}
-body[data-th=sand] #app,body[data-th=sand] #box{background:#f7f3ea}body[data-th=sand] section,body[data-th=sand] nav{background:#fffdf8}body[data-th=sand] header,body[data-th=sand] #bar{background:#7c2d12}body[data-th=sand] nav button{color:#7c2d12}body[data-th=sand] .row button.sel{background:#7c2d12;border-color:#7c2d12}
-
-#app{background:#fff}header{border-radius:0;padding-bottom:12px}.who img{width:48px;height:48px}.who b{font-size:19px}
-#q{background:#fff;color:#14251f}
-#topnav{margin-top:10px}
-main{padding:10px 10px 18px;background:#f2f4f3}
-section{margin-top:0;margin-bottom:10px;border-radius:14px;padding:14px 4px 10px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
-h2{padding:0 12px 12px;font-size:14px}
-.grid{gap:16px 0;align-items:start}
-.tile{font-size:12.5px;line-height:1.3;gap:6px;min-height:72px;text-align:center;padding:0 2px}
-.tile span,#g-house .tile span,#g-est .tile span{width:46px;height:46px;border-radius:14px;background:none}
-.tile .ic{width:36px;height:36px;stroke-width:1.6}
-.tile:nth-child(8n+1) span,#g-house .tile:nth-child(8n+1) span{color:#0b6b4f}
-.tile:nth-child(8n+2) span,#g-house .tile:nth-child(8n+2) span{color:#d9730d}
-.tile:nth-child(8n+3) span,#g-house .tile:nth-child(8n+3) span{color:#2563c9}
-.tile:nth-child(8n+4) span,#g-house .tile:nth-child(8n+4) span{color:#8b3fc4}
-.tile:nth-child(8n+5) span,#g-house .tile:nth-child(8n+5) span{color:#c92a5a}
-.tile:nth-child(8n+6) span,#g-house .tile:nth-child(8n+6) span{color:#0e8a96}
-.tile:nth-child(8n+7) span,#g-house .tile:nth-child(8n+7) span{color:#5a8f12}
-.tile:nth-child(8n) span,#g-house .tile:nth-child(8n) span{color:#a65f00}
-.tile:active{transform:scale(.94)}.tile:active span{background:#e8f3ee}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#e8eeeb;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,sans-serif;color:#14251f;-webkit-font-smoothing:antialiased}
+#app{max-width:520px;height:100%;height:100dvh;margin:auto;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(11,107,79,.08)}
+header{background:linear-gradient(160deg,#0a5c44 0%,#0b6b4f 45%,#0d7a5a 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 14px;border-radius:0}
+.who{display:flex;gap:12px;align-items:center}
+.who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2.5px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.who b{display:block;font-size:19px;font-weight:700;letter-spacing:.2px}
+.who small{opacity:.88;font-size:12.5px}
+#q{width:100%;margin-top:14px;border:0;border-radius:14px;padding:12px 18px;font:15.5px inherit;background:rgba(255,255,255,.96);color:#14251f;box-shadow:0 2px 10px rgba(0,0,0,.06);outline:none}
+#q::placeholder{color:#7a8f86}
+#q:focus{box-shadow:0 0 0 3px rgba(255,255,255,.35),0 2px 12px rgba(0,0,0,.1)}
+#topnav{display:flex;gap:4px;margin-top:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;backdrop-filter:blur(8px)}
+#topnav button{flex:1;min-width:0;min-height:48px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;border-radius:11px;transition:background .15s ease}
+#topnav em{font-style:normal;white-space:nowrap;letter-spacing:.1px}
+#topnav button:active{background:rgba(255,255,255,.22)}
+main{flex:1;overflow:auto;padding:12px 12px 20px;background:#f0f3f2}
+section{background:#fff;border-radius:16px;margin:0 0 12px;padding:16px 6px 12px;box-shadow:0 2px 12px rgba(15,40,30,.05);border:1px solid rgba(0,0,0,.03)}
+h2{font-size:13.5px;font-weight:700;padding:0 14px 12px;color:#0b6b4f;letter-spacing:.3px;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 0;align-items:start}
+button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.3;min-height:74px;text-align:center;padding:0 2px;font-weight:600;transition:transform .12s ease}
+.tile span{width:48px;height:48px;border-radius:15px;background:none;display:grid;place-items:center;transition:background .15s ease,transform .12s ease}
+.tile .ic{width:34px;height:34px;stroke-width:1.6}
+.tile:nth-child(8n+1) span{color:#0b6b4f}
+.tile:nth-child(8n+2) span{color:#d9730d}
+.tile:nth-child(8n+3) span{color:#2563c9}
+.tile:nth-child(8n+4) span{color:#8b3fc4}
+.tile:nth-child(8n+5) span{color:#c92a5a}
+.tile:nth-child(8n+6) span{color:#0e8a96}
+.tile:nth-child(8n+7) span{color:#5a8f12}
+.tile:nth-child(8n) span{color:#a65f00}
+#g-house .tile:nth-child(8n+1) span{color:#0b6b4f}
+#g-house .tile:nth-child(8n+2) span{color:#d9730d}
+#g-house .tile:nth-child(8n+3) span{color:#2563c9}
+#g-house .tile:nth-child(8n+4) span{color:#8b3fc4}
+#g-house .tile:nth-child(8n+5) span{color:#c92a5a}
+#g-house .tile:nth-child(8n+6) span{color:#0e8a96}
+#g-house .tile:nth-child(8n+7) span{color:#5a8f12}
+#g-house .tile:nth-child(8n) span{color:#a65f00}
+.tile:active{transform:scale(.93)}
+.tile:active span{background:#e8f3ee;transform:scale(.96)}
 section:not(.open):not(.find) .tile:nth-child(n+9){display:none}
-.more{display:block;margin:14px auto 2px;padding:8px 22px;border:1px solid #d5dfdb;border-radius:20px;font-size:13px;color:#0b6b4f}.find .more{display:none}
-body[data-th=dark] main{background:#08100c}body[data-th=sand] main{background:#f1ebdf}
-body[data-th=dark] .more{color:#6ee7b7;border-color:#2a3e34}
+.more{display:block;margin:14px auto 4px;padding:9px 24px;border:1px solid #d0ddd7;border-radius:22px;font-size:13px;font-weight:600;color:#0b6b4f;background:#f7faf8;transition:background .15s ease}
+.more:active{background:#e3f0ea}
+.find .more{display:none}
+nav{display:flex;background:#fff;border-top:1px solid #e2ebe7;padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+nav button{flex:1;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;color:#0b6b4f;padding:4px 0;border-radius:12px;transition:background .12s ease}
+nav button:active{background:#eef6f2}
+.ic{width:22px;height:22px}
+#view{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;z-index:5}
+#view.on{display:flex}
+#bar{display:flex;align-items:center;gap:6px;background:linear-gradient(160deg,#0a5c44,#0b6b4f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#bar button{color:#fff;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:10px;transition:background .12s ease}
+#bar button:active{background:rgba(255,255,255,.18)}
+#bar b{flex:1;font-size:16px;font-weight:700;letter-spacing:.2px}
+#frames{flex:1;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}
+iframe.on{display:block}
+#splash{position:absolute;inset:0;background:linear-gradient(160deg,#0a5c44,#0b6b4f);color:#fff;display:grid;place-content:center;justify-items:center;gap:12px;font-size:24px;font-weight:700;z-index:9;transition:opacity .35s ease}
+#splash .ic{width:68px;height:68px;opacity:.95}
+#sheet{position:absolute;inset:0;background:rgba(0,0,0,.48);display:none;align-items:flex-end;z-index:8;backdrop-filter:blur(3px)}
+#sheet.on{display:flex}
+#box{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+#shead{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:700;margin-bottom:12px}
+#shead button{font-size:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+#shead button:active{background:#f0f4f2}
+[data-p]{display:none}[data-p].on{display:block}[data-p] p{margin:8px 0;font-size:14px;color:#3d524a}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;min-height:48px;border:1.5px solid #d0ddd7;border-radius:14px;font-size:15px;font-weight:600;background:#f7faf8;transition:all .15s ease}
+.row button.sel{background:#0b6b4f;border-color:#0b6b4f;color:#fff;box-shadow:0 2px 8px rgba(11,107,79,.25)}
+.row button:active{transform:scale(.98)}
+#stars{display:flex;justify-content:center;gap:2px;margin:8px 0}
+#stars button{font-size:38px;color:#c9d2ce;padding:4px 6px;transition:color .12s,transform .1s}
+#stars button.sel{color:#e8a400}
+#stars button:active{transform:scale(1.1)}
+.me{text-align:center}
+.me.on{display:flex;flex-direction:column;align-items:center}
+.me img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #0b6b4f;box-shadow:0 4px 16px rgba(11,107,79,.2)}
+.me a{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #d0ddd7;border-radius:14px;color:inherit;text-decoration:none;font-weight:600;background:#f7faf8;transition:background .12s}
+.me a:active{background:#e8f3ee}
+.me small{margin-top:14px;opacity:.65;font-size:12px}
+body[data-th=dark] #app,body[data-th=dark] #box{background:#0e1713;color:#e8f1ec}
+body[data-th=dark] section,body[data-th=dark] nav{background:#16221c;border-color:#2a3e34}
+body[data-th=dark] nav button{color:#6ee7b7}
+body[data-th=dark] header,body[data-th=dark] #bar{background:linear-gradient(160deg,#053d2e,#07503b)}
+body[data-th=dark] main{background:#08100c}
+body[data-th=dark] .more{color:#6ee7b7;border-color:#2a3e34;background:#12201a}
+body[data-th=dark] .row button{background:#1a2a22;border-color:#2a3e34;color:#e8f1ec}
+body[data-th=dark] .row button.sel{background:#0b6b4f;border-color:#0b6b4f}
+body[data-th=dark] h2{color:#6ee7b7}
+body[data-th=sand] #app,body[data-th=sand] #box{background:#f7f3ea}
+body[data-th=sand] section,body[data-th=sand] nav{background:#fffdf8}
+body[data-th=sand] header,body[data-th=sand] #bar{background:linear-gradient(160deg,#6b2510,#7c2d12)}
+body[data-th=sand] nav button{color:#7c2d12}
+body[data-th=sand] .row button.sel{background:#7c2d12;border-color:#7c2d12}
+body[data-th=sand] main{background:#f1ebdf}
+body[data-th=sand] h2{color:#7c2d12}
 </style></head><body><div id="app">
 <header><div class="who"><img src="https://i.ibb.co/ynBnqdsS/profile-majnu.jpg" alt="প্রোফাইল" onerror="this.style.display='none'"><div><b>হিসাব ঘর প্রো</b><small>জমি, নির্মাণ ও ফারায়েজ</small></div></div><input id="q" type="search" placeholder="টুল খুঁজুন" aria-label="টুল খুঁজুন"><div id="topnav" role="navigation"><button type="button" data-panel="set"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><em>সেটিং</em></button><button type="button" data-panel="theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c2 0 1-3 2-4s5 1 7-3c1-6-4-11-9-11zM7 11h.01M10 7h.01M15 7h.01"/></svg><em>থিম</em></button><button type="button" data-panel="lang"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><em>ভাষা</em></button><button type="button" data-panel="rate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z"/></svg><em>রেটিং</em></button><button type="button" data-panel="me"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><em>পরিচিতি</em></button></div></header>
 <main><section id="g-land"><h2>ভূমি ও কৃষি পরিমাপ</h2><div class="grid"><button class="tile" data-app="land" data-tab="draw" data-title="হাতে নকশা"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></span>হাতে নকশা</button><button class="tile" data-app="land" data-tab="land" data-title="জায়গার মাপ"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></span>জায়গার মাপ</button><button class="tile" data-app="land" data-tab="trig" data-title="আকৃতি"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4l16 16zM8 16v-3l3 3z"/></svg></span>আকৃতি</button><button class="tile" data-app="land" data-tab="unit-svg" data-title="বিঘা-শতাংশ"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg></span>বিঘা-শতাংশ</button><button class="tile" data-app="land" data-tab="cft" data-title="বালু-পাথর"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg></span>বালু-পাথর</button><button class="tile" data-app="land" data-tab="pond" data-title="পুকুর-মাটি"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M5 19h14"/></svg></span>পুকুর-মাটি</button><button class="tile" data-app="land" data-tab="agri" data-title="কৃষি-বর্গা"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 13C7 13 5 10 5 6c5 0 7 3 7 7zM12 10c0-4 2-7 7-7 0 4-2 7-7 7z"/></svg></span>কৃষি-বর্গা</button><button class="tile" data-app="land" data-tab="wood" data-title="বাঁশ-টিন"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h15v7H3zM3 9l3-3h15l-3 3M21 6v7l-3 3"/></svg></span>বাঁশ-টিন</button><button class="tile" data-app="land" data-tab="faraiz" data-title="ফারায়েজ"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></svg></span>ফারায়েজ</button><button class="tile" data-app="land" data-tab="extras" data-title="খরচ-দলিল"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3zM3 7l13-3v3M16 13h2"/></svg></span>খরচ-দলিল</button><button class="tile" data-app="land" data-tab="summary" data-title="সামারি"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg></span>সামারি</button></div></section><section id="g-house"><h2>ঘর নির্মাণ হিসাব</h2><div class="grid"><button class="tile" data-app="house" data-tab="base" data-title="বেইজ"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v10h5v6H4v-6h5z"/></svg></span>বেইজ</button><button class="tile" data-app="house" data-tab="col" data-title="কলাম"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M9 3v18M15 3v18M7 21h10"/></svg></span>কলাম</button><button class="tile" data-app="house" data-tab="beam" data-title="বিম"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 18h18M10 6v12M14 6v12"/></svg></span>বিম</button><button class="tile" data-app="house" data-tab="ring" data-title="রিং"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM6 6l4 4M9 3l3 3"/></svg></span>রিং</button><button class="tile" data-app="house" data-tab="slab" data-title="ছাদ"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM2 9v4l10 5 10-5V9"/></svg></span>ছাদ</button><button class="tile" data-app="house" data-tab="brick" data-title="ইট-ব্লক"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M3 14h18M9 5v5M15 10v4M9 14v5"/></svg></span>ইট-ব্লক</button><button class="tile" data-app="house" data-tab="plaster" data-title="প্লাস্টার"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h14v5H4zM18 6h3v7h-9v3M10 16h4v5h-4z"/></svg></span>প্লাস্টার</button><button class="tile" data-app="house" data-tab="wood" data-title="কাঠ-তক্তা"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h15v7H3zM3 9l3-3h15l-3 3M21 6v7l-3 3"/></svg></span>কাঠ-তক্তা</button><button class="tile" data-app="house" data-tab="tin" data-title="টিনসেট"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 10v10M15 10v10"/></svg></span>টিনসেট</button><button class="tile" data-app="house" data-tab="all" data-title="সামারি"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg></span>সামারি</button></div></section><section id="g-est"><h2>দ্রুত এস্টিমেট</h2><div class="grid"><button class="tile" data-app="est" data-tab="" data-title="দ্রুত এস্টিমেট"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>A-to-Z হিসাব</button></div></section></main>
